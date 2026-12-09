@@ -23,7 +23,6 @@
     "@angular/platform-browser-dynamic": "~22.2.0",
     "@angular/router": "~22.2.0",
     "@js-temporal/polyfill": "^0.5.1",
-    "@semantic-components/code-highlighter": "^0.1.0",
     "@semantic-components/ui": "^0.54.0",
     "@semantic-components/utils": "^0.43.0",
     "@semantic-icons/lucide-icons": "^0.60.0",

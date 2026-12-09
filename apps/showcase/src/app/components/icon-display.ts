@@ -7,7 +7,6 @@ import {
   viewChild,
 } from '@angular/core';
 
-import { ScCodeHighlighter } from '@semantic-components/code-highlighter';
 import {
   ScSheet,
   ScSheetClose,
@@ -18,11 +17,12 @@ import { SiXIcon } from '@semantic-icons/lucide-icons';
 import { Icon } from '@semantic-icons/nx-generators';
 
 import { IconService } from '../services/icon.service';
+import { CodeHighlighter } from './code-highlighter';
 import { SafeHtmlPipe } from './safe-html.pipe';
 
 @Component({
   selector: 'app-icon-display',
-  imports: [SafeHtmlPipe, ScCodeHighlighter, ScSheet, ScSheetClose, SiXIcon],
+  imports: [SafeHtmlPipe, CodeHighlighter, ScSheet, ScSheetClose, SiXIcon],
   template: `
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <!-- Icon Grid -->
@@ -106,7 +106,7 @@ import { SafeHtmlPipe } from './safe-html.pipe';
                   </div>
                   <div>
                     <h4 class="text-sm font-medium text-gray-700">SVG Code</h4>
-                    <sc-code-highlighter
+                    <app-code-highlighter
                       [code]="selectedIcon.svgContent"
                       language="angular-html"
                     />
@@ -116,7 +116,7 @@ import { SafeHtmlPipe } from './safe-html.pipe';
                       <h4 class="text-sm font-medium text-gray-700">
                         Component Code
                       </h4>
-                      <sc-code-highlighter
+                      <app-code-highlighter
                         [code]="selectedIcon.componentContent"
                         language="angular-ts"
                       />
