@@ -1,14 +1,6 @@
-import {
-  Tree,
-  formatFiles,
-  generateFiles,
-  names,
-  workspaceRoot,
-} from '@nx/devkit';
-import * as fs from 'fs';
-import * as path from 'path';
+import { Tree } from '@nx/devkit';
 
-import { getSvgAttributes, getSvgTagContent } from '../../utils';
+import { generateIconSet } from '../../utils/icon-set/generate-icon-set';
 import { RemixiconGeneratorSchema } from './schema';
 
 export async function remixiconGenerator(
@@ -16,114 +8,10 @@ export async function remixiconGenerator(
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   options: RemixiconGeneratorSchema,
 ) {
-  const iconsDestinationPath = 'libs/remixicon';
-
-  //1
-  const filledIconsSourcePath = 'node_modules/remixicon/icons';
-  const filledIconsDestinationPath = path.join(iconsDestinationPath, 'src');
-
-  generateIconsComponents(
-    tree,
-    filledIconsSourcePath,
-    filledIconsDestinationPath,
-  );
-
-  await formatFiles(tree);
-}
-
-function generateIconsComponents(
-  tree: Tree,
-  iconsSourcePath: string,
-  iconsDestinationPath: string,
-) {
-  //remove icons
-  fs.rmSync(path.join(workspaceRoot, iconsDestinationPath, 'icons'), {
-    recursive: true,
-    force: true,
-  });
-
-  const exports = [];
-
-  visitAllSvgFiles(tree, iconsSourcePath, iconsDestinationPath, exports, a);
-
-  tree.write(path.join(iconsDestinationPath, 'index.ts'), exports.join('\r\n'));
-}
-
-/**
- * Run the callback on all files inside the specified path
- */
-function visitAllSvgFiles(
-  tree: Tree,
-  path: string,
-  iconsDestinationPath: string,
-  exports: string[],
-  callback: (
-    tree: Tree,
-    filePath: string,
-    iconsDestinationPath: string,
-    exports: string[],
-  ) => void,
-) {
-  tree.children(path).forEach((fileName) => {
-    const filePath = `${path}/${fileName}`;
-    if (!tree.isFile(filePath)) {
-      visitAllSvgFiles(tree, filePath, iconsDestinationPath, exports, callback);
-    } else {
-      callback(tree, filePath, iconsDestinationPath, exports);
-    }
+  await generateIconSet(tree, {
+    libraryPath: 'libs/remixicon',
+    variants: [{ source: 'node_modules/remixicon/icons', recursive: true }],
   });
 }
-
-const a = function f(
-  tree: Tree,
-  filePath: string,
-  iconsDestinationPath: string,
-  exports: string[],
-) {
-  const name = path.parse(filePath).name;
-
-  const svgFileContent = tree.read(path.join(filePath), 'utf-8');
-
-  const svgTagContent = getSvgTagContent(svgFileContent);
-
-  const svgFileName = `${names(name).fileName}-icon`;
-  const svgClassName = `Si${names(name).className}Icon`;
-  const svgSelector = `si${names(name).className}Icon`;
-
-  exports.push(`export * from './icons/${svgFileName}';`);
-
-  const svgAttributes = getSvgAttributes(svgFileContent);
-
-  const width = svgAttributes.width;
-  const height = svgAttributes.height;
-  const viewBox = svgAttributes.viewBox;
-  const fill = svgAttributes.fill;
-  const stroke = svgAttributes.stroke;
-  const strokeWidth = svgAttributes.strokeWidth;
-  const strokeLinecap = svgAttributes.strokeLinecap;
-  const strokeLinejoin = svgAttributes.strokeLinejoin;
-
-  const o = {
-    svgTagContent,
-    svgFileName,
-    svgClassName,
-    svgSelector,
-    width,
-    height,
-    viewBox,
-    fill,
-    stroke,
-    strokeWidth,
-    strokeLinecap,
-    strokeLinejoin,
-  };
-
-  generateFiles(
-    tree,
-    path.join(__dirname, 'files', 'component'),
-    path.join(iconsDestinationPath, 'icons'),
-    o,
-  );
-};
 
 export default remixiconGenerator;

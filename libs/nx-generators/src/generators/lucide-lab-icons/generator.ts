@@ -1,15 +1,6 @@
-import {
-  Tree,
-  formatFiles,
-  generateFiles,
-  names,
-  updateJson,
-  workspaceRoot,
-} from '@nx/devkit';
-import * as fs from 'fs';
-import * as path from 'path';
+import { Tree } from '@nx/devkit';
 
-import { getSvgAttributes, getSvgTagContent } from '../../utils';
+import { generateIconSet } from '../../utils/icon-set/generate-icon-set';
 import { LucideLabIconsGeneratorSchema } from './schema';
 
 export async function lucideLabIconsGenerator(
@@ -17,100 +8,11 @@ export async function lucideLabIconsGenerator(
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   options: LucideLabIconsGeneratorSchema,
 ) {
-  const iconsLibPath = 'libs/lucide-lab-icons';
-
-  const iconsSourcePath = 'node_modules/@lucide/lab/icons';
-  const iconsDestinationPath = path.join(iconsLibPath, 'src');
-
-  generateIconsComponents(
-    tree,
-    iconsLibPath,
-    iconsSourcePath,
-    iconsDestinationPath,
-  );
-
-  await formatFiles(tree);
-}
-
-function generateIconsComponents(
-  tree: Tree,
-  iconsLibPath: string,
-  iconsSourcePath: string,
-  iconsDestinationPath: string,
-) {
-  //remove icons
-  fs.rmSync(path.join(workspaceRoot, iconsDestinationPath, 'icons'), {
-    recursive: true,
-    force: true,
-  });
-
-  const exports = [];
-  tree.children(iconsSourcePath).forEach((fileName) => {
-    const name = path.parse(fileName).name;
-
-    const svgFileContent = tree.read(
-      path.join(iconsSourcePath, fileName),
-      'utf-8',
-    );
-
-    const svgTagContent = getSvgTagContent(svgFileContent);
-
-    const svgFileName = `${names(name).fileName}-icon`;
-    const svgClassName = `Si${names(name).className}Icon`;
-    const svgSelector = `si${names(name).className}Icon`;
-
-    exports.push(`export * from './icons/${svgFileName}';`);
-
-    const svgAttributes = getSvgAttributes(svgFileContent);
-
-    const width = svgAttributes.width;
-    const height = svgAttributes.height;
-    const viewBox = svgAttributes.viewBox;
-    const fill = svgAttributes.fill;
-    const stroke = svgAttributes.stroke;
-    const strokeWidth = svgAttributes.strokeWidth;
-    const strokeLinecap = svgAttributes.strokeLinecap;
-    const strokeLinejoin = svgAttributes.strokeLinejoin;
-
-    const o = {
-      svgTagContent,
-      svgFileName,
-      svgClassName,
-      svgSelector,
-      width,
-      height,
-      viewBox,
-      fill,
-      stroke,
-      strokeWidth,
-      strokeLinecap,
-      strokeLinejoin,
-    };
-
-    generateFiles(
-      tree,
-      path.join(__dirname, 'files', 'component'),
-      path.join(iconsDestinationPath, 'icons'),
-      o,
-    );
-  });
-
-  tree.write(path.join(iconsDestinationPath, 'index.ts'), exports.join('\r\n'));
-
-  const lucideIconsPackageJsonPath = path.join(
-    workspaceRoot,
-    'node_modules',
-    '@lucide/lab',
-    'package.json',
-  );
-  const packageJson = JSON.parse(
-    fs.readFileSync(lucideIconsPackageJsonPath, 'utf-8'),
-  ) as { version: string; description: string };
-  const packageVersion = packageJson.version;
-
-  updateJson(tree, path.join(iconsLibPath, 'package.json'), (packageJson) => {
-    packageJson.description = `Icons generated based on lucide-lab-icons v${packageVersion}`;
-    return packageJson;
+  await generateIconSet(tree, {
+    libraryPath: 'libs/lucide-lab-icons',
+    variants: [{ source: 'node_modules/@lucide/lab/icons' }],
+    hostAttributes: { end: { 'data-slot': 'icon' } },
+    description: { upstreamPackage: '@lucide/lab', label: 'lucide-lab-icons' },
   });
 }
 
