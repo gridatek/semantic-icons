@@ -1,8 +1,8 @@
 name: Nx Migrate
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '0 1 * * *' # Daily at 1 AM
+  # schedule:
+  #   - cron: '0 1 * * *' # Daily at 1 AM
 
 jobs:
   nx-migrate:
