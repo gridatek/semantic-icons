@@ -1,8 +1,18 @@
 import { expect, test } from '@playwright/test';
 
-test('has title', async ({ page }) => {
+test('opens and closes icon details in the showcase', async ({ page }) => {
   await page.goto('/');
 
-  // Expect h1 to contain a substring.
-  // expect(await page.locator('h1').innerText()).toContain('Welcome');
+  await expect(
+    page.getByRole('heading', { name: 'SVG Icon Library Showcase' }),
+  ).toBeVisible();
+
+  // Heroicons provides multiple sizes and styles with the same name.
+  await page.getByRole('button', { name: 'academic-cap' }).first().click();
+  const details = page.getByRole('dialog', { name: 'Icon Details' });
+  await expect(
+    details.getByText('academic-cap', { exact: true }),
+  ).toBeVisible();
+  await details.getByRole('button', { name: 'Close' }).click();
+  await expect(details).toBeHidden();
 });
