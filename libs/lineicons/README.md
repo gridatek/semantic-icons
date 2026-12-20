@@ -1,46 +1,42 @@
 # @semantic-icons/lineicons
 
-`@semantic-icons/lineicons` helps developers to use [Line icons](https://lineicons.com/icons) inside [Angular](https://angular.dev) projects.
+[Lineicons](https://lineicons.com/icons) for Angular. This package contains the regular SVG set from Lineicons.
 
-## Supported versions
+Generated from [lineicons v1.3.2](https://www.npmjs.com/package/lineicons/v/1.3.2). The declared peer dependency is `@angular/core >=17.1.0`.
 
-| @semantic-icons/lineicons | Angular   | Lineicons |
-| ------------------------- | --------- | --------- |
-| 0.x.x                     | >= 17.1.0 | 1.3.2     |
-
-## Usage
-
-First, install `@semantic-icons/lineicons` from npm:
+## Install
 
 ```sh
 npm install @semantic-icons/lineicons
 ```
 
-Now each icon can be imported individually as an Angular component:
+## Usage
 
-```js
-import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
+```ts
+import { Component } from '@angular/core';
 
-import { SiTrophy1Icon } from '@semantic-icons/lineicons';
+import { SiHeartIcon } from '@semantic-icons/lineicons';
 
 @Component({
-  selector: 'app-home-page',
+  selector: 'app-icon-example',
   standalone: true,
-  imports: [SiTrophy1Icon],
+  imports: [SiHeartIcon],
   template: `
-    <svg class="size-6" siTrophy1Icon></svg>
+    <span>
+      <svg siHeartIcon width="24" height="24"></svg>
+      Favorites
+    </span>
   `,
-  styles: ``,
-  encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export default class HomePage {}
+export class IconExampleComponent {}
 ```
 
-The icons can be imported from `@semantic-icons/lineicons`.
+The SVG is decorative by default. The adjacent text conveys its meaning.
 
-Icons use the Angular naming convention and are always prefixed with the word `si` and suffixed with the word `icon`.
+Browse the [606 exported components](https://github.com/gridatek/semantic-icons/blob/main/libs/lineicons/src/index.ts) to find another icon.
+
+The heart has a fill on the inner SVG path. To give it the same color as the label, add a global CSS rule for `svg[siHeartIcon] path` with `fill: currentColor`.
 
 ## License
 
-MIT © 2024-2026 Khalil LAGRIDA
+The Angular components use the [MIT license](https://github.com/gridatek/semantic-icons/blob/main/LICENSE). See [Lineicons](https://lineicons.com/icons) for the original artwork and its terms.

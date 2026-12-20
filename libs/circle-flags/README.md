@@ -1,46 +1,48 @@
 # @semantic-icons/circle-flags
 
-`@semantic-icons/circle-flags` helps developers to use [Circle flags](https://hatscripts.github.io/circle-flags) inside [Angular](https://angular.dev) projects.
+[Circle Flags](https://hatscripts.github.io/circle-flags) for Angular. Use circular flags for countries, languages and other symbols. Choose the import path by what the code represents.
 
-## Supported versions
+Generated from [circle-flags v2.8.3](https://www.npmjs.com/package/circle-flags/v/2.8.3). The declared peer dependency is `@angular/core >=17.1.0`.
 
-| @semantic-icons/circle-flags | Angular   | Circle-flags |
-| ---------------------------- | --------- | ------------ |
-| 0.x.x                        | >= 17.1.0 | 1.0.0        |
-
-## Usage
-
-First, install `@semantic-icons/circle-flags` from npm:
+## Install
 
 ```sh
 npm install @semantic-icons/circle-flags
 ```
 
-Now each icon can be imported individually as an Angular component:
+## Usage
 
-```js
-import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
+```ts
+import { Component } from '@angular/core';
 
 import { SiFrFlagIcon } from '@semantic-icons/circle-flags';
 
 @Component({
-  selector: 'app-home-page',
+  selector: 'app-icon-example',
   standalone: true,
   imports: [SiFrFlagIcon],
   template: `
-    <svg class="size-36" siFrFlagIcon></svg>
+    <span>
+      <svg siFrFlagIcon width="24" height="24"></svg>
+      France
+    </span>
   `,
-  styles: ``,
-  encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export default class HomePage {}
+export class IconExampleComponent {}
 ```
 
-The regular icons can be imported from `@semantic-icons/circle-flags`, the other icons can be imported from `@semantic-icons/circle-flags/other`, the language icons can be imported from `@semantic-icons/circle-flags/language`.
+The SVG is decorative by default. The adjacent text conveys its meaning.
 
-Icons use the Angular naming convention and are always prefixed with the word `si` and suffixed with the words `flag icon`.
+## Import paths
+
+| Set                                                                                                          | Import from                             | Example           | Exports |
+| ------------------------------------------------------------------------------------------------------------ | --------------------------------------- | ----------------- | ------: |
+| [Countries and regions](https://github.com/gridatek/semantic-icons/blob/main/libs/circle-flags/src/index.ts) | `@semantic-icons/circle-flags`          | `SiFrFlagIcon`    |     430 |
+| [Languages](https://github.com/gridatek/semantic-icons/blob/main/libs/circle-flags/language/src/index.ts)    | `@semantic-icons/circle-flags/language` | `SiEnFlagIcon`    |     201 |
+| [Other flags](https://github.com/gridatek/semantic-icons/blob/main/libs/circle-flags/other/src/index.ts)     | `@semantic-icons/circle-flags/other`    | `SiEarthFlagIcon` |      14 |
+
+The same code can mean different things. For example, `fr` represents France in the main package and French in `/language`. Keep a visible label next to the flag.
 
 ## License
 
-MIT © 2024-2026 Khalil LAGRIDA
+The Angular components use the [MIT license](https://github.com/gridatek/semantic-icons/blob/main/LICENSE). See [Circle Flags](https://hatscripts.github.io/circle-flags) for the original artwork and its terms.

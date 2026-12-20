@@ -1,46 +1,42 @@
 # @semantic-icons/bootstrap-icons
 
-`@semantic-icons/bootstrap-icons` helps developers to use [Bootstrap icons](https://icons.getbootstrap.com) inside [Angular](https://angular.dev) projects.
+[Bootstrap Icons](https://icons.getbootstrap.com) for Angular. Bootstrap Icons work as standalone SVG components without Bootstrap CSS or an icon font.
 
-## Supported versions
+Generated from [bootstrap-icons v1.13.2](https://www.npmjs.com/package/bootstrap-icons/v/1.13.2). The declared peer dependency is `@angular/core >=17.1.0`.
 
-| @semantic-icons/bootstrap-icons | Angular   | Bootstrap-icons |
-| ------------------------------- | --------- | --------------- |
-| 0.x.x                           | >= 17.1.0 | 1.11.3          |
-
-## Usage
-
-First, install `@semantic-icons/bootstrap-icons` from npm:
+## Install
 
 ```sh
 npm install @semantic-icons/bootstrap-icons
 ```
 
-Now each icon can be imported individually as an Angular component:
+## Usage
 
-```js
-import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
+```ts
+import { Component } from '@angular/core';
 
-import { SiBalloonIcon } from '@semantic-icons/bootstrap-icons';
+import { SiHeartIcon } from '@semantic-icons/bootstrap-icons';
 
 @Component({
-  selector: 'app-home-page',
+  selector: 'app-icon-example',
   standalone: true,
-  imports: [SiBalloonIcon],
+  imports: [SiHeartIcon],
   template: `
-    <svg class="text-blue-500 size-6" siBalloonIcon></svg>
+    <span>
+      <svg siHeartIcon width="24" height="24"></svg>
+      Favorites
+    </span>
   `,
-  styles: ``,
-  encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export default class HomePage {}
+export class IconExampleComponent {}
 ```
 
-The icons can be imported from `@semantic-icons/bootstrap-icons`.
+The SVG is decorative by default. The adjacent text conveys its meaning.
 
-Icons use the Angular naming convention and are always prefixed with the word `si` and suffixed with the word `icon`.
+Browse the [2,078 exported components](https://github.com/gridatek/semantic-icons/blob/main/libs/bootstrap-icons/src/index.ts) to find another icon.
+
+For a filled heart, replace `SiHeartIcon` and `siHeartIcon` with `SiHeartFillIcon` and `siHeartFillIcon`. Both use `currentColor`, so the SVG inherits the text color.
 
 ## License
 
-MIT © 2024-2026 Khalil LAGRIDA
+The Angular components use the [MIT license](https://github.com/gridatek/semantic-icons/blob/main/LICENSE). See [Bootstrap Icons](https://icons.getbootstrap.com) for the original artwork and its terms.

@@ -1,46 +1,51 @@
 # @semantic-icons/tabler-icons
 
-`@semantic-icons/tabler-icons` helps developers to use [Tabler icons](https://tabler.io/icons) inside [Angular](https://angular.dev) projects.
+[Tabler Icons](https://tabler.io/icons) for Angular. Tabler provides outline and filled icons through two entry points. The outline set has more designs.
 
-## Supported versions
+Generated from [@tabler/icons v3.60.0](https://www.npmjs.com/package/@tabler/icons/v/3.60.0). The declared peer dependency is `@angular/core >=17.1.0`.
 
-| @semantic-icons/tabler-icons | Angular   | Tabler-icons |
-| ---------------------------- | --------- | ------------ |
-| 0.x.x                        | >= 17.1.0 | 3.24.0       |
-
-## Usage
-
-First, install `@semantic-icons/tabler-icons` from npm:
+## Install
 
 ```sh
 npm install @semantic-icons/tabler-icons
 ```
 
-Now each icon can be imported individually as an Angular component:
+## Usage
 
-```js
-import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
+```ts
+import { Component } from '@angular/core';
 
-import { SiCakeIcon } from '@semantic-icons/tabler-icons/outline';
+import { SiHeartIcon } from '@semantic-icons/tabler-icons/outline';
 
 @Component({
-  selector: 'app-home-page',
+  selector: 'app-icon-example',
   standalone: true,
-  imports: [SiCakeIcon],
+  imports: [SiHeartIcon],
   template: `
-    <svg class="text-blue-500 size-6" siCakeIcon></svg>
+    <span>
+      <svg siHeartIcon width="24" height="24"></svg>
+      Favorites
+    </span>
   `,
-  styles: ``,
-  encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export default class HomePage {}
+export class IconExampleComponent {}
 ```
 
-The outline icons can be imported from `@semantic-icons/tabler-icons/outline`, the filled icons can be imported from `@semantic-icons/tabler-icons/filled`.
+The SVG is decorative by default. The adjacent text conveys its meaning.
 
-Icons use the Angular naming convention and are always prefixed with the word `si` and suffixed with the word `icon`.
+## Import paths
+
+| Set                                                                                                    | Import from                            | Example       | Exports |
+| ------------------------------------------------------------------------------------------------------ | -------------------------------------- | ------------- | ------: |
+| [Outline](https://github.com/gridatek/semantic-icons/blob/main/libs/tabler-icons/outline/src/index.ts) | `@semantic-icons/tabler-icons/outline` | `SiHeartIcon` |   5,701 |
+| [Filled](https://github.com/gridatek/semantic-icons/blob/main/libs/tabler-icons/filled/src/index.ts)   | `@semantic-icons/tabler-icons/filled`  | `SiHeartIcon` |   1,376 |
+
+Switch the heart to `/filled` by changing its import path. Keep `siHeartIcon` in the template.
+
+## Upgrading the filled set
+
+The spelling of the confused face changed. Replace `SiMoodConfuzedIcon` with `SiMoodConfusedIcon` and `siMoodConfuzedIcon` with `siMoodConfusedIcon`.
 
 ## License
 
-MIT © 2024-2026 Khalil LAGRIDA
+The Angular components use the [MIT license](https://github.com/gridatek/semantic-icons/blob/main/LICENSE). See [Tabler Icons](https://tabler.io/icons) for the original artwork and its terms.

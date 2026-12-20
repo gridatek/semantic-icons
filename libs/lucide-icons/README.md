@@ -1,46 +1,46 @@
 # @semantic-icons/lucide-icons
 
-`@semantic-icons/lucide-icons` helps developers to use [Lucide icons](https://lucide.dev/icons) inside [Angular](https://angular.dev) projects.
+[Lucide](https://lucide.dev/icons) for Angular. Use Lucide's stroke icons for controls, navigation and labels.
 
-## Supported versions
+Generated from [lucide-static v1.94.0](https://www.npmjs.com/package/lucide-static/v/1.94.0). The declared peer dependency is `@angular/core >=17.1.0`.
 
-| @semantic-icons/lucide-icons | Angular   | Lucide-icons |
-| ---------------------------- | --------- | ------------ |
-| 0.x.x                        | >= 17.1.0 | 0.462.0      |
-
-## Usage
-
-First, install `@semantic-icons/lucide-icons` from npm:
+## Install
 
 ```sh
 npm install @semantic-icons/lucide-icons
 ```
 
-Now each icon can be imported individually as an Angular component:
+## Usage
 
-```js
-import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
+```ts
+import { Component } from '@angular/core';
 
 import { SiBirdIcon } from '@semantic-icons/lucide-icons';
 
 @Component({
-  selector: 'app-home-page',
+  selector: 'app-icon-example',
   standalone: true,
   imports: [SiBirdIcon],
   template: `
-    <svg class="text-blue-500 size-6" siBirdIcon></svg>
+    <span>
+      <svg siBirdIcon width="24" height="24"></svg>
+      Birds
+    </span>
   `,
-  styles: ``,
-  encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export default class HomePage {}
+export class IconExampleComponent {}
 ```
 
-The icons can be imported from `@semantic-icons/lucide-icons`.
+The SVG is decorative by default. The adjacent text conveys its meaning.
 
-Icons use the Angular naming convention and are always prefixed with the word `si` and suffixed with the word `icon`.
+Browse the [2,199 exported components](https://github.com/gridatek/semantic-icons/blob/main/libs/lucide-icons/src/index.ts) to find another icon.
+
+The bird inherits the text color through `currentColor`. For a heavier stroke, add `stroke-width="2.5"` to the SVG.
+
+## Upgrading Lucide
+
+For the horizontal link, change `SiLink2Icon` to `SiLinkHorizontalIcon` and `siLink2Icon` to `siLinkHorizontalIcon`. `SiGridLinesIcon` now comes from `@semantic-icons/lucide-icons` and keeps its `siGridLinesIcon` selector.
 
 ## License
 
-MIT © 2024-2026 Khalil LAGRIDA
+The Angular components use the [MIT license](https://github.com/gridatek/semantic-icons/blob/main/LICENSE). See [Lucide](https://lucide.dev/icons) for the original artwork and its terms.

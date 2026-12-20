@@ -1,46 +1,47 @@
 # @semantic-icons/flowbite-icons
 
-`@semantic-icons/flowbite-icons` helps developers to use [Flowbite icons](https://flowbite.com/icons) inside [Angular](https://angular.dev) projects.
+[Flowbite Icons](https://flowbite.com/icons) for Angular. Flowbite provides outline and solid icons. You can use the components without adding Flowbite or Tailwind CSS to your app.
 
-## Supported versions
+Generated from [flowbite-icons v1.5.0](https://www.npmjs.com/package/flowbite-icons/v/1.5.0). The declared peer dependency is `@angular/core >=17.1.0`.
 
-| @semantic-icons/flowbite-icons | Angular   | Flowbite-icons |
-| ------------------------------ | --------- | -------------- |
-| 0.x.x                          | >= 17.1.0 | 1.3.0          |
-
-## Usage
-
-First, install `@semantic-icons/flowbite-icons` from npm:
+## Install
 
 ```sh
 npm install @semantic-icons/flowbite-icons
 ```
 
-Now each icon can be imported individually as an Angular component:
+## Usage
 
-```js
-import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
+```ts
+import { Component } from '@angular/core';
 
-import { SiBellIcon } from '@semantic-icons/flowbite-icons/solid';
+import { SiHeartIcon } from '@semantic-icons/flowbite-icons/outline';
 
 @Component({
-  selector: 'app-home-page',
+  selector: 'app-icon-example',
   standalone: true,
-  imports: [SiBellIcon],
+  imports: [SiHeartIcon],
   template: `
-    <svg class="size-6 text-blue-500" siBellIcon></svg>
+    <span>
+      <svg siHeartIcon width="24" height="24"></svg>
+      Favorites
+    </span>
   `,
-  styles: ``,
-  encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export default class HomePage {}
+export class IconExampleComponent {}
 ```
 
-The outline icons can be imported from `@semantic-icons/flowbite-icons/outline`, the filled icons can be imported from `@semantic-icons/flowbite-icons/solid`.
+The SVG is decorative by default. The adjacent text conveys its meaning.
 
-Icons use the Angular naming convention and are always prefixed with the word `si` and suffixed with the word `icon`.
+## Import paths
+
+| Set                                                                                                      | Import from                              | Example       | Exports |
+| -------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ------------- | ------: |
+| [Outline](https://github.com/gridatek/semantic-icons/blob/main/libs/flowbite-icons/outline/src/index.ts) | `@semantic-icons/flowbite-icons/outline` | `SiHeartIcon` |     411 |
+| [Solid](https://github.com/gridatek/semantic-icons/blob/main/libs/flowbite-icons/solid/src/index.ts)     | `@semantic-icons/flowbite-icons/solid`   | `SiHeartIcon` |     340 |
+
+For a filled heart, change the import path from `/outline` to `/solid`. The selector stays `siHeartIcon`. Some icons appear in only one style.
 
 ## License
 
-MIT © 2024-2026 Khalil LAGRIDA
+The Angular components use the [MIT license](https://github.com/gridatek/semantic-icons/blob/main/LICENSE). See [Flowbite Icons](https://flowbite.com/icons) for the original artwork and its terms.

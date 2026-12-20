@@ -1,50 +1,53 @@
-# nx-generators
+# @semantic-icons/nx-generators
 
-Nx generators that turn the SVG files of upstream icon packages into the `@semantic-icons/*` Angular libraries.
+This package builds the standalone Angular components in the [Semantic Icons workspace](https://github.com/gridatek/semantic-icons). Each generator reads SVGs from an installed npm package and writes components, exports and the source version into the target library.
 
-Each generator is run with `nx generate @semantic-icons/nx-generators:<name>` (for example `heroicons`). The nightly `Generate icons` workflow runs all of them.
+## Preview a change
 
-## How the generators work
+From the repository root, install the locked dependencies and build the generators. Use the library folder name as the generator name.
 
-Every icon set except `simple-icons` uses the shared `generateIconSet` function in [`src/utils/icon-set/generate-icon-set.ts`](src/utils/icon-set/generate-icon-set.ts) and the shared component template next to it. A generator only describes its icon set:
+```sh
+npm ci
+npx nx build nx-generators
+npx nx generate @semantic-icons/nx-generators:tabler-icons --dry-run
+```
+
+Remove `--dry-run` to write the files. Inspect the changes before committing, especially deletions in `src/icons`. The [Generate icons workflow](https://github.com/gridatek/semantic-icons/actions/workflows/generate-icons.yml) runs every registered icon set daily and on demand.
+
+## How generation works
+
+Fourteen libraries use [generateIconSet](https://github.com/gridatek/semantic-icons/blob/main/libs/nx-generators/src/utils/icon-set/generate-icon-set.ts). Each variant maps an SVG directory to an Angular entry point. For example, Tabler has two styles.
 
 ```ts
 await generateIconSet(tree, {
   libraryPath: 'libs/tabler-icons',
+  upstreamPackage: '@tabler/icons',
   variants: [
     { source: 'node_modules/@tabler/icons/icons/filled', destination: 'filled' },
     { source: 'node_modules/@tabler/icons/icons/outline', destination: 'outline' },
   ],
   hostAttributes: { start: { role: 'img' } },
-  upstreamPackage: '@tabler/icons',
 });
 ```
 
-Each generator records the installed upstream version in the library's `package.json` description. Set `upstreamPackage` when the npm package name differs from the library folder name.
-
-For each variant, `generateIconSet`:
-
-1. Writes one standalone component per `.svg` file in `source` (sub-folders too if `recursive: true`).
-2. Removes obsolete files from `<libraryPath>/<destination>/src/icons`.
-3. Writes `<libraryPath>/<destination>/src/index.ts`, exporting every component.
-
-Other options: `suffix` (the word after the icon name, `Icon` by default), `filter`, `defaultAttributes`, and `onIconGenerated` for extra output such as the showcase's `heroicons.json`. See the `IconSetConfig` type for details.
-
-To add an icon set:
-
-1. Install the upstream package as a dev dependency.
-2. Create the Angular library under `libs/`, with one secondary entry point per variant.
-3. Add a generator here (`nx g @nx/plugin:generator`), using `generateIconSet` as above.
-4. Add a step for it to `.github/workflows/generate-icons.yml`.
+- Omit `destination` for the main entry point. Use `recursive: true` to include SVGs in nested folders.
+- Each variant writes components under `src/icons`, removes obsolete files there and rebuilds `src/index.ts`. Keep hand-written files outside those directories.
+- Set `suffix` for names such as `SiFrFlagIcon`. Use `filter` to skip files, `defaultAttributes` for missing SVG attributes and `hostAttributes` for static attributes on the host SVG.
+- Use `onIconGenerated` for additional output. Heroicons uses it to collect metadata for the showcase.
+- The library folder supplies the description label and the default npm package name. Set `upstreamPackage` when the dependency name differs. For example, the Lucide Lab generator reads the version from `node_modules/@lucide/lab/package.json` and writes `Icons generated based on lucide-lab-icons v<version>`.
 
 ## Simple Icons
 
-The Simple Icons generator uses a [reviewed list of brand names](src/generators/simple-icons/brand-names.json). When an upstream update adds icons, follow the [naming guide](src/generators/simple-icons/ICON_NAMING.md) to add the missing slugs before regenerating.
+The dedicated Simple Icons generator reads a [reviewed slug map](https://github.com/gridatek/semantic-icons/blob/main/libs/nx-generators/src/generators/simple-icons/brand-names.json) to preserve brand capitalization. Missing mappings stop generation before files change. Follow the [naming guide](https://github.com/gridatek/semantic-icons/blob/main/libs/nx-generators/src/generators/simple-icons/ICON_NAMING.md) to review new slugs and check the generation report.
 
-## Building
+## Add a library
 
-Run `nx build nx-generators` to build the library.
+1. Add the source package as a development dependency. Create a publishable Angular library under `libs/` with the import path `@semantic-icons/<name>`.
+2. Create any secondary entry points for styles or sizes. Match their paths to the variant destinations.
+3. Add a generator under `src/generators` and register its factory and schema in [generators.json](https://github.com/gridatek/semantic-icons/blob/main/libs/nx-generators/generators.json).
+4. Add the generation command to `.github/workflows/generate-icons.yml`. Document the package and its import paths in the root and library READMEs.
+5. Build and test the generators, preview the new generator and check the generated library build.
 
-## Running unit tests
-
-Run `nx test nx-generators` to execute the unit tests via [Jest](https://jestjs.io).
+```sh
+npx nx run-many -t lint test build -p nx-generators --parallel=1
+```

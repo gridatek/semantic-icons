@@ -1,46 +1,47 @@
 # @semantic-icons/flag-icons
 
-`@semantic-icons/flag-icons` helps developers to use [Flag icons](https://flagicons.lipis.dev) inside [Angular](https://angular.dev) projects.
+[Flag Icons](https://flagicons.lipis.dev) for Angular. Choose rectangular or square flags by import path. Both shapes use the same component names.
 
-## Supported versions
+Generated from [flag-icons v7.9.0](https://www.npmjs.com/package/flag-icons/v/7.9.0). The declared peer dependency is `@angular/core >=17.1.0`.
 
-| @semantic-icons/flag-icons | Angular   | Flag-icons |
-| -------------------------- | --------- | ---------- |
-| 0.x.x                      | >= 17.1.0 | 7.2.3      |
-
-## Usage
-
-First, install `@semantic-icons/flag-icons` from npm:
+## Install
 
 ```sh
 npm install @semantic-icons/flag-icons
 ```
 
-Now each icon can be imported individually as an Angular component:
+## Usage
 
-```js
-import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
+```ts
+import { Component } from '@angular/core';
 
-import { SiMaFlagIcon } from '@semantic-icons/flag-icons/square';
+import { SiFrFlagIcon } from '@semantic-icons/flag-icons/rectangle';
 
 @Component({
-  selector: 'app-home-page',
+  selector: 'app-icon-example',
   standalone: true,
-  imports: [SiMaFlagIcon],
+  imports: [SiFrFlagIcon],
   template: `
-    <svg class="size-36" siMaFlagIcon></svg>
+    <span>
+      <svg siFrFlagIcon width="32" height="24"></svg>
+      France
+    </span>
   `,
-  styles: ``,
-  encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export default class HomePage {}
+export class IconExampleComponent {}
 ```
 
-The square shaped icons can be imported from `@semantic-icons/flag-icons/square`, the rectangle shaped icons can be imported from `@semantic-icons/flag-icons/rectangle`.
+The SVG is decorative by default. The adjacent text conveys its meaning.
 
-Icons use the Angular naming convention and are always prefixed with the word `si` and suffixed with the words `flag icon`.
+## Import paths
+
+| Set                                                                                                            | Import from                            | Example        | Exports |
+| -------------------------------------------------------------------------------------------------------------- | -------------------------------------- | -------------- | ------: |
+| [Rectangle (4:3)](https://github.com/gridatek/semantic-icons/blob/main/libs/flag-icons/rectangle/src/index.ts) | `@semantic-icons/flag-icons/rectangle` | `SiFrFlagIcon` |     278 |
+| [Square (1:1)](https://github.com/gridatek/semantic-icons/blob/main/libs/flag-icons/square/src/index.ts)       | `@semantic-icons/flag-icons/square`    | `SiFrFlagIcon` |     278 |
+
+For a square flag, change the import to `/square` and give the SVG equal width and height. Both variants of the French flag use `siFrFlagIcon`, so import just one shape per component.
 
 ## License
 
-MIT © 2024-2026 Khalil LAGRIDA
+The Angular components use the [MIT license](https://github.com/gridatek/semantic-icons/blob/main/LICENSE). See [Flag Icons](https://flagicons.lipis.dev) for the original artwork and its terms.
