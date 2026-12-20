@@ -13,7 +13,13 @@ import {
     <%- svgTagContent %>
   `,
   host: {
+  <% for (const [key, value] of hostAttributesStart) { -%>
+    '<%- key %>': '<%- value %>',
+  <% } -%>
     '[attr.aria-hidden]': 'ariaHidden()',
+  <% for (const [key, value] of hostAttributesAfterAriaHidden) { -%>
+    '<%- key %>': '<%- value %>',
+  <% } -%>
     '[attr.xmlns]': 'xmlns',
   <% if(width) { -%>
     '[attr.width]': 'width()',
@@ -38,6 +44,9 @@ import {
   <% } -%>
   <% if(strokeLinejoin) { -%>
     '[attr.stroke-linejoin]': 'strokeLinejoin()',
+  <% } -%>
+  <% for (const [key, value] of hostAttributesEnd) { -%>
+    '<%- key %>': '<%- value %>',
   <% } -%>
   },
   styles: ``,
