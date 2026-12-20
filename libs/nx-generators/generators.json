@@ -45,11 +45,6 @@
       "schema": "./src/generators/simple-icons/schema.json",
       "description": "simple-icons generator"
     },
-    "simple-icons-data": {
-      "factory": "./src/generators/simple-icons-data/generator",
-      "schema": "./src/generators/simple-icons-data/schema.json",
-      "description": "simple-icons-data generator"
-    },
     "lineicons": {
       "factory": "./src/generators/lineicons/generator",
       "schema": "./src/generators/lineicons/schema.json",
