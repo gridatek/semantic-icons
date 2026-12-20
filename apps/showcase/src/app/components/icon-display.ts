@@ -1,18 +1,13 @@
+import { Dialog } from '@angular/cdk/dialog';
+import { OverlayPositionBuilder } from '@angular/cdk/overlay';
 import {
   Component,
-  Signal,
   TemplateRef,
   ViewEncapsulation,
   inject,
   viewChild,
 } from '@angular/core';
 
-import {
-  ScSheet,
-  ScSheetClose,
-  ScSheetConfig,
-  ScSheetManager,
-} from '@semantic-components/ui';
 import { SiXIcon } from '@semantic-icons/lucide-icons';
 import { Icon } from '@semantic-icons/nx-generators';
 
@@ -22,7 +17,7 @@ import { SafeHtmlPipe } from './safe-html.pipe';
 
 @Component({
   selector: 'app-icon-display',
-  imports: [SafeHtmlPipe, CodeHighlighter, ScSheet, ScSheetClose, SiXIcon],
+  imports: [SafeHtmlPipe, CodeHighlighter, SiXIcon],
   template: `
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <!-- Icon Grid -->
@@ -60,17 +55,26 @@ import { SafeHtmlPipe } from './safe-html.pipe';
         </div>
       </div>
 
-      <ng-template #sheet>
+      <ng-template #sheet let-dialogRef="dialogRef">
         <!-- Icon Details -->
-        <div sc-sheet>
-          <div class="max-h-screen overflow-y-auto">
-            <button sc-sheet-close>
+        <div
+          class="relative h-full overflow-y-auto border-l bg-white shadow-lg motion-safe:animate-in motion-safe:slide-in-from-right"
+        >
+          <div class="p-6">
+            <button
+              class="absolute right-4 top-4 cursor-pointer rounded-sm p-1 text-gray-600 hover:text-gray-900"
+              (click)="dialogRef.close()"
+              type="button"
+            >
               <svg class="size-4" siXIcon></svg>
               <span class="sr-only">Close</span>
             </button>
 
             <div class="px-4 py-5 sm:p-6">
-              <h3 class="text-lg font-medium text-gray-900 mb-4">
+              <h3
+                class="text-lg font-medium text-gray-900 mb-4"
+                id="icon-details-title"
+              >
                 Icon Details
               </h3>
 
@@ -134,26 +138,23 @@ import { SafeHtmlPipe } from './safe-html.pipe';
   encapsulation: ViewEncapsulation.None,
 })
 export class IconDisplay {
-  private readonly scSheetManager = inject(ScSheetManager);
+  private readonly dialog = inject(Dialog);
+  private readonly position = inject(OverlayPositionBuilder);
 
   private readonly sheetRef = viewChild.required<TemplateRef<unknown>>('sheet');
 
-  icons: Signal<Icon[]>;
+  readonly icons = inject(IconService).icons;
   selectedIcon: Icon | null = null;
-
-  private readonly config = new ScSheetConfig();
-
-  private readonly iconService = inject(IconService);
-
-  constructor() {
-    this.icons = this.iconService.icons;
-    this.config.side = 'right';
-    this.config.width = '300';
-  }
 
   selectIcon(icon: Icon): void {
     this.selectedIcon = icon;
-    this.openSheet();
+    this.dialog.open(this.sheetRef(), {
+      ariaLabelledBy: 'icon-details-title',
+      positionStrategy: this.position.global().right().top(),
+      width: '300px',
+      maxWidth: '100vw',
+      height: '100%',
+    });
   }
 
   copyToClipboard(text: string): void {
@@ -165,9 +166,5 @@ export class IconDisplay {
         console.error('Could not copy text: ', err);
       },
     );
-  }
-
-  private openSheet() {
-    this.scSheetManager.open(this.sheetRef(), this.config);
   }
 }

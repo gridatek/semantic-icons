@@ -1,2 +1,9 @@
-@import '@semantic-components/ui/styles.css';
-@source "../../../node_modules/@semantic-components/ui";
+@import '@angular/cdk/overlay-prebuilt.css';
+@import 'tailwindcss' source('./');
+@import 'tw-animate-css';
+
+@layer base {
+  * {
+    @apply border-gray-200;
+  }
+}
