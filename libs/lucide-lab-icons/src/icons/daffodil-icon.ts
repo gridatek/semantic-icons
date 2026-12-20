@@ -6,15 +6,16 @@ import {
 } from '@angular/core';
 
 @Component({
-  selector: 'svg[siSteeringWheelIcon]',
+  selector: 'svg[siDaffodilIcon]',
   standalone: true,
   imports: [],
   template: `
-    <svg:circle cx="12" cy="12" r="10" />
-    <svg:path d="m3.3 7 7 4" />
-    <svg:path d="m13.7 11 7-4" />
-    <svg:path d="M12 14v8" />
-    <svg:circle cx="12" cy="12" r="2" />
+    <svg:path
+      d="M8.5 6.5A7 7 0 0 1 12 2a7 7 0 0 1 3.5 4.5 7 7 0 0 1 5 .5 7 7 0 0 1-1.5 5 7 7 0 0 1 1.5 5 7 7 0 0 1-5 .5A7 7 0 0 1 12 22a7 7 0 0 1-3.5-4.5 7 7 0 0 1-5-.5A7 7 0 0 1 5 12a7 7 0 0 1-1.5-5 7 7 0 0 1 5-.5"
+    />
+    <svg:path
+      d="M12 8.5a3.23 3.23 0 0 0 3 2 2.32 2.32 0 0 0 0 3 3.23 3.23 0 0 0-3 2 3.23 3.23 0 0 0-3-2 2.32 2.32 0 0 0 0-3 3.23 3.23 0 0 0 3-2"
+    />
   `,
   host: {
     '[attr.aria-hidden]': 'ariaHidden()',
@@ -33,7 +34,7 @@ import {
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SiSteeringWheelIcon {
+export class SiDaffodilIcon {
   protected readonly xmlns = 'http://www.w3.org/2000/svg';
 
   readonly ariaHidden = input<boolean | 'true' | 'false'>(true);
