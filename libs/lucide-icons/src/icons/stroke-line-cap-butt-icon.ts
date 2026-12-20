@@ -12,7 +12,7 @@ import {
   template: `
     <svg:path d="M14 12h2" />
     <svg:path d="M2 12h2" />
-    <svg:path d="M2 4h18a2 2 0 012 2v12a2 2 0 01-2 2H2" />
+    <svg:path d="M2 4h18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2" />
     <svg:path d="M20 12h2" />
     <svg:path d="M8 12h2" />
   `,

@@ -21,9 +21,9 @@ import {
       clip-path="url(#cg-a)"
       transform="translate(-119.5)scale(1.032)"
     >
-      <svg:path fill="#ff0" d="M0 0h744v496H0z" />
-      <svg:path fill="#00ca00" d="M0 0v496L496 0z" />
-      <svg:path fill="red" d="M248 496h496V0z" />
+      <svg:path fill="#ffd100" d="M0 0h744v496H0z" />
+      <svg:path fill="#009739" d="M0 0v496L496 0z" />
+      <svg:path fill="#dc241f" d="M248 496h496V0z" />
     </svg:g>
   `,
   host: {

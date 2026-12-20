@@ -1,0 +1,43 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ViewEncapsulation,
+  input,
+} from '@angular/core';
+
+@Component({
+  selector: 'svg[siTagsChevronLeftIcon]',
+  standalone: true,
+  imports: [],
+  template: `
+    <svg:path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <svg:path
+      d="M20.59 20h-4.801l-5.465 -8l5.465 -8h4.801a1 1 0 0 1 .826 1.564l-4.397 6.436l4.397 6.436a1 1 0 0 1 -.826 1.564zm-7.223 0h-5.625a1.98 1.98 0 0 1 -1.636 -.831l-4.191 -6.132a1.81 1.81 0 0 1 0 -2.074l4.19 -6.133a1.98 1.98 0 0 1 1.638 -.83h5.624l-4.757 6.963a1.81 1.81 0 0 0 0 2.074l4.757 6.963z"
+    />
+  `,
+  host: {
+    role: 'img',
+    '[attr.aria-hidden]': 'ariaHidden()',
+    '[attr.xmlns]': 'xmlns',
+    '[attr.width]': 'width()',
+    '[attr.height]': 'height()',
+    '[attr.viewBox]': 'viewBox()',
+    '[attr.fill]': 'fill()',
+  },
+  styles: ``,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class SiTagsChevronLeftIcon {
+  protected readonly xmlns = 'http://www.w3.org/2000/svg';
+
+  readonly ariaHidden = input<boolean | 'true' | 'false'>(true);
+
+  readonly width = input<string | number>('24');
+
+  readonly height = input<string | number>('24');
+
+  readonly viewBox = input<string>('0 0 24 24');
+
+  readonly fill = input<string>('currentColor');
+}

@@ -20,11 +20,11 @@ import {
       clip-path="url(#dj-a)"
       transform="translate(37.5)scale(.94)"
     >
-      <svg:path fill="#0c0" d="M-40 0h768v512H-40z" />
-      <svg:path fill="#69f" d="M-40 0h768v256H-40z" />
+      <svg:path fill="#12ad2b" d="M-40 0h768v512H-40z" />
+      <svg:path fill="#6ab2e7" d="M-40 0h768v256H-40z" />
       <svg:path fill="#fffefe" d="m-40 0 382.7 255.7L-40 511z" />
       <svg:path
-        fill="red"
+        fill="#d7141a"
         d="M119.8 292 89 270l-30.7 22.4L69.7 256l-30.6-22.5 37.9-.3 11.7-36.3 12 36.2h37.9l-30.5 22.7 11.7 36.4z"
       />
     </svg:g>

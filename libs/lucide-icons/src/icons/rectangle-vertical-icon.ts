@@ -10,7 +10,7 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:rect width="12" height="20" x="6" y="2" rx="2" />
+    <svg:rect width="14" height="20" x="5" y="2" rx="2" />
   `,
   host: {
     '[attr.aria-hidden]': 'ariaHidden()',

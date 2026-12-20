@@ -11,7 +11,7 @@ import {
   imports: [],
   template: `
     <svg:path stroke="none" d="M0 0h24v24H0z" fill="none" />
-    <svg:path d="M15 3a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" />
+    <svg:path d="M15 4a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
     <svg:path d="M7 19l4 -2.5l-.5 -1.5" />
     <svg:path d="M16 21l-1 -6l-4.5 -3l3.5 -6" />
     <svg:path d="M7 9l1.5 -3h5.5l2 4l3 1" />

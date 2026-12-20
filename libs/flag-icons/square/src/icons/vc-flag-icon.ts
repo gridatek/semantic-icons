@@ -11,12 +11,12 @@ import {
   imports: [],
   template: `
     <svg:g fill-rule="evenodd" stroke-width="1pt">
-      <svg:path fill="#f4f100" d="M0 0h510.4v512H0z" />
-      <svg:path fill="#199a00" d="M385.6 0H512v512H385.6z" />
-      <svg:path fill="#0058aa" d="M0 0h126.4v512H0z" />
+      <svg:path fill="#fcd022" d="M0 0h510.4v512H0z" />
+      <svg:path fill="#007c2e" d="M385.6 0H512v512H385.6z" />
+      <svg:path fill="#002674" d="M0 0h126.4v512H0z" />
     </svg:g>
     <svg:path
-      fill="#199a00"
+      fill="#007c2e"
       fill-rule="evenodd"
       d="m191.2 138.6-49.5 76.2 47.8 79.3 46.7-78.6zm129.4 0L271 214.8l47.7 79.3 46.8-78.6-45-76.9zm-65.4 103.9-49.4 76.1 47.7 79.4 46.7-78.7z"
     />

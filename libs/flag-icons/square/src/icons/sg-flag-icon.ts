@@ -21,7 +21,7 @@ import {
       transform="translate(-20)scale(.72249)"
     >
       <svg:path fill="#fff" d="M0 0h1063v708.7H0z" />
-      <svg:path fill="#df0000" d="M0 0h1063v354.3H0z" />
+      <svg:path fill="#ed2939" d="M0 0h1063v354.3H0z" />
       <svg:path
         fill="#fff"
         d="M245.2 59.4a124.6 124.6 0 0 0 1.1 243.9 126.9 126.9 0 1 1-1.1-243.9"

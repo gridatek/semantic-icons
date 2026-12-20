@@ -10,9 +10,9 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:path fill="#be0027" fill-rule="evenodd" d="M0 0h640v480H0z" />
+    <svg:path fill="#c62139" fill-rule="evenodd" d="M0 0h640v480H0z" />
     <svg:path
-      fill="#3b5aa3"
+      fill="#00297b"
       fill-rule="evenodd"
       d="M25.6 27.3h589.5v428.4H25.6z"
     />
@@ -63,7 +63,7 @@ import {
       d="M254.6 311.5c25.6 5.7 56.1 8.9 75.6-.8.2 5.7-6.3 14-11.7 14h-49c5.7-.9 9-2.6 18.2-3l-26 .2c-3 .1-8-7.6-7.1-10.4"
     />
     <svg:path
-      fill="#be0027"
+      fill="#c62139"
       fill-rule="evenodd"
       d="M312.6 425c2.6 1.5 6.7 1.4 9 .2 147.8-78.7 147.9-294.4.2-372a11 11 0 0 0-9.4.2c-144 78.8-144.4 292 .2 371.7zm.7-17.7a9 9 0 0 0 8 .1c123.6-72.8 125.1-265.1.1-334-2.4-1.8-5.9-1.2-8.3 0-118.4 70.1-125 254.5.2 333.9"
     />

@@ -24,7 +24,7 @@ import {
     <svg:path d="M7 20v2" />
     <svg:path d="M7 2v2" />
     <svg:path d="M8 13h4" />
-    <svg:path d="M8 15v-4a2 2 0 014 0v4" />
+    <svg:path d="M8 15v-4a2 2 0 0 1 4 0v4" />
     <svg:rect x="4" y="4" width="16" height="16" rx="2" />
   `,
   host: {

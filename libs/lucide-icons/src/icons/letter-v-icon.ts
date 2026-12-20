@@ -10,7 +10,7 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:path d="m6 4 5.765 15.835a.25.25 0 00.47 0L18 4" />
+    <svg:path d="m6 4 5.765 15.835a.25.25 0 0 0 .47 0L18 4" />
   `,
   host: {
     '[attr.aria-hidden]': 'ariaHidden()',

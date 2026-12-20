@@ -14,7 +14,7 @@ import {
     <svg:path d="M15 2v6" />
     <svg:path d="M12 17v5" />
     <svg:path d="M5 8h14" />
-    <svg:path d="M6 11V8h12v3a6 6 0 1 1-12 0Z" />
+    <svg:path d="M6 11V8h12v3a6 6 0 1 1-12 0" />
   `,
   host: {
     '[attr.aria-hidden]': 'ariaHidden()',

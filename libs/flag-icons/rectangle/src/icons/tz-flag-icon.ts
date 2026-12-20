@@ -21,11 +21,11 @@ import {
       clip-path="url(#tz-a)"
       transform="matrix(4 0 0 4 -40 0)"
     >
-      <svg:path fill="#09f" d="M0 0h180v120H0z" />
-      <svg:path fill="#090" d="M0 0h180L0 120z" />
+      <svg:path fill="#00a3dd" d="M0 0h180v120H0z" />
+      <svg:path fill="#1eb53a" d="M0 0h180L0 120z" />
       <svg:path fill="#000001" d="M0 120h40l140-95V0h-40L0 95z" />
       <svg:path
-        fill="#ff0"
+        fill="#fcd116"
         d="M0 91.5 137.2 0h13.5L0 100.5zM29.3 120 180 19.5v9L42.8 120z"
       />
     </svg:g>

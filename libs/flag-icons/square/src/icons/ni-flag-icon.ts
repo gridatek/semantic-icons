@@ -42,8 +42,8 @@ import {
         y2="317.6"
         gradientUnits="userSpaceOnUse"
       >
-        <svg:stop offset="0" stop-color="#F5F549" />
-        <svg:stop offset="1" stop-color="#97C924" />
+        <svg:stop offset="0" stop-color="#f5f549" />
+        <svg:stop offset="1" stop-color="#97c924" />
       </svg:linearGradient>
       <svg:linearGradient id="ni-a">
         <svg:stop offset="0" stop-color="#025" />

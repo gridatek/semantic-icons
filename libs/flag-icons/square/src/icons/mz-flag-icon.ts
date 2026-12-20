@@ -16,14 +16,14 @@ import {
       </svg:clipPath>
     </svg:defs>
     <svg:g clip-path="url(#mz-a)" transform="scale(1.0321)">
-      <svg:path fill="#009a00" fill-rule="evenodd" d="M0 0h744v155H0z" />
+      <svg:path fill="#007168" fill-rule="evenodd" d="M0 0h744v155H0z" />
       <svg:path fill="#fff" fill-rule="evenodd" d="M0 155h744v15.5H0z" />
       <svg:path fill="#000001" fill-rule="evenodd" d="M0 170.5h744v155H0z" />
       <svg:path fill="#fff" fill-rule="evenodd" d="M0 325.5h744V341H0z" />
-      <svg:path fill="#ffca00" fill-rule="evenodd" d="M0 341h744v155H0z" />
-      <svg:path fill="red" fill-rule="evenodd" d="M0 0v496l325.6-248z" />
+      <svg:path fill="#fce100" fill-rule="evenodd" d="M0 341h744v155H0z" />
+      <svg:path fill="#d21034" fill-rule="evenodd" d="M0 0v496l325.6-248z" />
       <svg:path
-        fill="#ffca00"
+        fill="#fce100"
         fill-rule="evenodd"
         d="m192.3 322.6-49.6-36.3-49.5 36.3 19.2-58.4-50-36 61.6.3 18.7-58.5 18.8 58.5 61.5-.3-50 36z"
       />

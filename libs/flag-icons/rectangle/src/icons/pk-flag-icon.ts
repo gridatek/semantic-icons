@@ -21,7 +21,7 @@ import {
       clip-path="url(#pk-a)"
       transform="translate(49)scale(.9375)"
     >
-      <svg:path fill="#0c590b" d="M-95 0h768v512H-95z" />
+      <svg:path fill="#01411c" d="M-95 0h768v512H-95z" />
       <svg:path fill="#fff" d="M-95 0H97.5v512H-95z" />
       <svg:g fill="#fff">
         <svg:path

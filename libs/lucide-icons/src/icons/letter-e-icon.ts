@@ -10,7 +10,7 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:path d="M18 4H7a1 1 0 00-1 1v14a1 1 0 001 1h11" />
+    <svg:path d="M18 4H7a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h11" />
     <svg:path d="M6 12h8" />
   `,
   host: {

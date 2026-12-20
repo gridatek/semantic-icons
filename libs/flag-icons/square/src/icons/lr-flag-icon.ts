@@ -17,10 +17,10 @@ import {
     </svg:defs>
     <svg:g fill-rule="evenodd" clip-path="url(#lr-a)">
       <svg:path fill="#fff" d="M0 0h767.9v512H0z" />
-      <svg:path fill="#006" d="M0 0h232.7v232.8H0z" />
-      <svg:path fill="#c00" d="M0 464.9h767.9V512H0z" />
+      <svg:path fill="#00205b" d="M0 0h232.7v232.8H0z" />
+      <svg:path fill="#bf0a30" d="M0 464.9h767.9V512H0z" />
       <svg:path
-        fill="#c00"
+        fill="#bf0a30"
         d="M0 465.4h767.9V512H0zm0-92.9h767.9v46.2H0zm0-93.2h766V326H0zM232.7 0h535.1v46.5H232.7zm0 186h535.1v46.8H232.7zm0-92.7h535.1v46.5H232.7z"
       />
       <svg:path

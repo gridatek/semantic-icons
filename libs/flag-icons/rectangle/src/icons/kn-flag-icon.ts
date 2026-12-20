@@ -20,9 +20,9 @@ import {
       clip-path="url(#kn-a)"
       transform="translate(75.1)scale(.9375)"
     >
-      <svg:path fill="#ffe900" d="M-107.8.2h737.6v511.3h-737.6z" />
-      <svg:path fill="#35a100" d="m-108.2.2.8 368.6L466.6 0z" />
-      <svg:path fill="#c70000" d="m630.7 511.5-1.4-383.2-579 383.5z" />
+      <svg:path fill="#ffcd00" d="M-107.8.2h737.6v511.3h-737.6z" />
+      <svg:path fill="#009739" d="m-108.2.2.8 368.6L466.6 0z" />
+      <svg:path fill="#c8102e" d="m630.7 511.5-1.4-383.2-579 383.5z" />
       <svg:path
         fill="#000001"
         d="m-107.9 396.6.5 115.4 125.3-.2 611.7-410.1L629 1.4 505.2.2z"

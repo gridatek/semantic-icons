@@ -10,10 +10,10 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:path d="M12 6v6l2 1" />
-    <svg:path d="M12.337 21.994a10 10 0 1 1 9.588-8.767" />
-    <svg:path d="m14 18 4 4 4-4" />
-    <svg:path d="M18 14v8" />
+    <svg:path d="M12 6v6l2.422 1.211" />
+    <svg:path d="m18 21-3-3" />
+    <svg:path d="m21 18-3 3v-6" />
+    <svg:path d="M21.83 13.849a10 10 0 1 0-8.565 8.073" />
   `,
   host: {
     '[attr.aria-hidden]': 'ariaHidden()',

@@ -10,11 +10,11 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:path fill="#18c3df" d="M0 0h640v480H0z" />
+    <svg:path fill="#0d3b99" d="M0 0h640v480H0z" />
     <svg:path fill="#fff" d="M0 160h640v160H0z" />
     <svg:g
       id="hn-c"
-      fill="#18c3df"
+      fill="#0d3b99"
       transform="translate(320 240)scale(26.66665)"
     >
       <svg:g id="hn-b">

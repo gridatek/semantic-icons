@@ -35,7 +35,7 @@ import {
         <svg:path fill="#0047a0" d="M0-12a12 12 0 0 0 0 24A6 6 0 0 0 0 0Z" />
         <svg:circle cy="-6" r="6" fill="#cd2e3a" />
       </svg:g>
-      <svg:g transform="rotate(-123.7 191.2 62.2)scale(10.66667)">
+      <svg:g transform="rotate(236.3 191.2 62.2)scale(10.66667)">
         <svg:use xlink:href="#kr-c" width="100%" height="100%" />
         <svg:path stroke="#fff" d="M0-23.5v3M0 17v3.5m0 3v3" />
       </svg:g>

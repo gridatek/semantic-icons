@@ -10,11 +10,11 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:path d="M12 12v8a5 2 0 01-10 0v-8" />
-    <svg:path d="M12 16a5 2 0 01-10 0" />
-    <svg:path d="M14 2v5a1 1 0 001 1h5" />
+    <svg:path d="M12 12v8a5 2 0 0 1-10 0v-8" />
+    <svg:path d="M12 16a5 2 0 0 1-10 0" />
+    <svg:path d="M14 2v5a1 1 0 0 0 1 1h5" />
     <svg:path
-      d="M4 6.3V4a2 2 0 012-2h8a2.4 2.4 0 011.706.706l3.588 3.588A2.4 2.4 0 0120 8v12a2 2 0 01-2 2h-2.43"
+      d="M4 6.3V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-2.43"
     />
     <svg:ellipse cx="7" cy="12" rx="5" ry="2" />
   `,

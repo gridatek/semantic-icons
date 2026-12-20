@@ -10,10 +10,10 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:path d="M 20 4 A2 2 0 0 1 22 6" />
-    <svg:path d="M 22 6 L 22 16.41" />
-    <svg:path d="M 7 16 L 16 16" />
-    <svg:path d="M 9.69 4 L 20 4" />
+    <svg:path d="M20 4a2 2 0 0 1 2 2" />
+    <svg:path d="M22 6v10.41" />
+    <svg:path d="M7 16h9" />
+    <svg:path d="M9.69 4H20" />
     <svg:path d="M14 8h.01" />
     <svg:path d="M18 8h.01" />
     <svg:path d="m2 2 20 20" />

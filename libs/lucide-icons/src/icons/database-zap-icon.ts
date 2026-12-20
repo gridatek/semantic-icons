@@ -11,10 +11,10 @@ import {
   imports: [],
   template: `
     <svg:ellipse cx="12" cy="5" rx="9" ry="3" />
-    <svg:path d="M3 5V19A9 3 0 0 0 15 21.84" />
-    <svg:path d="M21 5V8" />
-    <svg:path d="M21 12L18 17H22L19 22" />
-    <svg:path d="M3 12A9 3 0 0 0 14.59 14.87" />
+    <svg:path d="M3 5v14a9 3 0 0 0 12 2.84" />
+    <svg:path d="M21 5v3" />
+    <svg:path d="m21 12-3 5h4l-3 5" />
+    <svg:path d="M3 12a9 3 0 0 0 11.59 2.87" />
   `,
   host: {
     '[attr.aria-hidden]': 'ariaHidden()',

@@ -100,7 +100,7 @@ import {
         stroke="#d8aa3f"
         stroke-width="1.3"
         d="m381.9 573.2-13.5-82.6-15.4 82.6z"
-        transform="matrix(1.2145 .40191 -.39943 1.207 195.4 -577.8)"
+        transform="rotate(18.3 1890.3 317.3)scale(1.27927 1.27137)"
       />
       <svg:path
         fill="#fec74a"

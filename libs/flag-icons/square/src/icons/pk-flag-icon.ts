@@ -16,7 +16,7 @@ import {
       </svg:clipPath>
     </svg:defs>
     <svg:g fill-rule="evenodd" stroke-width="1pt" clip-path="url(#pk-a)">
-      <svg:path fill="#0c590b" d="M-95 0h768v512H-95z" />
+      <svg:path fill="#01411c" d="M-95 0h768v512H-95z" />
       <svg:path fill="#fff" d="M-95 0H97.5v512H-95z" />
       <svg:g fill="#fff">
         <svg:path

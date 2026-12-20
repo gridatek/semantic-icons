@@ -10,29 +10,14 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:defs>
-      <svg:clipPath id="kp-a">
-        <svg:path fill-opacity=".7" d="M5 .1h682.6V512H5.1z" />
-      </svg:clipPath>
-    </svg:defs>
-    <svg:g
-      fill-rule="evenodd"
-      clip-path="url(#kp-a)"
-      transform="translate(-4.8 -.1)scale(.93768)"
-    >
-      <svg:path fill="#fff" stroke="#000" d="M776 511.5H-76V.5h852z" />
-      <svg:path fill="#3e5698" d="M776 419H-76v92.5h852z" />
-      <svg:path fill="#c60000" d="M776 397.6H-76V114.4h852z" />
-      <svg:path fill="#3e5698" d="M776 .6H-76V93h852z" />
-      <svg:path
-        fill="#fff"
-        d="M328.5 256c0 63.5-53 115-118.6 115S91.3 319.5 91.3 256s53-114.8 118.6-114.8 118.6 51.4 118.6 114.9z"
-      />
-      <svg:path
-        fill="#c40000"
-        d="m175.8 270.6-57-40.7 71-.2 22.7-66.4 21.1 66.1 71-.4-57.9 41.2 21.3 66.1-57-40.7-58 41.3z"
-      />
-    </svg:g>
+    <svg:path fill="#034da2" d="M0 0h640v480H0z" />
+    <svg:path fill="#fff" d="M0 80h640v320H0z" />
+    <svg:path fill="#ec1d25" d="M0 93.3h640v293.3H0z" />
+    <svg:circle cx="213.3" cy="240" r="106.7" fill="#fff" />
+    <svg:path
+      fill="#ec1d25"
+      d="m213.3 136.6 23.2 71.5h75.2l-60.8 44.1 23.2 71.4-60.8-44.1-60.7 44.1 23.2-71.4-60.8-44.1h75.1z"
+    />
   `,
   host: {
     '[attr.aria-hidden]': 'ariaHidden()',

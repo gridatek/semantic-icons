@@ -10,11 +10,11 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:path fill="#ef2b2d" d="M0 0h640v480H0z" />
+    <svg:path fill="#ba0c2f" d="M0 0h640v480H0z" />
     <svg:path fill="#fff" d="M180 0h120v480H180z" />
     <svg:path fill="#fff" d="M0 180h640v120H0z" />
-    <svg:path fill="#002868" d="M210 0h60v480h-60z" />
-    <svg:path fill="#002868" d="M0 210h640v60H0z" />
+    <svg:path fill="#00205b" d="M210 0h60v480h-60z" />
+    <svg:path fill="#00205b" d="M0 210h640v60H0z" />
   `,
   host: {
     '[attr.aria-hidden]': 'ariaHidden()',

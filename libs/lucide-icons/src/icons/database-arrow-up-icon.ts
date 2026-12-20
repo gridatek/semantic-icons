@@ -13,8 +13,8 @@ import {
     <svg:path d="M19 22v-6" />
     <svg:path d="M21 12.536V5" />
     <svg:path d="m22 19-3-3-3 3" />
-    <svg:path d="M3 12A9 3 0 0 0 14.457 14.886" />
-    <svg:path d="M3 5V19A9 3 0 0 0 13.318 21.968" />
+    <svg:path d="M3 12a9 3 0 0 0 11.457 2.886" />
+    <svg:path d="M3 5v14a9 3 0 0 0 10.318 2.968" />
     <svg:ellipse cx="12" cy="5" rx="9" ry="3" />
   `,
   host: {

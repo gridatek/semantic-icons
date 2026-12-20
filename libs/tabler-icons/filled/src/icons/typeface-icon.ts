@@ -1,0 +1,43 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ViewEncapsulation,
+  input,
+} from '@angular/core';
+
+@Component({
+  selector: 'svg[siTypefaceIcon]',
+  standalone: true,
+  imports: [],
+  template: `
+    <svg:path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <svg:path
+      d="M2 5a3 3 0 0 1 3 -3h14a3 3 0 0 1 3 3v14a3 3 0 0 1 -3 3h-14a3 3 0 0 1 -3 -3v-14zm12 10a3 3 0 0 0 3 3a1 1 0 0 0 0 -2a1 1 0 0 1 -1 -1v-8a1 1 0 0 0 -1 -1h-5a3 3 0 0 0 -3 3a1 1 0 0 0 2 0a1 1 0 0 1 1 -1h2.586l-.057 .057a14.4 14.4 0 0 0 -3.471 5.605a.992 .992 0 0 0 -.013 .042l-.362 1.083a1.775 1.775 0 0 1 -1.683 1.213a1 1 0 0 0 0 2a3.775 3.775 0 0 0 3.581 -2.581l.14 -.419h3.279zm-2.527 -2a12.4 12.4 0 0 1 2.47 -3.529l.057 -.057v3.586h-2.527z"
+    />
+  `,
+  host: {
+    role: 'img',
+    '[attr.aria-hidden]': 'ariaHidden()',
+    '[attr.xmlns]': 'xmlns',
+    '[attr.width]': 'width()',
+    '[attr.height]': 'height()',
+    '[attr.viewBox]': 'viewBox()',
+    '[attr.fill]': 'fill()',
+  },
+  styles: ``,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class SiTypefaceIcon {
+  protected readonly xmlns = 'http://www.w3.org/2000/svg';
+
+  readonly ariaHidden = input<boolean | 'true' | 'false'>(true);
+
+  readonly width = input<string | number>('24');
+
+  readonly height = input<string | number>('24');
+
+  readonly viewBox = input<string>('0 0 24 24');
+
+  readonly fill = input<string>('currentColor');
+}

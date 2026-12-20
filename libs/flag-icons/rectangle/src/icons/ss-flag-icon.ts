@@ -10,14 +10,14 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:path fill="#078930" d="M0 336h640v144H0z" />
-    <svg:path fill="#fff" d="M0 144h640v192H0z" />
-    <svg:path fill="#000001" d="M0 0h640v144H0z" />
-    <svg:path fill="#da121a" d="M0 168h640v144H0z" />
-    <svg:path fill="#0f47af" d="m0 0 415.7 240L0 480z" />
+    <svg:path fill="#fff" d="M0 0h640v480H0z" />
+    <svg:path fill="#000001" d="M0 0h640v143.2H0z" />
+    <svg:path fill="#da121a" d="M0 168.4h640v143.2H0z" />
+    <svg:path fill="#078930" d="M0 336.8h640V480H0z" />
+    <svg:path fill="#00b6f2" d="m0 0 415.7 240L0 480z" />
     <svg:path
       fill="#fcdd09"
-      d="M200.7 194.8 61.7 240l139 45.1L114.9 167v146z"
+      d="m138.6 160 17.9 55.3h58.2l-47.1 34.1 18 55.3-47-34.1-47.1 34.1 18-55.3-47-34.1h58.1z"
     />
   `,
   host: {

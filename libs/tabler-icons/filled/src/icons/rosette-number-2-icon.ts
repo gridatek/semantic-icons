@@ -1,0 +1,43 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ViewEncapsulation,
+  input,
+} from '@angular/core';
+
+@Component({
+  selector: 'svg[siRosetteNumber2Icon]',
+  standalone: true,
+  imports: [],
+  template: `
+    <svg:path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <svg:path
+      d="M4 7.2a3.2 3.2 0 0 1 3.2 -3.2h.999a1.2 1.2 0 0 0 .846 -.349l.696 -.696a3.2 3.2 0 0 1 4.538 0l.696 .696a1.198 1.198 0 0 0 .845 .349h1a3.2 3.2 0 0 1 3.2 3.2v1a1.198 1.198 0 0 0 .349 .845l.696 .696a3.2 3.2 0 0 1 0 4.538l-.696 .696a1.2 1.2 0 0 0 -.349 .846v.999a3.2 3.2 0 0 1 -3.2 3.2h-.999a1.2 1.2 0 0 0 -.846 .349l-.696 .696a3.2 3.2 0 0 1 -4.538 0l-.696 -.696a1.2 1.2 0 0 0 -.846 -.349h-.999a3.2 3.2 0 0 1 -3.2 -3.2v-.999a1.2 1.2 0 0 0 -.349 -.846l-.696 -.696a3.2 3.2 0 0 1 0 -4.538l.696 -.696a1.2 1.2 0 0 0 .349 -.846v-.999zm6 -.2a1 1 0 0 0 0 2h3v2h-2a2 2 0 0 0 -2 2v2a2 2 0 0 0 2 2h3a1 1 0 0 0 0 -2h-3v-2h2a2 2 0 0 0 2 -2v-2a2 2 0 0 0 -2 -2h-3z"
+    />
+  `,
+  host: {
+    role: 'img',
+    '[attr.aria-hidden]': 'ariaHidden()',
+    '[attr.xmlns]': 'xmlns',
+    '[attr.width]': 'width()',
+    '[attr.height]': 'height()',
+    '[attr.viewBox]': 'viewBox()',
+    '[attr.fill]': 'fill()',
+  },
+  styles: ``,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class SiRosetteNumber2Icon {
+  protected readonly xmlns = 'http://www.w3.org/2000/svg';
+
+  readonly ariaHidden = input<boolean | 'true' | 'false'>(true);
+
+  readonly width = input<string | number>('24');
+
+  readonly height = input<string | number>('24');
+
+  readonly viewBox = input<string>('0 0 24 24');
+
+  readonly fill = input<string>('currentColor');
+}

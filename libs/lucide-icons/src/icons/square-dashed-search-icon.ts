@@ -11,13 +11,13 @@ import {
   imports: [],
   template: `
     <svg:path d="M14 3h1" />
-    <svg:path d="M19 3a2 2 0 012 2" />
+    <svg:path d="M19 3a2 2 0 0 1 2 2" />
     <svg:path d="m21 21-1.875-1.875" />
     <svg:path d="M21 9v1" />
     <svg:path d="M3 14v1" />
     <svg:path d="M3 9v1" />
-    <svg:path d="M5 21a2 2 0 01-2-2" />
-    <svg:path d="M5 3a2 2 0 00-2 2" />
+    <svg:path d="M5 21a2 2 0 0 1-2-2" />
+    <svg:path d="M5 3a2 2 0 0 0-2 2" />
     <svg:path d="M9 21h1" />
     <svg:path d="M9 3h1" />
     <svg:circle cx="17" cy="17" r="3" />

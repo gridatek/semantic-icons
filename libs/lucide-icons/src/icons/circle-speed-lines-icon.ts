@@ -11,8 +11,8 @@ import {
   imports: [],
   template: `
     <svg:path d="M6 12H2" />
-    <svg:path d="M7.338 17 L4 17" />
-    <svg:path d="M7.338 7 L3.5 7" />
+    <svg:path d="M7.338 17H4" />
+    <svg:path d="M7.338 7H3.5" />
     <svg:circle cx="16" cy="12" r="6" />
   `,
   host: {

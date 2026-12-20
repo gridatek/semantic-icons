@@ -12,7 +12,7 @@ import {
   template: `
     <svg:path fill="#fff" d="M0 0h640v480H0z" />
     <svg:path
-      fill="#e00000"
+      fill="#da1a35"
       fill-rule="evenodd"
       d="M463.7 480 0 1v478.8zM176.3 0 640 479V.2z"
     />

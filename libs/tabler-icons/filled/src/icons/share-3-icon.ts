@@ -1,0 +1,43 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ViewEncapsulation,
+  input,
+} from '@angular/core';
+
+@Component({
+  selector: 'svg[siShare3Icon]',
+  standalone: true,
+  imports: [],
+  template: `
+    <svg:path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <svg:path
+      d="M12 4a1 1 0 0 1 1.659 -.753l8 7a1 1 0 0 1 0 1.506l-8 7a1 1 0 0 1 -1.659 -.753v-2.889c-1.803 .369 -3.643 1.596 -5.125 2.765c-.935 .738 -1.728 1.468 -2.286 2.002c-.285 .273 -.51 .495 -.663 .643a5.581 5.581 0 0 1 -.213 .199a1.316 1.316 0 0 1 -.183 .137c-.263 .159 -.486 .154 -.602 .145c-.542 -.041 -1.062 -.341 -.911 -1.187c.516 -2.742 1.429 -5.623 3.066 -7.958c.85 -1.213 1.893 -2.281 3.171 -3.118c1.073 -.703 2.313 -1.245 3.746 -1.566v-3.173z"
+    />
+  `,
+  host: {
+    role: 'img',
+    '[attr.aria-hidden]': 'ariaHidden()',
+    '[attr.xmlns]': 'xmlns',
+    '[attr.width]': 'width()',
+    '[attr.height]': 'height()',
+    '[attr.viewBox]': 'viewBox()',
+    '[attr.fill]': 'fill()',
+  },
+  styles: ``,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class SiShare3Icon {
+  protected readonly xmlns = 'http://www.w3.org/2000/svg';
+
+  readonly ariaHidden = input<boolean | 'true' | 'false'>(true);
+
+  readonly width = input<string | number>('24');
+
+  readonly height = input<string | number>('24');
+
+  readonly viewBox = input<string>('0 0 24 24');
+
+  readonly fill = input<string>('currentColor');
+}

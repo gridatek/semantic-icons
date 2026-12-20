@@ -345,7 +345,7 @@ import {
         xlink:href="#gt-b"
         width="100%"
         height="100%"
-        transform="scale(-1 1)rotate(-2.8 -9.3 19640.2)"
+        transform="rotate(-177.2 480 -.2)scale(1 -1)"
       />
       <svg:g stroke="#24420e" stroke-width=".2">
         <svg:path
@@ -404,7 +404,7 @@ import {
         xlink:href="#gt-c"
         width="100%"
         height="100%"
-        transform="scale(-1 1)rotate(-3.4 -13.8 16470.8)"
+        transform="rotate(-176.6 488.8 -.4)scale(1 -1)"
       />
       <svg:g stroke="#24420e" stroke-width=".2">
         <svg:path

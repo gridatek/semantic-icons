@@ -11,12 +11,12 @@ import {
   imports: [],
   template: `
     <svg:path stroke="none" d="M0 0h24v24H0z" fill="none" />
-    <svg:path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
-    <svg:path d="M13.5 6.5l4 4" />
-    <svg:path d="M7.3 11.3l-4.3 -4.3l4 -4l4.3 4.3" />
-    <svg:path d="M8 7l1.5 -1.5" />
-    <svg:path d="M12.7 16.7l4.3 4.3l4 -4l-4.3 -4.3" />
-    <svg:path d="M17 16l1.5 -1.5" />
+    <svg:path d="M3 21h4l13 -13a1.5 1.5 0 0 0 -4 -4l-13 13v4" />
+    <svg:path d="M14.5 5.5l4 4" />
+    <svg:path d="M12 8l-5 -5l-4 4l5 5" />
+    <svg:path d="M7 8l-1.5 1.5" />
+    <svg:path d="M16 12l5 5l-4 4l-5 -5" />
+    <svg:path d="M16 17l-1.5 1.5" />
   `,
   host: {
     role: 'img',

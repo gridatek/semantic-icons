@@ -12,12 +12,12 @@ import {
   template: `
     <svg:path d="M10 11v6" />
     <svg:path d="M14 17v-3" />
-    <svg:path d="M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-1.576.768" />
+    <svg:path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-1.576.768" />
     <svg:path d="M19 6v7.344" />
     <svg:path d="m2 2 20 20" />
     <svg:path d="M21 6h-9.344" />
     <svg:path d="M3 6h3" />
-    <svg:path d="M5 6v14a2 2 0 002 2h10a2 2 0 002-2v-1" />
+    <svg:path d="M5 6v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1" />
   `,
   host: {
     '[attr.aria-hidden]': 'ariaHidden()',

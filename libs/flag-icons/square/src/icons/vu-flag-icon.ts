@@ -10,18 +10,18 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:path fill="#000" d="M0 0h512v512H0z" />
-    <svg:path fill="#d21034" d="M0 0h512v213.333H256z" />
-    <svg:path fill="#009543" d="M0 512h512V298.667H256z" />
+    <svg:path d="M0 0h512v512H0z" />
+    <svg:path fill="#d21034" d="M0 0h512v213.3H256z" />
+    <svg:path fill="#009543" d="M0 512h512V298.7H256z" />
     <svg:path
       fill="#fdce12"
-      d="M0 32.539 251.086 241.778H512v28.444H251.086L0 479.461V446.921L229.106 256 0 65.079z"
+      d="m0 32.5 251 209.3h261v28.4H251L0 479.5v-32.6L229.1 256 0 65z"
     />
     <svg:g fill="#fdce12" transform="translate(-35.6 26.7)scale(.96552)">
       <svg:path
         d="M106.9 283v27c23.5 0 69.7-18 69.7-76.1s-49.3-68.9-64-68.9-60.3 10.6-60.3 58c0 47.6 44.7 52 53.5 52s41.8-8 38-43.6a35.5 35.5 0 0 1-35.4 31.5c-24 0-39-17.8-39-35.4s14.6-41.2 39.9-41.2 43.8 22.5 43.8 45.1-17.8 51.5-46.2 51.5z"
       />
-      <svg:g id="vu-b">
+      <svg:g id="vu-a">
         <svg:path
           stroke="#fdce12"
           stroke-width=".8"
@@ -32,7 +32,7 @@ import {
         />
       </svg:g>
       <svg:use
-        xlink:href="#vu-b"
+        xlink:href="#vu-a"
         width="100%"
         height="100%"
         transform="matrix(-1 0 0 1 220 0)"

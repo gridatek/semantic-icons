@@ -1,0 +1,43 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ViewEncapsulation,
+  input,
+} from '@angular/core';
+
+@Component({
+  selector: 'svg[siFrustumIcon]',
+  standalone: true,
+  imports: [],
+  template: `
+    <svg:path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <svg:path
+      d="M19.38 5.298l2.53 10.124a2.99 2.99 0 0 1 -1.599 3.422l-7.039 3.368a2.947 2.947 0 0 1 -.272 .114v-14.185a2.965 2.965 0 0 0 .21 -.084l6.17 -2.759zm-8.38 17.029a2.947 2.947 0 0 1 -.274 -.115l-7.038 -3.367a2.99 2.99 0 0 1 -1.599 -3.422l2.531 -10.126l6.172 2.76a2.965 2.965 0 0 0 .208 .084v14.186zm-5.27 -18.724a2.98 2.98 0 0 1 .568 -.335l4.498 -2.011a2.95 2.95 0 0 1 2.406 0l4.494 2.009a2.978 2.978 0 0 1 .574 .338l-5.876 2.627a.963 .963 0 0 1 -.786 0l-5.878 -2.628z"
+    />
+  `,
+  host: {
+    role: 'img',
+    '[attr.aria-hidden]': 'ariaHidden()',
+    '[attr.xmlns]': 'xmlns',
+    '[attr.width]': 'width()',
+    '[attr.height]': 'height()',
+    '[attr.viewBox]': 'viewBox()',
+    '[attr.fill]': 'fill()',
+  },
+  styles: ``,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class SiFrustumIcon {
+  protected readonly xmlns = 'http://www.w3.org/2000/svg';
+
+  readonly ariaHidden = input<boolean | 'true' | 'false'>(true);
+
+  readonly width = input<string | number>('24');
+
+  readonly height = input<string | number>('24');
+
+  readonly viewBox = input<string>('0 0 24 24');
+
+  readonly fill = input<string>('currentColor');
+}

@@ -82,7 +82,6 @@ import {
         font-family="Times New Roman"
         font-size="52.1"
         font-weight="700"
-        style='-inkscape-font-specification:"Ubuntu Bold"'
         transform="matrix(.18901 0 0 .21163 219.5 -590.5)"
       />
       <svg:g id="eac-d" fill-rule="evenodd">
@@ -168,7 +167,6 @@ import {
         font-family="Times New Roman"
         font-size="18"
         font-weight="400"
-        style="line-height:125%;text-align:start"
         transform="translate(167 -386.8)scale(.74556)"
       />
       <svg:path
@@ -206,7 +204,6 @@ import {
         />
       </svg:g>
       <svg:path
-        class="eac-landxx eac-rw"
         fill="#fff"
         fill-rule="evenodd"
         stroke="#000"
@@ -214,7 +211,6 @@ import {
         d="M298.1-512.9c-.3-.3 1-1 .8-1.5q0-1.3 1.6-1.7l.6-.4c.3.2.3.7.6.4s1-1.3 1.5-1.1c-.3.4.3 1.2.7 1.5l.6 1.9q-.2.9-1.4.6c-.8-.3-1 .3-1.6-.2-.1.7 0 1.3-.9 1.6q-.9 0-1-.3-.7-.8-1.2 0-.2-.2-.3-.8"
       />
       <svg:path
-        class="eac-landxx eac-bi"
         fill="#fff"
         fill-rule="evenodd"
         stroke="#000"

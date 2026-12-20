@@ -21,9 +21,9 @@ import {
       transform="matrix(1.066 0 0 1.067 -60.4 -28.1)"
     >
       <svg:path fill="#fff" d="M990 506.2H9.4V27.6H990z" />
-      <svg:path fill="#ffe900" d="M990 370.6H9.4V169.2H990z" />
+      <svg:path fill="#ffc72c" d="M990 370.6H9.4V169.2H990z" />
       <svg:path
-        fill="#08ced6"
+        fill="#00778b"
         d="M990 506.2H9.4V346.7H990zm0-319H9.4V27.9H990z"
       />
       <svg:path

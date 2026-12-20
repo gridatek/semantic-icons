@@ -461,7 +461,7 @@ import {
       stroke="#000"
       stroke-width=".1"
       d="M19.4-370.2h4.4v2.4h-4.4z"
-      transform="matrix(-.67726 .73575 -.82314 -.56784 0 0)"
+      transform="rotate(132.6)scale(1 .9902)skewX(8)"
     />
     <svg:path
       fill="#007934"
@@ -1480,7 +1480,6 @@ import {
       stroke-width=".1"
       d="M230 192.3a.6.4 83.5 1 1 .1 1.2.6.4 83.5 1 1-.1-1.2z"
       overflow="visible"
-      style="marker:none"
     />
     <svg:path
       fill-rule="evenodd"
@@ -1488,7 +1487,6 @@ import {
       stroke-width=".1"
       d="M231.3 192.3a.4.6 19.3 1 1-.4 1.1.4.6 19.3 1 1 .4-1z"
       overflow="visible"
-      style="marker:none"
     />
     <svg:path
       fill="#007934"
@@ -1503,7 +1501,6 @@ import {
       stroke-width=".1"
       d="M234 193.7a.4.6 45.6 1 0-.8.9.4.6 45.6 1 0 .8-.8z"
       overflow="visible"
-      style="marker:none"
     />
     <svg:path
       fill-rule="evenodd"
@@ -1511,7 +1508,6 @@ import {
       stroke-width=".1"
       d="M233 192.9a.4.6 19.8 1 0-.4 1.1.4.6 19.8 1 0 .4-1.1z"
       overflow="visible"
-      style="marker:none"
     />
     <svg:path
       fill="#007934"
@@ -1604,7 +1600,6 @@ import {
       stroke-width=".1"
       d="M227.2 201.7a.6.4 69.4 1 1 .5 1.2.6.4 69.4 1 1-.5-1.2z"
       overflow="visible"
-      style="marker:none"
     />
     <svg:path
       fill-rule="evenodd"
@@ -1612,7 +1607,6 @@ import {
       stroke-width=".1"
       d="M228.6 201.3a.4.6 5.2 1 1-.1 1.3.4.6 5.2 1 1 .1-1.3z"
       overflow="visible"
-      style="marker:none"
     />
     <svg:path
       fill="#007934"
@@ -1627,7 +1621,6 @@ import {
       stroke-width=".1"
       d="M232 202a.4.6 31.5 1 0-.6 1.2.4.6 31.5 1 0 .6-1.1zm-1.3-.5a.4.6 5.7 1 0-.1 1.2.4.6 5.7 1 0 .1-1.2z"
       overflow="visible"
-      style="marker:none"
     />
     <svg:path
       fill="#007934"
@@ -1746,7 +1739,6 @@ import {
       stroke-width=".1"
       d="M228.5 213.1a.7.5 45.9 1 1 1 1 .7.5 45.9 1 1-1-1z"
       overflow="visible"
-      style="marker:none"
     />
     <svg:path
       fill-rule="evenodd"
@@ -1754,7 +1746,6 @@ import {
       stroke-width=".1"
       d="M229.8 212.1a.7.5 71.6 1 1 .4 1.4.7.5 71.6 1 1-.4-1.4z"
       overflow="visible"
-      style="marker:none"
     />
     <svg:path
       fill="#007934"
@@ -1769,7 +1760,6 @@ import {
       stroke-width=".1"
       d="M233.7 211.4a.5.7 8 1 0-.2 1.4.5.7 8 1 0 .2-1.4z"
       overflow="visible"
-      style="marker:none"
     />
     <svg:path
       fill-rule="evenodd"
@@ -1777,7 +1767,6 @@ import {
       stroke-width=".1"
       d="M232.1 211.3a.7.5 72.2 1 0 .5 1.4.7.5 72.2 1 0-.5-1.4z"
       overflow="visible"
-      style="marker:none"
     />
     <svg:path
       fill="#007934"
@@ -1844,7 +1833,6 @@ import {
       stroke-width=".1"
       d="M234.1 222.7a.8.6 24.1 1 1 1.5.6.8.6 24.1 1 1-1.5-.7z"
       overflow="visible"
-      style="marker:none"
     />
     <svg:path
       fill-rule="evenodd"
@@ -1852,7 +1840,6 @@ import {
       stroke-width=".1"
       d="M235 221a.8.6 49.9 1 1 1 1.3.8.6 49.9 1 1-1-1.3z"
       overflow="visible"
-      style="marker:none"
     />
     <svg:path
       fill="#007934"
@@ -1867,7 +1854,6 @@ import {
       stroke-width=".1"
       d="M238.6 218.8a.8.6 69.5 1 0 .6 1.5.8.6 69.5 1 0-.6-1.5zm-1.6.8a.8.6 43.7 1 0 1.1 1.2.8.6 43.7 1 0-1.1-1.2z"
       overflow="visible"
-      style="marker:none"
     />
     <svg:path
       fill="#007934"
@@ -1895,7 +1881,6 @@ import {
       stroke-width=".1"
       d="M241.7 228.3a1 .6 5.4 1 1 1.8.2 1 .6 5.4 1 1-1.8-.2zm.4-2a1 .6 31.2 1 1 1.6.9 1 .6 31.2 1 1-1.6-1z"
       overflow="visible"
-      style="marker:none"
     />
     <svg:path
       fill="#007934"
@@ -1923,7 +1908,6 @@ import {
       stroke-width=".1"
       d="M245 222.9a1 .6 42.7 1 0 1.4 1.2 1 .6 42.7 1 0-1.4-1.2zm-1.3 1.7a1 .6 17 1 0 1.8.5 1 .6 17 1 0-1.8-.5z"
       overflow="visible"
-      style="marker:none"
     />
     <svg:path
       fill="#452c25"
@@ -2121,7 +2105,6 @@ import {
       stroke-width=".1"
       d="M250.1 240.4q-.4 2.2.8 3.9a5 5 0 0 1 1 2.9l-.8.4-6-3.9 4 5.9-.2.3a5 5 0 0 0-3.2-.4 5 5 0 0 1-3.9-.8 5 5 0 0 0 3.3 2.2q1.6.2 2.7 1.4l-.2.8-7 1.4 7 1.4.1.3a5 5 0 0 0-2.5 2 5 5 0 0 1-3.4 2.2q2.2.5 4-.8 1.3-.9 2.8-.9l.5.7-4 6 6-4 .2.2a5 5 0 0 0-.4 3.2 5 5 0 0 1-.8 3.9 5 5 0 0 0 2.2-3.3 5 5 0 0 1 1.4-2.7l.9.2 1.4 7 1.3-7h.4a5 5 0 0 0 2 2.5 5 5 0 0 1 2.2 3.3 5 5 0 0 0-.8-4 5 5 0 0 1-1-2.8l.8-.5 6 4-4-5.9.2-.3a5 5 0 0 0 3.2.4 5 5 0 0 1 3.9.8 5 5 0 0 0-3.4-2.2 5 5 0 0 1-2.7-1.4l.2-.9 7-1.4-7-1.3v-.4a5 5 0 0 0 2.5-2 5 5 0 0 1 3.3-2.1 5 5 0 0 0-3.9.7 5 5 0 0 1-2.8 1l-.5-.8 4-5.9-6 4-.2-.2q.7-1.7.4-3.2a5 5 0 0 1 .8-4 5 5 0 0 0-2.2 3.4 5 5 0 0 1-1.4 2.7l-.9-.2-1.4-7-1.3 7h-.4a5 5 0 0 0-2-2.5 5 5 0 0 1-2.2-3.3z"
       overflow="visible"
-      style="marker:none"
     />
     <svg:path
       d="M262.2 252.5c-1.7-1.5-4-1.8-5.1-.6q-1.4 1.8.2 4l-.3.2a5 5 0 0 1-.4-4.4c1.7-1.3 4-1.5 5.6.8"
@@ -2463,7 +2446,6 @@ import {
       d="M266.4 273.7c-.4-2.4-3.3-5-7.4-4.9q1.5.5 2.5 1.1l-1 .1q1.1.4 2 1l-.9.1 1.8.8-.8.1q.9.3 1.6.8h-.8l1.4.8m1.6 1c-2.8.9-5.5 3.6-5.1 7.2 0-.4.6-1.6.9-2v1l1-2.1.1 1 1-2.1v1l1.2-2v.8c0-.2.9-1.4 1-1.5m-1.7.1-.4 1.6m-.6-.9-.5 2m-.5-1-.6 2"
     />
     <svg:path
-      class="bo-fil1 bo-str2"
       fill="none"
       stroke="#e7e7e7"
       stroke-linecap="round"
@@ -2584,7 +2566,7 @@ import {
       fill="#e7e7e7"
       stroke="#000"
       stroke-width=".1"
-      d="M256.5 264.4v1h-1v-1zm-1 .3h1m-.9.6v-.6m.8.6v-.6m.5-.6-.6-.4h-.6l-.6.4h1.8m-1.2-.5h.5m-.3-.2v.2h.2v-.2h-.2m-.3 1v.1m.3 0zm.1 0zm.4 0"
+      d="M256.5 264.4v1h-1v-1zm-1 .3h1m-.9.6v-.6m.8.6v-.6m.5-.6-.6-.4h-.6l-.6.4h1.8m-1.2-.5h.5m-.3-.2v.2h.2v-.2h-.2m-.3 1v.1m.8 0"
     />
     <svg:path fill="#e7e7e7" fill-rule="evenodd" d="M255.8 262.4h.4v.4h-.4z" />
     <svg:path

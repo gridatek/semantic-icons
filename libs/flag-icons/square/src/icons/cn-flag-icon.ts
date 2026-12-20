@@ -24,7 +24,7 @@ import {
       xlink:href="#cn-a"
       width="30"
       height="20"
-      transform="rotate(-121 142.6 -47)scale(25.5827)"
+      transform="rotate(239 142.6 -47)scale(25.5827)"
     />
     <svg:use
       xlink:href="#cn-a"
@@ -42,7 +42,7 @@ import {
       xlink:href="#cn-a"
       width="30"
       height="20"
-      transform="matrix(16 -19.968 19.968 16 256 230.4)"
+      transform="rotate(-51.3 368 -151.4)scale(25.588)"
     />
   `,
   host: {

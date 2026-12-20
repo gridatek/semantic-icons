@@ -1,0 +1,43 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ViewEncapsulation,
+  input,
+} from '@angular/core';
+
+@Component({
+  selector: 'svg[siVocabularyIcon]',
+  standalone: true,
+  imports: [],
+  template: `
+    <svg:path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <svg:path
+      d="M10 20h-6a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h6a2.999 2.999 0 0 1 2 .764a2.999 2.999 0 0 1 2 -.764h6a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-6a1 1 0 0 0 -1 1v-16a1 1 0 0 0 -2 0v16a1 1 0 0 0 -1 -1zm-2 -14h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0 -2zm0 4h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0 -2zm9 -4h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0 -2zm0 4h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0 -2zm0 4h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0 -2z"
+    />
+  `,
+  host: {
+    role: 'img',
+    '[attr.aria-hidden]': 'ariaHidden()',
+    '[attr.xmlns]': 'xmlns',
+    '[attr.width]': 'width()',
+    '[attr.height]': 'height()',
+    '[attr.viewBox]': 'viewBox()',
+    '[attr.fill]': 'fill()',
+  },
+  styles: ``,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class SiVocabularyIcon {
+  protected readonly xmlns = 'http://www.w3.org/2000/svg';
+
+  readonly ariaHidden = input<boolean | 'true' | 'false'>(true);
+
+  readonly width = input<string | number>('24');
+
+  readonly height = input<string | number>('24');
+
+  readonly viewBox = input<string>('0 0 24 24');
+
+  readonly fill = input<string>('currentColor');
+}

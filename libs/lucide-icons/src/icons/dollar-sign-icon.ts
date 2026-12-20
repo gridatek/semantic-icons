@@ -11,7 +11,7 @@ import {
   imports: [],
   template: `
     <svg:path d="M12 3v18" />
-    <svg:path d="M17 5H9.5a1 1 0 000 7h5a1 1 0 010 7H6" />
+    <svg:path d="M17 5H9.5a1 1 0 0 0 0 7h5a1 1 0 0 1 0 7H6" />
   `,
   host: {
     '[attr.aria-hidden]': 'ariaHidden()',

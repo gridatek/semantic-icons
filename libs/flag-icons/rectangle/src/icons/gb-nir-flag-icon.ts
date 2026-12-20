@@ -387,7 +387,7 @@ import {
           stroke="#1e1e1e"
           stroke-linejoin="round"
           d="M430.6 247.4a6.5 6.5 0 0 1-6.4 6.5 6.5 6.5 0 0 1-6.5-6.5 6.5 6.5 0 0 1 6.4-6.5 6.5 6.5 0 0 1 6.5 6.5"
-          transform="matrix(.31597 -.08466 .13499 .50378 109.4 30)"
+          transform="rotate(-15 168.6 -400.5)scale(.32712 .52155)"
         />
         <svg:path
           fill="#a3afb8"
@@ -401,7 +401,7 @@ import {
           stroke="#1e1e1e"
           stroke-linejoin="round"
           d="M430.6 247.4a6.5 6.5 0 0 1-6.4 6.5 6.5 6.5 0 0 1-6.5-6.5 6.5 6.5 0 0 1 6.4-6.5 6.5 6.5 0 0 1 6.5 6.5"
-          transform="matrix(.31758 .0784 -.125 .50636 260 -40.2)"
+          transform="rotate(13.9 295.3 1049)scale(.32711 .52156)"
         />
         <svg:path
           fill="#a3afb8"
