@@ -123,9 +123,8 @@ function generateVariant(
   );
   const iconsPath = path.join(destination, 'icons');
 
-  // Start from an empty folder so icons removed upstream are removed here too.
-  tree.delete(iconsPath);
-
+  // Nx cancels a directory deletion when a file is written inside it.
+  const obsoleteFiles = new Set(tree.children(iconsPath));
   const exports: string[] = [];
 
   for (const filePath of listSvgFiles(
@@ -151,14 +150,20 @@ function generateVariant(
       svgSelector: iconNames.selector,
     });
 
+    const componentFile = `${iconNames.fileName}.ts`;
+    obsoleteFiles.delete(componentFile);
     exports.push(`export * from './icons/${iconNames.fileName}';`);
 
     config.onIconGenerated?.({
       name,
       svgFileContent,
-      componentPath: path.join(iconsPath, `${iconNames.fileName}.ts`),
+      componentPath: path.join(iconsPath, componentFile),
       variant,
     });
+  }
+
+  for (const file of obsoleteFiles) {
+    tree.delete(path.join(iconsPath, file));
   }
 
   tree.write(path.join(destination, 'index.ts'), exports.join('\n') + '\n');

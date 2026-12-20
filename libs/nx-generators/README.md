@@ -22,8 +22,8 @@ await generateIconSet(tree, {
 
 For each variant, `generateIconSet`:
 
-1. Empties `<libraryPath>/<destination>/src/icons`, so icons removed upstream are removed here too.
-2. Writes one standalone component per `.svg` file in `source` (sub-folders too if `recursive: true`).
+1. Writes one standalone component per `.svg` file in `source` (sub-folders too if `recursive: true`).
+2. Removes obsolete files from `<libraryPath>/<destination>/src/icons`.
 3. Writes `<libraryPath>/<destination>/src/index.ts`, exporting every component.
 
 Other options: `suffix` (the word after the icon name, `Icon` by default), `filter`, `defaultAttributes`, and `onIconGenerated` for extra output such as the showcase's `heroicons.json`. See the `IconSetConfig` type for details.

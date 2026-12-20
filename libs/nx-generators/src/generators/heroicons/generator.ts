@@ -1,5 +1,4 @@
-import { Tree, workspaceRoot, writeJsonFile } from '@nx/devkit';
-import * as path from 'path';
+import { Tree, writeJson } from '@nx/devkit';
 
 import { Icon } from '../../types';
 import { formatContentSync } from '../../utils/format-content-sync';
@@ -52,10 +51,7 @@ export async function heroiconsGenerator(
     },
   });
 
-  writeJsonFile(
-    path.join(workspaceRoot, 'apps', 'showcase', 'public', 'heroicons.json'),
-    icons,
-  );
+  writeJson(tree, 'apps/showcase/public/heroicons.json', icons);
 }
 
 export default heroiconsGenerator;

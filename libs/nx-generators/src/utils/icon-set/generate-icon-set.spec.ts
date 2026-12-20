@@ -1,5 +1,14 @@
 import { Tree, readJson } from '@nx/devkit';
 import { createTreeWithEmptyWorkspace } from '@nx/devkit/testing';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 import { generateIconSet, getIconNames } from './generate-icon-set';
 
@@ -122,6 +131,30 @@ describe('generateIconSet', () => {
       false,
     );
     expect(tree.exists('libs/test-icons/src/icons/circle-icon.ts')).toBe(true);
+  });
+
+  it('stages deletion of obsolete files from a previous run on disk', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'nx-icons-'));
+    try {
+      tree.root = root;
+      const iconsPath = 'libs/test-icons/src/icons';
+      const obsolete = `${iconsPath}/obsolete-icon.ts`;
+      mkdirSync(join(root, iconsPath), { recursive: true });
+      writeFileSync(join(root, obsolete), 'export {};');
+
+      await generateIconSet(tree, {
+        libraryPath: 'libs/test-icons',
+        variants: [{ source: 'node_modules/test-icons/icons' }],
+      });
+
+      expect(tree.listChanges()).toContainEqual(
+        expect.objectContaining({ path: obsolete, type: 'DELETE' }),
+      );
+      expect(tree.exists(`${iconsPath}/circle-icon.ts`)).toBe(true);
+      expect(existsSync(join(root, obsolete))).toBe(true);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it('applies suffix, filter and default attributes', async () => {
