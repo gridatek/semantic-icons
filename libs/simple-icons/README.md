@@ -6,7 +6,7 @@
 
 | @semantic-icons/simple-icons | Angular   | Simple Icons |
 | ---------------------------- | --------- | ------------ |
-| 0.x.x                        | >= 17.1.0 | 14.0.1       |
+| 0.x.x                        | >= 17.1.0 | 16.41.0      |
 
 ## Usage
 
@@ -21,13 +21,13 @@ Now each icon can be imported individually as an Angular component:
 ```js
 import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
 
-import { SiGithubIcon } from '@semantic-icons/simple-icons';
+import { SiGitHubIcon } from '@semantic-icons/simple-icons';
 
 @Component({
   selector: 'app-home-page',
-  imports: [SiGithubIcon],
+  imports: [SiGitHubIcon],
   template: `
-    <svg class="size-36" siGithubIcon></svg>
+    <svg class="size-36" siGitHubIcon></svg>
   `,
   styles: ``,
   encapsulation: ViewEncapsulation.None,
@@ -36,9 +36,16 @@ import { SiGithubIcon } from '@semantic-icons/simple-icons';
 export default class HomePage {}
 ```
 
-The icons can be imported from `@semantic-icons/simple-icons`.
+## Migrating to brand names
 
-Icons use the Angular naming convention and are always prefixed with the word `si` and suffixed with the word `icon`.
+Component names and SVG selectors are case-sensitive. Update both the import and the template when upgrading. The [brand name list](https://github.com/gridatek/semantic-icons/blob/main/libs/nx-generators/src/generators/simple-icons/brand-names.json) maps each Simple Icons slug to the name between `Si` and `Icon` in the class, or `si` and `Icon` in the selector.
+
+| Previous import   | New import        | New selector      |
+| ----------------- | ----------------- | ----------------- |
+| `SiGithubIcon`    | `SiGitHubIcon`    | `siGitHubIcon`    |
+| `SiYoutubeIcon`   | `SiYouTubeIcon`   | `siYouTubeIcon`   |
+| `SiNodeDotJsIcon` | `SiNodeJsIcon`    | `siNodeJsIcon`    |
+| `SiCplusplusIcon` | `SiCPlusPlusIcon` | `siCPlusPlusIcon` |
 
 ## License
 
