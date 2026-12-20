@@ -35,6 +35,10 @@ To add an icon set:
 3. Add a generator here (`nx g @nx/plugin:generator`), using `generateIconSet` as above.
 4. Add a step for it to `.github/workflows/generate-icons.yml`.
 
+## Simple Icons
+
+The Simple Icons generator uses a [reviewed list of brand names](src/generators/simple-icons/brand-names.json). When an upstream update adds icons, follow the [naming guide](src/generators/simple-icons/ICON_NAMING.md) to add the missing slugs before regenerating.
+
 ## Building
 
 Run `nx build nx-generators` to build the library.

@@ -1,74 +1,24 @@
-# Simple Icons - Naming Strategy
+# Simple Icons brand names
 
-## Overview
+Each key in [brand-names.json](brand-names.json) is a Simple Icons slug. Its value determines the public Angular class and selector. Upstream title changes leave these names intact.
 
-The simple-icons generator derives Angular component names from the **icon titles** provided by the [simple-icons](https://simpleicons.org/) metadata (`simple-icons.json`), rather than from SVG filenames.
+| Slug                | Name               | Class                    | SVG attribute            |
+| ------------------- | ------------------ | ------------------------ | ------------------------ |
+| `github`            | `GitHub`           | `SiGitHubIcon`           | `siGitHubIcon`           |
+| `nodedotjs`         | `NodeJs`           | `SiNodeJsIcon`           | `siNodeJsIcon`           |
+| `backstage`         | `Backstage`        | `SiBackstageIcon`        | `siBackstageIcon`        |
+| `backstage_casting` | `BackstageCasting` | `SiBackstageCastingIcon` | `siBackstageCastingIcon` |
 
-This approach produces accurate component names automatically for all 3,397+ icons without any manual mapping.
+## Updating Simple Icons
 
-## How It Works
+1. Run the generator after updating the dependency. It reports all missing slugs and titles together before changing any files.
+2. Add each missing slug to `brand-names.json` in alphabetical order. Start the name with an uppercase letter or digit and use only ASCII letters and digits. Preserve internal capitals such as `GitHub` and spell out punctuation when helpful, as in `CPlusPlus`.
+3. Give brands with identical titles distinct names. Names must be unique even when compared in lowercase. Review warnings for slugs removed upstream before deleting their mappings.
+4. Rebuild and run the generator, then review the changes to the library exports.
 
-Each icon in the `simple-icons` npm package comes with structured metadata:
-
-```json
-{
-  "title": "Stack Overflow",
-  "slug": "stackoverflow",
-  "hex": "F58025"
-}
+```sh
+npx nx build nx-generators
+npx nx generate @semantic-icons/nx-generators:simple-icons
 ```
 
-The **title** has proper word boundaries. The **slug** is the SVG filename — a lowercase, concatenated string with no word boundaries.
-
-The generator uses the title to produce the component name via `titleToComponentName()`, which:
-
-1. Replaces special characters with text equivalents (`++` → `Plusplus`, `#` → `Sharp`, `&` → `And`)
-2. Converts dots to `Dot` word boundaries (`.js` → `DotJs`, `.NET` → `DotNet`)
-3. Strips diacritics (`é` → `e`, `ö` → `o`)
-4. Removes remaining non-alphanumeric characters
-5. Splits on word boundaries and converts each word to camelCase (first letter uppercase, rest lowercase)
-
-## Naming Examples
-
-| Icon Title     | Component Class       | Selector              | File                     |
-| -------------- | --------------------- | --------------------- | ------------------------ |
-| GitHub         | `SiGithubIcon`        | `siGithubIcon`        | `github-icon.ts`         |
-| Stack Overflow | `SiStackOverflowIcon` | `siStackOverflowIcon` | `stack-overflow-icon.ts` |
-| Node.js        | `SiNodeDotJsIcon`     | `siNodeDotJsIcon`     | `node-dot-js-icon.ts`    |
-| C++            | `SiCplusplusIcon`     | `siCplusplusIcon`     | `cplusplus-icon.ts`      |
-| F#             | `SiFsharpIcon`        | `siFsharpIcon`        | `fsharp-icon.ts`         |
-| .NET           | `SiDotNetIcon`        | `siDotNetIcon`        | `dot-net-icon.ts`        |
-| PayPal         | `SiPaypalIcon`        | `siPaypalIcon`        | `paypal-icon.ts`         |
-| WhatsApp       | `SiWhatsappIcon`      | `siWhatsappIcon`      | `whatsapp-icon.ts`       |
-| AT&T           | `SiAtAndTIcon`        | `siAtAndTIcon`        | `at-and-t-icon.ts`       |
-| Aeroméxico     | `SiAeromexicoIcon`    | `siAeromexicoIcon`    | `aeromexico-icon.ts`     |
-
-## Special Character Handling
-
-| Character  | Replacement      | Example                   |
-| ---------- | ---------------- | ------------------------- |
-| `++`       | `Plusplus`       | C++ → Cplusplus           |
-| `#`        | `Sharp`          | F# → Fsharp               |
-| `&`        | `And`            | AT&T → AtAndT             |
-| `.`        | `Dot`            | Node.js → NodeDotJs       |
-| `::`       | _(removed)_      | Code::Blocks → Codeblocks |
-| `'`        | _(removed)_      | Byju's → Byjus            |
-| `/`        | _(removed)_      | /e/ → E                   |
-| Diacritics | ASCII equivalent | Citroën → Citroen         |
-
-## Duplicate Title Disambiguation
-
-Seven icons in simple-icons share the same title (e.g., two different brands both named "Backstage"). The generator handles this by:
-
-1. Grouping icons by their title-derived component name
-2. Identifying the **primary** icon (shortest slug) — keeps the base name
-3. Appending a **suffix** derived from the slug difference to secondary icons
-
-| Title     | Slug                | Component Name           |
-| --------- | ------------------- | ------------------------ |
-| Backstage | `backstage`         | `SiBackstageIcon`        |
-| Backstage | `backstage_casting` | `SiBackstageCastingIcon` |
-| Mongoose  | `mongoose`          | `SiMongooseIcon`         |
-| Mongoose  | `mongoosedotws`     | `SiMongooseDotWsIcon`    |
-| Spring    | `spring`            | `SiSpringIcon`           |
-| Spring    | `spring_creators`   | `SiSpringCreatorsIcon`   |
+The generator never edits the mapping. Changing an existing value renames both the class and selector, which breaks existing consumers.

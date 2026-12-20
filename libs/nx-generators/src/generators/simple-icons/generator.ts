@@ -4,516 +4,173 @@ import {
   generateFiles,
   logger,
   names,
+  readJson,
   readJsonFile,
   updateJson,
-  workspaceRoot,
-  writeJsonFile,
+  writeJson,
 } from '@nx/devkit';
-import * as fs from 'fs';
 import { decode } from 'html-entities';
 import * as path from 'path';
+import type { SimpleIcon } from 'simple-icons';
 
 import { getSvgAttributes, getSvgTagContent } from '../../utils';
 import { SimpleIconsGeneratorSchema } from './schema';
 
-/**
- * Converts a simple-icons title (e.g., "Stack Overflow", "Node.js", "C++")
- * into a PascalCase component name, preserving the brand's original casing.
- *
- * This replaces the old filename-based approach which required 230+ manual
- * mappings. Titles from the simple-icons metadata already have proper word
- * boundaries and brand-accurate casing.
- */
-function titleToComponentName(title: string): string {
-  let name = title;
+type IconMetadata = Pick<SimpleIcon, 'slug' | 'title' | 'hex'>;
 
-  // Replace special character sequences with text equivalents
-  name = name.replace(/\+\+/g, 'PlusPlus');
-  name = name.replace(/#/g, 'Sharp');
-  name = name.replace(/&/g, ' And ');
-  name = name.replace(/::/g, ' ');
-  name = name.replace(/'/g, '');
-  name = name.replace(/!/g, '');
-  name = name.replace(/°/g, '');
-  name = name.replace(/\//g, ' ');
+function validateBrandNames(
+  brands: Record<string, string>,
+  metadata: Map<string, IconMetadata>,
+  slugs: string[],
+) {
+  const errors: string[] = [];
+  const owners = new Map<string, string>();
+  const removed: string[] = [];
 
-  // Handle dots: replace with "Dot" as a word boundary
-  // e.g., "Node.js" → "Node Dot js", ".NET" → "Dot NET"
-  name = name.replace(/\./g, ' Dot ');
-
-  // Normalize unicode characters (strip diacritics)
-  // e.g., "Aeroméxico" → "Aeromexico", "Citroën" → "Citroen"
-  name = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-
-  // Replace remaining non-alphanumeric characters with spaces
-  name = name.replace(/[^a-zA-Z0-9]/g, ' ');
-
-  // Split into words and convert to PascalCase (camelCase with capital first letter)
-  return name
-    .split(/\s+/)
-    .filter((part) => part.length > 0)
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
-    .join('');
-}
-
-/**
- * For icons with duplicate titles, disambiguate by extracting the
- * differentiating suffix from the slug.
- *
- * e.g., "backstage_casting" with primary slug "backstage" → suffix "Casting"
- */
-function getSlugSuffix(primarySlug: string, fullSlug: string): string {
-  let suffix = fullSlug;
-
-  if (fullSlug.startsWith(primarySlug)) {
-    suffix = fullSlug.slice(primarySlug.length);
+  for (const slug of new Set([...metadata.keys(), ...slugs])) {
+    if (!Object.hasOwn(brands, slug)) {
+      errors.push(`Missing "${slug}" (${metadata.get(slug)?.title ?? slug})`);
+    }
   }
 
-  // Remove leading underscore
-  suffix = suffix.replace(/^_/, '');
+  for (const [slug, name] of Object.entries(brands)) {
+    if (typeof name !== 'string' || !/^[A-Z0-9][A-Za-z0-9]*$/.test(name)) {
+      errors.push(`Invalid brand name "${name}" for "${slug}"`);
+      continue;
+    }
 
-  // Handle "dot" convention in slugs (e.g., "dotws" → "Dot ws")
-  suffix = suffix.replace(/dot([a-z])/g, ' Dot $1');
-
-  // Replace underscores with spaces for word boundaries
-  suffix = suffix.replace(/_/g, ' ');
-
-  return suffix
-    .split(/\s+/)
-    .filter((part) => part.length > 0)
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join('');
-}
-
-interface SimpleIcon {
-  title: string;
-  hex: string;
-  slug?: string;
-  aliases?: {
-    aka?: string[];
-    dup?: {
-      title: string;
-      hex?: string;
-    }[];
-  };
-}
-
-interface GenerationStats {
-  total: number;
-  processed: number;
-  failed: number;
-  skipped: number;
-  errors: string[];
-}
-
-function getSvgTitle(svgContent: string) {
-  const regex = /<title>(.*?)<\/title>/;
-
-  const match = regex.exec(svgContent);
-
-  if (match) {
-    return match[1];
+    // Angular attribute names must remain distinct even without case.
+    const key = name.toLowerCase();
+    const owner = owners.get(key);
+    if (owner) {
+      errors.push(`Duplicate name "${name}" for "${owner}" and "${slug}"`);
+    }
+    owners.set(key, slug);
+    if (!metadata.has(slug)) removed.push(slug);
   }
 
-  return '';
+  if (errors.length) {
+    throw new Error(
+      `Update brand-names.json before generating Simple Icons:\n${errors.join('\n')}`,
+    );
+  }
+  if (removed.length) {
+    logger.warn(
+      `Slugs in brand-names.json missing from upstream: ${removed.join(', ')}`,
+    );
+  }
 }
-
-const generateStats: GenerationStats = {
-  total: 0,
-  processed: 0,
-  failed: 0,
-  skipped: 0,
-  errors: [],
-};
 
 export async function simpleIconsGenerator(
   tree: Tree,
   options: SimpleIconsGeneratorSchema,
 ) {
-  const iconsLibPath = options.libPath ?? 'libs/simple-icons';
-  const iconsSourcePath =
-    options.sourcePath ?? 'node_modules/simple-icons/icons';
-  const iconsDestinationPath = path.join(iconsLibPath, 'src');
-
-  logger.info('🚀 Starting Simple Icons generation...');
-
-  try {
-    await generateIconsComponents(
-      tree,
-      iconsLibPath,
-      iconsSourcePath,
-      iconsDestinationPath,
-      options,
-    );
-
-    await formatFiles(tree);
-
-    // Log final statistics
-    logger.info('✅ Simple Icons generation completed!');
-    logger.info(`📊 Statistics:`);
-    logger.info(`   • Total icons processed: ${generateStats.processed}`);
-    logger.info(
-      `   • Successfully generated: ${generateStats.processed - generateStats.failed}`,
-    );
-    logger.info(`   • Failed: ${generateStats.failed}`);
-    logger.info(`   • Skipped: ${generateStats.skipped}`);
-
-    if (generateStats.errors.length > 0) {
-      logger.warn(`⚠️  Errors encountered:`);
-      generateStats.errors.forEach((error, index) => {
-        logger.warn(`   ${index + 1}. ${error}`);
-      });
-    }
-  } catch (error) {
-    logger.error('❌ Simple Icons generation failed: ' + error);
-    throw error;
-  }
-}
-
-async function generateIconsComponents(
-  tree: Tree,
-  iconsLibPath: string,
-  iconsSourcePath: string,
-  iconsDestinationPath: string,
-  options: SimpleIconsGeneratorSchema,
-) {
-  // Clean up existing icons directory
-  const iconsDir = path.join(workspaceRoot, iconsDestinationPath, 'icons');
-  try {
-    if (fs.existsSync(iconsDir)) {
-      fs.rmSync(iconsDir, { recursive: true, force: true });
-      logger.info('🧹 Cleaned existing icons directory');
-    }
-  } catch (error) {
-    logger.warn(`Warning: Could not clean icons directory: ${error}`);
-  }
-
-  // Read package version and metadata
-  let packageVersion: string;
-  let simpleIconsJson: SimpleIcon[];
-
-  try {
-    const simpleIconsPackageJsonPath = path.join(
-      workspaceRoot,
-      'node_modules',
-      'simple-icons',
-      'package.json',
-    );
-
-    if (!fs.existsSync(simpleIconsPackageJsonPath)) {
-      throw new Error(
-        'simple-icons package not found. Please install it first: npm install simple-icons',
-      );
-    }
-
-    const packageJson = JSON.parse(
-      fs.readFileSync(simpleIconsPackageJsonPath, 'utf-8'),
-    ) as { version: string; description: string };
-
-    packageVersion = packageJson.version;
-    const [major] = packageVersion.split('.');
-
-    const simpleIconsJsonPath = path.join(
-      workspaceRoot,
-      'node_modules',
-      'simple-icons',
-      Number(major) >= 15 ? 'data' : '_data',
-      'simple-icons.json',
-    );
-
-    if (!fs.existsSync(simpleIconsJsonPath)) {
-      throw new Error(
-        `simple-icons data file not found at: ${simpleIconsJsonPath}`,
-      );
-    }
-
-    simpleIconsJson = readJsonFile(simpleIconsJsonPath);
-    logger.info(
-      `📦 Using simple-icons v${packageVersion} with ${simpleIconsJson.length} icons`,
-    );
-  } catch (error) {
-    const errorMsg = `Failed to read simple-icons metadata: ${error}`;
-    generateStats.errors.push(errorMsg);
-    throw new Error(errorMsg, { cause: error });
-  }
-
-  // Get list of icon files
-  const iconFiles = tree.children(iconsSourcePath);
-  generateStats.total = iconFiles.length;
-
-  if (generateStats.total === 0) {
-    throw new Error(`No icon files found in: ${iconsSourcePath}`);
-  }
-
-  logger.info(`🎯 Processing ${generateStats.total} icon files...`);
-
-  // Build slug → metadata lookup map for O(1) access
-  const slugToIcon = new Map<string, SimpleIcon>();
-  for (const icon of simpleIconsJson) {
-    if (icon.slug) {
-      slugToIcon.set(icon.slug, icon);
-    }
-  }
-
-  // Detect duplicate titles so we can disambiguate component names
-  const titleComponentNames = new Map<string, SimpleIcon[]>();
-  for (const icon of simpleIconsJson) {
-    const componentName = titleToComponentName(icon.title);
-    const existing = titleComponentNames.get(componentName) || [];
-    existing.push(icon);
-    titleComponentNames.set(componentName, existing);
-  }
-
-  // For duplicate titles, find the primary slug (shortest) for disambiguation
-  const duplicatePrimarySlugs = new Map<string, string>();
-  for (const [, icons] of titleComponentNames) {
-    if (icons.length > 1) {
-      const sorted = [...icons].sort(
-        (a, b) => (a.slug?.length ?? 0) - (b.slug?.length ?? 0),
-      );
-      const primarySlug = sorted[0].slug ?? '';
-      for (const icon of sorted) {
-        if (icon.slug) {
-          duplicatePrimarySlugs.set(icon.slug, primarySlug);
-        }
-      }
-    }
-  }
-
-  logger.info(
-    `📖 Using icon titles from metadata for component naming (${duplicatePrimarySlugs.size / 2} duplicate titles will be disambiguated)`,
+  const library = options.libPath ?? 'libs/simple-icons';
+  const source = options.sourcePath ?? 'node_modules/simple-icons/icons';
+  const destination = path.join(library, 'src', 'icons');
+  const { version } = readJson<{ version: string }>(
+    tree,
+    'node_modules/simple-icons/package.json',
   );
+  const data = readJson<IconMetadata[]>(
+    tree,
+    'node_modules/simple-icons/data/simple-icons.json',
+  );
+  const metadata = new Map(data.map((icon) => [icon.slug, icon]));
+  const brands = readJsonFile<Record<string, string>>(
+    path.join(__dirname, 'brand-names.json'),
+  );
+  const slugs = tree
+    .children(source)
+    .filter(
+      (file) => file.endsWith('.svg') && tree.isFile(path.join(source, file)),
+    )
+    .map((file) => file.slice(0, -4));
 
+  // Naming errors always abort the entire run, even without --strict.
+  validateBrandNames(brands, metadata, slugs);
+  if (!slugs.length) throw new Error(`No SVG files found in ${source}`);
+
+  const obsolete = new Set(tree.children(destination));
   const exports: string[] = [];
-  const processedIcons = new Map<string, { title: string; fileName: string }>();
+  const errors: string[] = [];
 
-  // Process icons with progress reporting
-  for (let i = 0; i < iconFiles.length; i++) {
-    const fileName = iconFiles[i];
-
-    // Progress reporting
-    if (i % 100 === 0 || i === iconFiles.length - 1) {
-      const progress = (((i + 1) / iconFiles.length) * 100).toFixed(1);
-      logger.info(`📈 Progress: ${progress}% (${i + 1}/${iconFiles.length})`);
-    }
-
+  for (const slug of slugs) {
     try {
-      const svgFileContent = tree.read(
-        path.join(iconsSourcePath, fileName),
-        'utf-8',
-      );
+      const svg = tree.read(path.join(source, `${slug}.svg`), 'utf-8');
+      if (!svg) throw new Error('Empty or unreadable SVG');
+      const title = /<title>(.*?)<\/title>/.exec(svg)?.[1];
+      if (!title) throw new Error('Missing SVG title');
+      const svgTagContent = getSvgTagContent(svg, true);
+      if (!svgTagContent.trim()) throw new Error('Empty SVG content');
 
-      if (!svgFileContent) {
-        throw new Error(`Could not read SVG file: ${fileName}`);
-      }
-
-      const title = getSvgTitle(svgFileContent);
-      if (!title) {
-        throw new Error(`No title found in SVG: ${fileName}`);
-      }
-
-      const decodedTitle = decode(title);
-      const slug = fileName.replace('.svg', '');
-
-      // Look up icon metadata by slug (O(1) instead of linear scan)
-      const simpleIcon = slugToIcon.get(slug);
-
-      // Derive component name from the icon title (metadata-driven)
-      let angularComponentName: string;
-      if (simpleIcon) {
-        angularComponentName = titleToComponentName(simpleIcon.title);
-
-        // Disambiguate duplicate titles using slug suffix
-        const primarySlug = duplicatePrimarySlugs.get(slug);
-        if (primarySlug !== undefined && slug !== primarySlug) {
-          const suffix = getSlugSuffix(primarySlug, slug);
-          angularComponentName += suffix;
-        }
-      } else {
-        // Fallback: derive name from the SVG title if metadata is missing
-        angularComponentName = titleToComponentName(decodedTitle);
-        const warningMsg = `Icon metadata not found for slug "${slug}", using SVG title: ${decodedTitle}`;
-        logger.warn(`⚠️  ${warningMsg}`);
-        generateStats.errors.push(warningMsg);
-      }
-
-      // Check for component name collisions
-      const componentKey = angularComponentName.toLowerCase();
-      if (processedIcons.has(componentKey)) {
-        const originalIcon = processedIcons.get(componentKey)!;
-        logger.warn(
-          `⚠️  Duplicate component name skipped: ${fileName} (${angularComponentName}) - original: ${originalIcon.fileName}`,
-        );
-        generateStats.skipped++;
-        continue;
-      }
-
-      processedIcons.set(componentKey, { title: decodedTitle, fileName });
-
-      const svgTagContent = getSvgTagContent(svgFileContent, true);
-      if (!svgTagContent.trim()) {
-        throw new Error(`Empty SVG content: ${fileName}`);
-      }
-
-      const svgFileName = `${names(angularComponentName).fileName}-icon`;
-      const svgClassName = `Si${angularComponentName}Icon`;
-      const svgSelector = `si${angularComponentName}Icon`;
-
-      exports.push(`export * from './icons/${svgFileName}';`);
-
-      const svgAttributes = getSvgAttributes(svgFileContent);
-
-      const width = svgAttributes.width;
-      const height = svgAttributes.height;
-      const viewBox = svgAttributes.viewBox || '0 0 24 24'; // Default viewBox
-      let fill = svgAttributes.fill;
-      const stroke = svgAttributes.stroke;
-      const strokeWidth = svgAttributes.strokeWidth;
-      const strokeLinecap = svgAttributes.strokeLinecap;
-      const strokeLinejoin = svgAttributes.strokeLinejoin;
-
-      // Set brand color if available
-      const hex = simpleIcon?.hex;
-      if (hex) {
-        fill = `#${hex}`;
-      } else if (!fill) {
-        fill = 'currentColor'; // Default fallback
-      }
-
-      const templateData = {
-        svgTagContent,
-        svgFileName,
-        svgClassName,
-        svgSelector,
-        width,
-        height,
-        viewBox,
-        fill,
-        stroke,
-        strokeWidth,
-        strokeLinecap,
-        strokeLinejoin,
-        iconTitle: decodedTitle,
-        brandColor: hex ? `#${hex}` : undefined,
-      };
-
+      const brand = brands[slug];
+      const svgFileName = `${names(brand).fileName}-icon`;
+      const hex = metadata.get(slug)?.hex;
+      const brandColor = hex ? `#${hex}` : undefined;
+      const attributes = getSvgAttributes(svg);
       generateFiles(
         tree,
         path.join(__dirname, 'files', 'component'),
-        path.join(iconsDestinationPath, 'icons'),
-        templateData,
+        destination,
+        {
+          ...attributes,
+          viewBox: attributes.viewBox || '0 0 24 24',
+          fill: brandColor || attributes.fill || 'currentColor',
+          svgTagContent,
+          svgFileName,
+          svgClassName: `Si${brand}Icon`,
+          svgSelector: `si${brand}Icon`,
+          iconTitle: decode(title),
+          brandColor,
+        },
       );
-
-      generateStats.processed++;
+      obsolete.delete(`${svgFileName}.ts`);
+      exports.push(`export * from './icons/${svgFileName}';`);
     } catch (error) {
-      const errorMsg = `Failed to process ${fileName}: ${error}`;
-      generateStats.errors.push(errorMsg);
-      generateStats.failed++;
-      logger.error(`❌ ${errorMsg}`);
-
-      if (options.strict) {
-        throw new Error(errorMsg, { cause: error });
-      }
+      const message = `Failed to process ${slug}.svg: ${error}`;
+      if (options.strict) throw new Error(message, { cause: error });
+      errors.push(message);
+      logger.error(message);
     }
   }
 
-  // Write exports file
-  if (exports.length > 0) {
-    tree.write(
-      path.join(iconsDestinationPath, 'index.ts'),
-      exports.sort().join('\n') + '\n',
-    );
-    logger.info(`📝 Generated index.ts with ${exports.length} exports`);
-  } else {
-    logger.warn('⚠️  No icons were successfully generated!');
-  }
-
-  // Update package.json description
-  try {
-    updateJson(tree, path.join(iconsLibPath, 'package.json'), (packageJson) => {
-      packageJson.description = `Angular components for Simple Icons v${packageVersion} - ${generateStats.processed} icons`;
-      return packageJson;
-    });
-  } catch (error) {
-    logger.warn(`Warning: Could not update package.json: ${error}`);
-  }
-
-  // Write error report
-  const errorReportPath = path.join(
-    workspaceRoot,
-    'apps',
-    'showcase',
-    'public',
-    'simple-icons-generation-report.json',
+  if (!exports.length) throw new Error('No Simple Icons were generated');
+  for (const file of obsolete) tree.delete(path.join(destination, file));
+  tree.write(
+    path.join(library, 'src', 'index.ts'),
+    exports.sort().join('\n') + '\n',
   );
 
+  const processed = exports.length;
+  if (tree.exists(path.join(library, 'package.json'))) {
+    updateJson(tree, path.join(library, 'package.json'), (pkg) => {
+      pkg.description = `Angular components for Simple Icons v${version} - ${processed} icons`;
+      return pkg;
+    });
+  }
+
+  const reportPath = 'apps/showcase/public/simple-icons-generation-report.json';
+  const total = slugs.length;
+  const failed = errors.length;
   const report = {
-    timestamp: new Date().toISOString(),
-    version: packageVersion,
-    stats: generateStats,
-    summary: {
-      success: generateStats.processed - generateStats.failed,
-      failed: generateStats.failed,
-      skipped: generateStats.skipped,
-      total: generateStats.total,
-    },
+    version,
+    stats: { total, processed, failed, skipped: 0, errors },
+    summary: { success: processed, failed, skipped: 0, total },
   };
-
-  try {
-    if (isSameReportIgnoringTimestamp(errorReportPath, report)) {
-      // Keep the existing file so a run that changes nothing but the
-      // timestamp doesn't produce a diff (and an empty "generate icons" commit).
-      logger.info(`📋 Generation report unchanged: ${errorReportPath}`);
-    } else {
-      writeJsonFile(errorReportPath, report);
-      logger.info(`📋 Generation report saved to: ${errorReportPath}`);
-    }
-  } catch (error) {
-    logger.warn(`Warning: Could not write generation report: ${error}`);
+  // Preserve the timestamp when regeneration produces the same report.
+  const previous = tree.exists(reportPath) ? readJson(tree, reportPath) : {};
+  if (
+    JSON.stringify({ ...previous, timestamp: undefined }) !==
+    JSON.stringify(report)
+  ) {
+    writeJson(tree, reportPath, {
+      timestamp: new Date().toISOString(),
+      ...report,
+    });
   }
-}
-
-function isSameReportIgnoringTimestamp(
-  reportPath: string,
-  report: { timestamp: string },
-): boolean {
-  if (!fs.existsSync(reportPath)) {
-    return false;
-  }
-  try {
-    const withoutTimestamp = (value: object) =>
-      JSON.stringify({ ...value, timestamp: undefined });
-    return (
-      withoutTimestamp(readJsonFile(reportPath)) === withoutTimestamp(report)
-    );
-  } catch {
-    return false;
-  }
-}
-
-function validateSvgContent(svgContent: string): {
-  isValid: boolean;
-  error?: string;
-} {
-  if (!svgContent || svgContent.trim().length === 0) {
-    return { isValid: false, error: 'Empty SVG content' };
-  }
-
-  // Basic SVG structure validation
-  if (!svgContent.includes('<svg') || !svgContent.includes('</svg>')) {
-    return {
-      isValid: false,
-      error: 'Invalid SVG structure - missing svg tags',
-    };
-  }
-
-  // Check for at least some content inside svg
-  const svgTagContent = getSvgTagContent(svgContent);
-  if (!svgTagContent || svgTagContent.trim().length === 0) {
-    return { isValid: false, error: 'SVG has no content' };
-  }
-
-  return { isValid: true };
+  await formatFiles(tree);
+  logger.info(`Generated ${processed} Simple Icons (${failed} failed).`);
 }
 
 export default simpleIconsGenerator;
