@@ -2,6 +2,7 @@
   "name": "@semantic-icons/ionicons",
   "version": "0.30.0",
   "private": false,
+  "description": "Icons generated based on ionicons v8.1.1",
   "keywords": [
     "ionicons",
     "angular",

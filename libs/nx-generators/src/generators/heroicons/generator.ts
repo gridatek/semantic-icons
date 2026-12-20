@@ -35,7 +35,6 @@ export async function heroiconsGenerator(
     libraryPath: 'libs/heroicons',
     variants,
     hostAttributes: { afterAriaHidden: { 'data-slot': 'icon' } },
-    description: { upstreamPackage: 'heroicons', label: 'heroicons' },
     onIconGenerated: ({ name, svgFileContent, componentPath, variant }) => {
       const { size, type } = variant as (typeof variants)[number];
 

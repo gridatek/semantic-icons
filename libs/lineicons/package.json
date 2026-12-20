@@ -2,6 +2,7 @@
   "name": "@semantic-icons/lineicons",
   "version": "0.56.0",
   "private": false,
+  "description": "Icons generated based on lineicons v1.3.2",
   "keywords": [
     "lineicons",
     "angular",

@@ -19,7 +19,6 @@ export async function circleFlagsGenerator(
       },
     ],
     suffix: 'FlagIcon',
-    description: { upstreamPackage: 'circle-flags', label: 'circle-flags' },
   });
 }
 

@@ -21,7 +21,7 @@ export async function tablerIconsGenerator(
       },
     ],
     hostAttributes: { start: { role: 'img' } },
-    description: { upstreamPackage: '@tabler/icons', label: 'tabler-icons' },
+    upstreamPackage: '@tabler/icons',
   });
 }
 

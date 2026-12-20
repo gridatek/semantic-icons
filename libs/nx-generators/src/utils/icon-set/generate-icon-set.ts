@@ -1,14 +1,8 @@
-import {
-  Tree,
-  formatFiles,
-  generateFiles,
-  names,
-  readJson,
-  updateJson,
-} from '@nx/devkit';
+import { Tree, formatFiles, generateFiles, names } from '@nx/devkit';
 import * as path from 'path';
 
 import { SvgAttributes, getSvgAttributes, getSvgTagContent } from '../index';
+import { updateIconDescription } from './update-icon-description';
 
 /** One entry point of an icon library, built from one folder of SVG files. */
 export interface IconSetVariant {
@@ -61,15 +55,8 @@ export interface IconSetConfig {
   /** Values used for `<svg>` attributes that a source file does not set. */
   defaultAttributes?: Partial<SvgAttributes>;
   hostAttributes?: IconSetHostAttributes;
-  /**
-   * Sets the library's package.json description to
-   * `Icons generated based on <label> v<version of the upstream package>`.
-   */
-  description?: {
-    /** npm name of the upstream package, as found in node_modules. */
-    upstreamPackage: string;
-    label: string;
-  };
+  /** Upstream npm package name, if different from the library folder name. */
+  upstreamPackage?: string;
   /** Called after each icon component is written. */
   onIconGenerated?: (icon: GeneratedIcon) => void;
 }
@@ -104,9 +91,12 @@ export async function generateIconSet(
     generateVariant(tree, config, variant);
   }
 
-  if (config.description) {
-    updateDescription(tree, config.libraryPath, config.description);
-  }
+  updateIconDescription(
+    tree,
+    config.libraryPath,
+    path.basename(config.libraryPath),
+    config.upstreamPackage,
+  );
 
   await formatFiles(tree);
 }
@@ -209,20 +199,4 @@ function getTemplateHostAttributes(hostAttributes: IconSetHostAttributes = {}) {
     ),
     hostAttributesEnd: Object.entries(hostAttributes.end ?? {}),
   };
-}
-
-function updateDescription(
-  tree: Tree,
-  libraryPath: string,
-  description: NonNullable<IconSetConfig['description']>,
-) {
-  const { version } = readJson<{ version: string }>(
-    tree,
-    path.join('node_modules', description.upstreamPackage, 'package.json'),
-  );
-
-  updateJson(tree, path.join(libraryPath, 'package.json'), (packageJson) => {
-    packageJson.description = `Icons generated based on ${description.label} v${version}`;
-    return packageJson;
-  });
 }

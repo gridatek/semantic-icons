@@ -10,6 +10,7 @@ export async function fontawesomeGenerator(
 ) {
   await generateIconSet(tree, {
     libraryPath: 'libs/fontawesome',
+    upstreamPackage: '@fortawesome/fontawesome-free',
     variants: [
       { source: 'svgs', destination: 'cropped' },
       { source: 'svgs-full', destination: 'full' },

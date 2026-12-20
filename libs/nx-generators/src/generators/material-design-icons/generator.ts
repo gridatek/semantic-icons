@@ -10,6 +10,7 @@ export async function materialDesignIconsGenerator(
 ) {
   await generateIconSet(tree, {
     libraryPath: 'libs/material-design-icons',
+    upstreamPackage: '@material-design-icons/svg',
     variants: ['filled', 'outlined', 'round', 'sharp', 'two-tone'].map(
       (style) => ({
         source: `node_modules/@material-design-icons/svg/${style}`,

@@ -12,7 +12,7 @@ export async function lucideLabIconsGenerator(
     libraryPath: 'libs/lucide-lab-icons',
     variants: [{ source: 'node_modules/@lucide/lab/icons' }],
     hostAttributes: { end: { 'data-slot': 'icon' } },
-    description: { upstreamPackage: '@lucide/lab', label: 'lucide-lab-icons' },
+    upstreamPackage: '@lucide/lab',
   });
 }
 

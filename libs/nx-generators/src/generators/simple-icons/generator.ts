@@ -6,7 +6,6 @@ import {
   names,
   readJson,
   readJsonFile,
-  updateJson,
   writeJson,
 } from '@nx/devkit';
 import { decode } from 'html-entities';
@@ -14,6 +13,7 @@ import * as path from 'path';
 import type { SimpleIcon } from 'simple-icons';
 
 import { getSvgAttributes, getSvgTagContent } from '../../utils';
+import { updateIconDescription } from '../../utils/icon-set/update-icon-description';
 import { SimpleIconsGeneratorSchema } from './schema';
 
 type IconMetadata = Pick<SimpleIcon, 'slug' | 'title' | 'hex'>;
@@ -68,10 +68,6 @@ export async function simpleIconsGenerator(
   const library = options.libPath ?? 'libs/simple-icons';
   const source = options.sourcePath ?? 'node_modules/simple-icons/icons';
   const destination = path.join(library, 'src', 'icons');
-  const { version } = readJson<{ version: string }>(
-    tree,
-    'node_modules/simple-icons/package.json',
-  );
   const data = readJson<IconMetadata[]>(
     tree,
     'node_modules/simple-icons/data/simple-icons.json',
@@ -143,12 +139,7 @@ export async function simpleIconsGenerator(
   );
 
   const processed = exports.length;
-  if (tree.exists(path.join(library, 'package.json'))) {
-    updateJson(tree, path.join(library, 'package.json'), (pkg) => {
-      pkg.description = `Angular components for Simple Icons v${version} - ${processed} icons`;
-      return pkg;
-    });
-  }
+  const version = updateIconDescription(tree, library, 'simple-icons');
 
   const reportPath = 'apps/showcase/public/simple-icons-generation-report.json';
   const total = slugs.length;

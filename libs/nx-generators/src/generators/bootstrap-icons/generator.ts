@@ -11,10 +11,6 @@ export async function bootstrapIconsGenerator(
   await generateIconSet(tree, {
     libraryPath: 'libs/bootstrap-icons',
     variants: [{ source: 'node_modules/bootstrap-icons/icons' }],
-    description: {
-      upstreamPackage: 'bootstrap-icons',
-      label: 'bootstrap-icons',
-    },
   });
 }
 

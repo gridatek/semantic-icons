@@ -1,6 +1,7 @@
 import {
   Tree,
   logger,
+  readJson,
   readJsonFile,
   workspaceRoot,
   writeJson,
@@ -39,6 +40,18 @@ describe('Simple Icons brand names', () => {
 
   afterEach(() => {
     jest.restoreAllMocks();
+  });
+
+  it('records the upstream version in the package description', async () => {
+    jest.mocked(readJsonFile).mockReturnValueOnce({ github: 'GitHub' });
+    const manifest = 'libs/simple-icons/package.json';
+    writeJson(tree, manifest, { description: 'old description' });
+
+    await simpleIconsGenerator(tree, {});
+
+    expect(readJson(tree, manifest).description).toBe(
+      'Icons generated based on simple-icons v16.41.0',
+    );
   });
 
   it('uses the committed names even if an upstream title changes', async () => {

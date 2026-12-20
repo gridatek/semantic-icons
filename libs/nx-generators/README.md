@@ -16,9 +16,11 @@ await generateIconSet(tree, {
     { source: 'node_modules/@tabler/icons/icons/outline', destination: 'outline' },
   ],
   hostAttributes: { start: { role: 'img' } },
-  description: { upstreamPackage: '@tabler/icons', label: 'tabler-icons' },
+  upstreamPackage: '@tabler/icons',
 });
 ```
+
+Each generator records the installed upstream version in the library's `package.json` description. Set `upstreamPackage` when the npm package name differs from the library folder name.
 
 For each variant, `generateIconSet`:
 

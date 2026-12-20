@@ -208,11 +208,24 @@ describe('generateIconSet', () => {
     await generateIconSet(tree, {
       libraryPath: 'libs/test-icons',
       variants: [{ source: 'node_modules/test-icons/icons' }],
-      description: { upstreamPackage: 'test-icons', label: 'test-icons' },
     });
 
     expect(readJson(tree, 'libs/test-icons/package.json').description).toBe(
       'Icons generated based on test-icons v1.2.3',
+    );
+  });
+
+  it('uses the installed scoped package version and keeps the library label', async () => {
+    tree.write('node_modules/@vendor/svg/package.json', '{"version":"2.0.1"}');
+    tree.write('node_modules/@vendor/svg/icons/circle.svg', plainSvg);
+    await generateIconSet(tree, {
+      libraryPath: 'libs/test-icons',
+      upstreamPackage: '@vendor/svg',
+      variants: [{ source: 'node_modules/@vendor/svg/icons' }],
+    });
+
+    expect(readJson(tree, 'libs/test-icons/package.json').description).toBe(
+      'Icons generated based on test-icons v2.0.1',
     );
   });
 

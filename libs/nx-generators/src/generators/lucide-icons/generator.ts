@@ -19,7 +19,7 @@ export async function lucideIconsGenerator(
     variants: [{ source: 'node_modules/lucide-static/icons' }],
     filter: (name) => !!tags[name],
     hostAttributes: { end: { 'data-slot': 'icon' } },
-    description: { upstreamPackage: 'lucide-static', label: 'lucide-icons' },
+    upstreamPackage: 'lucide-static',
   });
 }
 
