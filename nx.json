@@ -33,7 +33,7 @@
         "packageRoot": "dist/{projectRoot}"
       }
     },
-    "@angular-devkit/build-angular:application": {
+    "@angular/build:application": {
       "cache": true,
       "dependsOn": ["^build"],
       "inputs": ["production", "^production"]
