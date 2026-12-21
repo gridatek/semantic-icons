@@ -1,0 +1,117 @@
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.header-inner,
+.header-inner nav,
+.header-tools,
+.wordmark,
+.header-inner nav a,
+.favorites-link,
+.toolbar,
+.tools,
+.sizer,
+.tint,
+.view-switch,
+.library,
+.variants,
+.settings,
+.code-tools,
+.install,
+.detail-footer,
+.pagination,
+.back {
+  display: flex;
+  align-items: center;
+}
+.header-inner {
+  height: 72px;
+  gap: 54px;
+}
+.wordmark {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.9px;
+  gap: 9px;
+  white-space: nowrap;
+}
+.header-inner nav {
+  gap: 30px;
+  height: 100%;
+}
+.header-inner nav a,
+.favorites-link {
+  height: 100%;
+  gap: 7px;
+  color: var(--sub);
+  font-weight: 500;
+  position: relative;
+}
+.header-inner nav a.current,
+.header-inner nav a:hover,
+.favorites-link:hover,
+.inline-link,
+.back {
+  color: var(--purple);
+}
+.current:after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--purple);
+  border-radius: 3px;
+}
+.header-inner svg,
+.tools svg,
+.pagination svg,
+.library svg,
+.mobile-filter svg,
+.back svg {
+  width: 18px;
+  height: 18px;
+}
+.header-tools {
+  margin-left: auto;
+  gap: 9px;
+}
+.header-tools button,
+.tool {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+}
+.tool:hover {
+  background: var(--soft);
+}
+.header-tools svg,
+.github svg {
+  width: 20px;
+  height: 20px;
+}
+.favorites-link {
+  padding: 9px 5px;
+}
+.favorites-link svg {
+  width: 18px;
+  height: 18px;
+}
+.favorites-link b,
+.count {
+  background: var(--soft);
+  color: var(--muted);
+  padding: 2px 8px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.divider {
+  height: 21px;
+  width: 1px;
+  background: var(--line);
+  margin: 0 7px;
+}

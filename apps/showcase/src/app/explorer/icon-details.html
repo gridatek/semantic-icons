@@ -1,0 +1,123 @@
+<div [open]="true" (openChange)="!$event && closed.emit()" scDialogProvider>
+  <ng-template scDialogPortal>
+    <div class="details" scDialog>
+      <button scDialogClose aria-label="Close preview">
+        <svg siXIcon></svg>
+      </button>
+      @let item = icon();
+      <div>
+        <h2 scDialogTitle>{{ item.label }}</h2>
+        <p scDialogDescription>
+          {{ libraries[item.entry.lib] }} {{ item.entry.variant }} · v{{
+          item.entry.version }}
+        </p>
+      </div>
+      @if (art.error()) {
+      <p>Couldn’t load the preview.</p>
+      <button (click)="art.reload()" scButton>Try again</button>
+      } @else if (art.hasValue()) {
+      <div class="stage">
+        <img
+          [src]="image()"
+          [style.background-color]="surface()"
+          [width]="size()"
+          [height]="size()"
+          alt=""
+        />
+        <button
+          [attr.aria-pressed]="saved()"
+          [class.chosen]="saved()"
+          (click)="prefs.toggle(item.id)"
+          scButton
+          size="icon"
+          variant="outline"
+          aria-label="Favorite icon"
+        >
+          <svg siHeartIcon></svg>
+        </button>
+      </div>
+      <div class="settings">
+        <label class="sizer">
+          Size
+          <input
+            [(value)]="size"
+            [min]="16"
+            [max]="112"
+            scSlider
+            aria-label="Preview size"
+          />
+          <span>{{ size() }}px</span>
+        </label>
+        @if (stroke()) {
+        <label class="sizer">
+          Stroke
+          <input
+            [(value)]="stroke"
+            [min]="0.5"
+            [max]="4"
+            [step]="0.25"
+            scSlider
+            aria-label="Stroke width"
+          />
+          <span>{{ stroke() }}</span>
+        </label>
+        } @if (originalColors()) {
+        <span>Original colors</span>
+        } @else {
+        <label class="tint">
+          <input
+            #ink
+            [value]="swatch()"
+            (input)="color.set(ink.value)"
+            type="color"
+            aria-label="Preview color"
+          />
+        </label>
+        }
+        <button
+          (click)="reset()"
+          scButton
+          size="icon"
+          variant="ghost"
+          aria-label="Reset preview"
+        >
+          <svg siRotateCcwIcon></svg>
+        </button>
+      </div>
+      <div class="install">
+        <code>{{ install() }}</code>
+        <app-copy-button [value]="install()" label="Copy install" />
+      </div>
+      <div>
+        <div class="code-tools">
+          <div class="variants" role="group" aria-label="Code format">
+            @for (option of tabs; track option) {
+            <button
+              [attr.aria-pressed]="tab() === option"
+              (click)="tab.set(option)"
+            >
+              {{ option }}
+            </button>
+            }
+          </div>
+          <app-copy-button
+            [value]="code()"
+            [primary]="true"
+            label="Copy code"
+          />
+        </div>
+        <pre tabindex="0"><code>{{code()}}</code></pre>
+      </div>
+      <div class="detail-footer">
+        <app-copy-button [value]="url()" label="Copy link" />
+        <button (click)="download()" scButton variant="outline">
+          <svg siDownloadIcon></svg>
+          Download SVG
+        </button>
+      </div>
+      } @else {
+      <p role="status">Loading preview…</p>
+      }
+    </div>
+  </ng-template>
+</div>

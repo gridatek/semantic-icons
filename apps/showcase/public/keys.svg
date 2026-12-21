@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 245" fill="none">
+ <defs>
+  <linearGradient id="top" x1="0" x2="0.74" y2="1"><stop
+        stop-color="#fff"
+      /><stop offset="1" stop-color="#f0ebff" /></linearGradient>
+  <linearGradient id="edge"><stop stop-color="#c1b4fc" /><stop
+        offset=".18"
+        stop-color="#ece7ff"
+      /><stop offset=".67" stop-color="#dfd5ff" /><stop
+        offset="1"
+        stop-color="#b39aef"
+      /></linearGradient>
+  <linearGradient id="violet" x1=".2" x2=".8" y2="1"><stop
+        stop-color="#a586ff"
+      /><stop offset=".45" stop-color="#8455ff" /><stop
+        offset="1"
+        stop-color="#6329ed"
+      /></linearGradient>
+  <linearGradient id="purple"><stop stop-color="#5727c4" /><stop
+        offset=".25"
+        stop-color="#8850ff"
+      /><stop offset="1" stop-color="#4621b9" /></linearGradient>
+  <filter
+      id="shadow"
+      x="-80%"
+      y="-80%"
+      width="260%"
+      height="300%"
+    ><feGaussianBlur stdDeviation="7" /></filter>
+  <rect id="key" width="72" height="72" x="-36" y="-36" rx="17" />
+  <g id="base">
+    <use
+        href="#key"
+        y="16"
+        fill="#7950da"
+        opacity=".22"
+        filter="url(#shadow)"
+      />
+    <use href="#key" y="7" fill="url(#edge)" stroke="#bfa9f3" />
+    <use href="#key" fill="url(#top)" stroke="#c6b5fb" />
+    <rect
+        x="-34"
+        y="-34"
+        width="68"
+        height="68"
+        rx="15.5"
+        stroke="white"
+        stroke-width="2"
+      />
+  </g>
+  <path
+      id="spark"
+      fill="currentColor"
+      d="M0 -12Q1 -1 11 0Q1 1 0 12Q-1 1 -11 0Q-1 -1 0 -12"
+    />
+ </defs>
+ <g stroke="#af93f5" stroke-width="1.2" stroke-dasharray="4 5" opacity=".85">
+  <path d="M16 168Q67 174 112 121T247 112T393 73T508 52" />
+  <path d="M81 22Q180 42 160 119T264 185Q354 150 406 177T510 164" />
+ </g>
+ <g
+    stroke="#8960f0"
+    stroke-width="3.3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+  <g transform="translate(113 107) rotate(-17) skewX(-5) scale(.8 .74)">
+   <use href="#base" stroke="none" />
+   <path
+        d="M0 17C-6 12-20 2-20-8C-20-19-6-21 0-12C6-21 20-19 20-8C20 2 6 12 0 17Z"
+        fill="#eee7ff"
+      />
+  </g>
+  <g transform="translate(208 51) rotate(12) skewX(5) scale(.7 .66)">
+   <use href="#base" stroke="none" />
+   <path
+        d="m0-21 19 10v22L0 21l-19-10v-22Zm0 42V0l19-11M0 0l-19-11M-10-16 9-5"
+      />
+  </g>
+  <g transform="translate(199 184) rotate(10) skewX(3) scale(.94 .86)">
+   <use href="#base" stroke="none" />
+   <path
+        d="M-15 13h27a8 8 0 0 0 1-16A14 14 0 0 0-14-4a8.6 8.6 0 0 0-1 17Z"
+        fill="#eee7ff"
+      />
+  </g>
+  <g transform="translate(400 66) rotate(16) skewX(6) scale(.96 .86)">
+    <use href="#base" stroke="none" />
+    <path
+        d="M0-21 6-7l15 2-11 11 3 15L0 14l-13 7 3-15-11-11 15-2Z"
+        fill="#e9ddff"
+      />
+  </g>
+  <g transform="translate(407 171) rotate(-15) skewX(-5) scale(.81 .74)">
+    <use href="#base" stroke="none" />
+    <path
+        d="M-9-9h18v18H-9zM-9-9v-6a6 6 0 1 0-6 6h6Zm18 0v-6a6 6 0 1 1 6 6H9ZM-9 9v6a6 6 0 1 1-6-6h6Zm18 0v6a6 6 0 1 0 6-6H9Z"
+      />
+  </g>
+ </g>
+ <g transform="translate(296 116) rotate(-13) skewX(-3) scale(1.47 1.35)">
+  <use href="#key" y="15" fill="#6324e5" opacity=".39" filter="url(#shadow)" />
+  <use href="#key" y="8" fill="url(#purple)" stroke="#5222bc" />
+  <use href="#key" fill="url(#violet)" stroke="#7545e4" />
+  <rect
+      width="69"
+      height="69"
+      x="-34.5"
+      y="-34.5"
+      rx="16"
+      stroke="#cfbaff"
+      stroke-opacity=".67"
+    />
+  <path
+      d="m-12-10-11 10 11 10m24-20 11 10-11 10M5-17-5 17"
+      stroke="white"
+      stroke-width="4.4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+ </g>
+ <g color="#9562ff"><use
+      href="#spark"
+      transform="translate(192 113) scale(.75)"
+    /><use href="#spark" transform="translate(344 32) scale(.74)" /><use
+      href="#spark"
+      x="360"
+      y="201"
+    /><use href="#spark" transform="translate(475 118) scale(.65)" /><use
+      href="#spark"
+      transform="translate(76 49) scale(.5)"
+    /></g>
+ <g fill="#b397fb"><circle cx="127" cy="177" r="3.8" /><circle
+      cx="282"
+      cy="211"
+      r="2.8"
+    /><circle cx="463" cy="52" r="3.4" /><circle cx="163" cy="69" r="2.6" /></g>
+</svg>

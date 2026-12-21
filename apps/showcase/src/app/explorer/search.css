@@ -1,0 +1,106 @@
+.hero {
+  background:
+    radial-gradient(ellipse 42% 130% at 73% 80%, var(--glow), transparent),
+    linear-gradient(104deg, var(--hero), var(--hero) 45%, var(--surface) 140%);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  position: relative;
+}
+.hero:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#9b80e84f 1px, transparent 1.15px);
+  background-size: 18px 18px;
+  mask-image: linear-gradient(90deg, transparent 36%, #000 85%);
+}
+.hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  min-height: 258px;
+}
+.hero-copy {
+  width: 55%;
+  padding-block: 36px;
+  z-index: 1;
+}
+h1 {
+  font-size: clamp(38px, 3.35vw, 52px);
+  font-weight: 665;
+  letter-spacing: -0.055em;
+  line-height: 1.13;
+}
+.hero p {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 9px 0 25px;
+  letter-spacing: -0.13px;
+}
+.hero strong {
+  font-weight: 550;
+  color: var(--sub);
+}
+.hero-art {
+  position: absolute;
+  height: 97%;
+  width: 44%;
+  object-fit: contain;
+  right: 1%;
+  pointer-events: none;
+}
+.search {
+  width: 100%;
+  max-width: 670px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+}
+.search input {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  font-size: 15px;
+  box-shadow:
+    0 3px 9px var(--shadow),
+    0 1px 2px var(--shadow);
+  border-radius: 13px;
+  width: 100%;
+  height: 56px;
+  padding: 0 55px 0 51px;
+}
+.search input:focus {
+  outline: none;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 4px var(--glow);
+}
+.search input::-webkit-search-cancel-button {
+  display: none;
+}
+.search > svg {
+  position: absolute;
+  left: 18px;
+  width: 21px;
+  pointer-events: none;
+}
+.search kbd,
+.search button {
+  position: absolute;
+  right: 15px;
+}
+.search kbd {
+  width: 25px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  font:
+    14px Geist,
+    sans-serif;
+}
+.search button svg {
+  width: 17px;
+}

@@ -1,9 +1,135 @@
-@import '@angular/cdk/overlay-prebuilt.css';
 @import 'tailwindcss' source('./');
+@import '@angular/cdk/overlay-prebuilt.css';
+@import '@angular/cdk/a11y-prebuilt.css';
 @import 'tw-animate-css';
-
-@layer base {
-  * {
-    @apply border-gray-200;
+@import './app/header.css';
+@import './app/explorer/search.css';
+@import './app/explorer/explorer.css';
+@import './app/explorer/gallery.css';
+@import './app/explorer/icon-details.css';
+@import './app/guide/guide.css';
+@import './responsive.css';
+@source '../public/catalog/semantic.txt';
+@source '../../../node_modules/@semantic-components/ui/esm2022/lib/components/slider/slider.js';
+@source '../../../node_modules/@semantic-components/ui/esm2022/lib/components/backdrop/backdrop.js';
+@source '../../../node_modules/@semantic-components/ui/esm2022/lib/components/dialog/dialog.js';
+@custom-variant dark (&:is(.dark *));
+@font-face {
+  font-family: Geist;
+  src: url('@fontsource-variable/geist/files/geist-latin-wght-normal.woff2')
+    format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@theme inline {
+  --font-sans: Geist, system-ui, sans-serif;
+  --color-background: var(--surface);
+  --color-foreground: var(--ink);
+  --color-primary: var(--purple);
+  --color-primary-foreground: white;
+  --color-accent: var(--soft);
+  --color-accent-foreground: var(--ink);
+  --color-muted: var(--soft);
+  --color-muted-foreground: var(--muted);
+  --color-secondary: var(--soft);
+  --color-secondary-foreground: var(--ink);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--ink);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--purple);
+}
+:root {
+  --surface: white;
+  --ink: #191a26;
+  --muted: #666778;
+  --sub: #505264;
+  --line: #e6e5ec;
+  --soft: #f5f5f9;
+  --purple: #6b3ee7;
+  --lavender: #f0ebff;
+  --hero: #f8f6ff;
+  --edge: #dbd8e6;
+  --glow: #e9e3ff;
+  --shadow: #4037770e;
+  color-scheme: light;
+}
+.dark {
+  --surface: #16151e;
+  --ink: #f6f5ff;
+  --muted: #b3b0c5;
+  --sub: #c9c6d9;
+  --line: #33313f;
+  --soft: #23222f;
+  --purple: #b7a0ff;
+  --lavender: #332751;
+  --hero: #211d32;
+  --edge: #4d475f;
+  --glow: #39286c;
+  --shadow: #08081542;
+  color-scheme: dark;
+  --color-primary: #8056f5;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--surface);
+  font:
+    14px/1.5 Geist,
+    system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button,
+a,
+input[type='color'],
+select {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+button,
+a,
+input,
+select {
+  touch-action: manipulation;
+}
+button,
+a {
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 3px;
+}
+svg {
+  flex-shrink: 0;
+}
+.skip {
+  position: fixed;
+  left: 1rem;
+  top: -100px;
+  background: var(--surface);
+  padding: 10px;
+  z-index: 5;
+}
+.skip:focus {
+  top: 10px;
+}
+.wrap {
+  width: min(1280px, 90%);
+  margin-inline: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
   }
 }

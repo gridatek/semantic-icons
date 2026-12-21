@@ -1,0 +1,338 @@
+@media (min-width: 1450px) {
+  .gallery:not(.rows) {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+@media (max-width: 1130px) {
+  .wrap {
+    width: 93%;
+  }
+  .workspace {
+    grid-template-columns: 207px minmax(0, 1fr);
+    gap: 24px;
+  }
+  .libraries {
+    padding-right: 14px;
+  }
+  .library {
+    font-size: 13px;
+    gap: 7px;
+  }
+  .gallery {
+    gap: 10px;
+  }
+  .header-inner {
+    gap: 36px;
+  }
+  .hero-inner {
+    min-height: 235px;
+  }
+  .tools {
+    gap: 9px;
+  }
+  .sizer input {
+    width: 85px;
+  }
+}
+@media (max-width: 930px) {
+  .libraries {
+    display: none;
+  }
+  .workspace {
+    display: block;
+    padding-top: 22px;
+  }
+  .mobile-filter {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .mobile-filter select {
+    width: 100%;
+    height: 41px;
+    border-radius: 9px;
+    padding-inline: 12px 38px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    appearance: none;
+  }
+  .mobile-filter svg {
+    position: absolute;
+    right: 14px;
+    pointer-events: none;
+  }
+  .hero p {
+    font-size: 14px;
+  }
+  .hero-art {
+    right: -3%;
+    width: 46%;
+  }
+  .hero-copy {
+    width: 59%;
+  }
+  .header-inner nav {
+    gap: 20px;
+  }
+  .header-inner {
+    gap: 26px;
+  }
+  .favorites-link span {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .wrap {
+    width: calc(100% - 36px);
+  }
+  .header-inner {
+    height: 61px;
+    gap: 14px;
+  }
+  .header-tools {
+    gap: 3px;
+  }
+  .header-inner nav a:first-child,
+  .header-inner .divider,
+  .header-inner .github,
+  .header-inner nav svg {
+    display: none;
+  }
+  .header-inner nav {
+    margin-left: auto;
+    font-size: 13px;
+  }
+  .header-tools {
+    margin: 0;
+  }
+  .header-tools button {
+    width: 32px;
+  }
+  .wordmark {
+    font-size: 17px;
+    gap: 6px;
+    letter-spacing: -0.7px;
+  }
+  .wordmark img {
+    width: 28px;
+    height: 28px;
+  }
+  .hero-copy {
+    width: 100%;
+    padding-block: 29px 24px;
+  }
+  .hero-inner {
+    min-height: 0;
+  }
+  h1 {
+    font-size: 34px;
+  }
+  .hero-art {
+    width: 166px;
+    right: -20px;
+    top: -3px;
+    height: auto;
+    opacity: 0.88;
+  }
+  .hero p {
+    font-size: 14px;
+    margin: 11px 0 18px;
+  }
+  .search input {
+    font-size: 16px;
+    height: 49px;
+  }
+  .search kbd {
+    display: none;
+  }
+  .toolbar {
+    gap: 12px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+  }
+  .toolbar h2 {
+    font-size: 18px;
+    gap: 7px;
+  }
+  .sizer input {
+    width: 63px;
+  }
+  .sizer {
+    gap: 7px;
+    font-size: 12px;
+  }
+  .tools .divider {
+    display: none;
+  }
+  .tools {
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .tools .tint svg {
+    display: none;
+  }
+  .tools .sizer {
+    font-size: 0;
+    gap: 6px;
+  }
+  .tools .sizer span {
+    font-size: 12px;
+    min-width: 28px;
+  }
+  .gallery:not(.rows) {
+    grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+    gap: 9px;
+  }
+  .tile {
+    min-height: 104px;
+    font-size: 12px;
+    padding: 25px 6px 13px;
+    gap: 11px;
+  }
+  .tile-source {
+    font-size: 10px;
+    margin-top: -8px;
+  }
+  .save {
+    opacity: 0.68;
+  }
+  .rows .tile {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 2px 10px;
+    text-align: left;
+  }
+  .rows img {
+    grid-row: span 2;
+  }
+  .rows .tile-source {
+    margin: 0;
+  }
+  .pagination {
+    gap: 2px;
+  }
+  .pagination button {
+    width: 32px;
+    height: 35px;
+    font-size: 12px;
+  }
+  .pagination span {
+    font-size: 12px;
+  }
+  .details {
+    padding: 16px;
+    gap: 13px;
+  }
+  .stage {
+    min-height: 126px;
+  }
+  .install code {
+    font-size: 11px;
+  }
+  .install {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .settings .sizer {
+    flex-basis: 100%;
+  }
+  .settings {
+    gap: 9px;
+  }
+  .details button,
+  .guide button {
+    font-size: 12px;
+  }
+  .code-tools .variants button {
+    padding: 6px;
+  }
+  .details app-copy-button button,
+  .detail-footer button {
+    padding: 6px 9px;
+  }
+  pre {
+    max-height: 145px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 540px) {
+  .toolbar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+  .tools {
+    display: contents;
+  }
+  .tools .sizer {
+    grid-row: 2;
+    grid-column: 1;
+    font-size: 13px;
+    max-width: calc(100% - 40px);
+    gap: 10px;
+  }
+  .tools .sizer input {
+    width: 100%;
+    max-width: 135px;
+  }
+  .tools .tint {
+    grid-row: 2;
+    grid-column: 2;
+    justify-self: end;
+  }
+  .tools .tint svg {
+    display: block;
+  }
+  .tools > button {
+    grid-row: 2;
+    grid-column: 2;
+    justify-self: start;
+    margin-left: -16px;
+  }
+  .tools .view-switch {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .toolbar h2 {
+    font-size: 19px;
+  }
+  .count {
+    font-size: 12px;
+  }
+}
+@media (max-width: 410px) {
+  .hero-art {
+    width: 141px;
+    top: 1px;
+  }
+  .favorites-link b {
+    display: none;
+  }
+  .header-inner {
+    gap: 8px;
+  }
+  .header-inner nav {
+    font-size: 12px;
+  }
+  .code-tools button svg {
+    display: none;
+  }
+  .guide pre {
+    font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .hero-art {
+    display: none;
+  }
+  .gallery:not(.rows) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .wordmark {
+    font-size: 16px;
+  }
+  .wrap {
+    width: calc(100% - 24px);
+  }
+}
