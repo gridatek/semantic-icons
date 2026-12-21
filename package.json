@@ -31,7 +31,7 @@
     "shiki": "^3.20.0",
     "tailwind": "^4.0.0",
     "tailwind-merge": "^3.7.1",
-    "zone.js": "0.16.3"
+    "zone.js": "0.16.4"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "~22.2.0",
