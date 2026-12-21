@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+<defs><linearGradient id="a" x2=".6" y2="1"><stop stop-color="#9f75ff" /><stop
+        offset="1"
+        stop-color="#6735ee"
+      /></linearGradient></defs>
+<path
+    fill="#4d26ce"
+    d="M2 22.5 16 15a4 4 0 0 1 4 0l14 7.5q3 1.7 0 3.5l-14 8a4 4 0 0 1-4 0L2 26q-3-1.8 0-3.5"
+  />
+<path
+    fill="#8655fa"
+    stroke="white"
+    stroke-width="1.5"
+    d="M2 16 16 8.5a4 4 0 0 1 4 0L34 16q3 1.7 0 3.5l-14 8a4 4 0 0 1-4 0l-14-8Q-1 17.7 2 16"
+  />
+<path
+    fill="url(#a)"
+    stroke="white"
+    stroke-width="1.5"
+    fill-rule="evenodd"
+    d="M2 9.5 16 2a4 4 0 0 1 4 0l14 7.5q3 1.7 0 3.5l-14 8a4 4 0 0 1-4 0L2 13q-3-1.8 0-3.5Zm10 2 6 3.3 6-3.3-6-3.2Z"
+  />
+</svg>

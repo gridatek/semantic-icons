@@ -1,0 +1,107 @@
+.details {
+  width: min(630px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 34px);
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 24px;
+  border-radius: 20px;
+  gap: 16px;
+  box-shadow: 0 12px 64px #0f092540;
+}
+.details h2 {
+  font-size: 21px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+  padding-right: 30px;
+}
+.details p {
+  color: var(--muted);
+  font-size: 13px;
+}
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 145px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background:
+    radial-gradient(var(--edge) 0.9px, transparent 1px) 0 0/14px 14px,
+    var(--hero);
+  gap: 10px;
+}
+.stage button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+.settings {
+  justify-content: space-between;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.settings .sizer {
+  gap: 8px;
+  flex: 1;
+}
+.settings .sizer input {
+  width: 85px;
+  flex: 1;
+}
+.install,
+.code-tools,
+.detail-footer {
+  justify-content: space-between;
+  gap: 8px;
+}
+.install {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  padding: 8px 10px 8px 15px;
+  border-radius: 10px;
+}
+.install code {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.code-tools .variants {
+  margin: 0;
+  gap: 2px;
+}
+.code-tools .variants button {
+  border: 0;
+  padding: 7px 10px;
+}
+.code-tools .variants button:last-child {
+  text-transform: uppercase;
+}
+.details button,
+.guide button {
+  font-size: 13px;
+}
+.details button svg,
+.guide button svg {
+  width: 16px;
+  height: 16px;
+}
+pre {
+  margin-top: 10px;
+  font-size: 12px;
+  overflow: auto;
+  line-height: 1.55;
+  border-radius: 12px;
+  padding: 14px 16px;
+  max-height: 186px;
+  background: #1f1d30;
+  color: #f2efff;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+app-copy-button {
+  display: inline-flex;
+}

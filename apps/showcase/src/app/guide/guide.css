@@ -1,0 +1,31 @@
+.guide {
+  max-width: 740px;
+  padding: 46px 0 90px;
+}
+.guide h1 {
+  margin-top: 18px;
+}
+.guide h2 {
+  margin-top: 32px;
+}
+.guide p {
+  color: var(--sub);
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 13px 0;
+}
+.guide pre {
+  max-height: none;
+  font-size: 14px;
+}
+.guide .stage {
+  margin-top: 14px;
+  min-height: 85px;
+}
+.back {
+  gap: 8px;
+  margin: 12px 0 30px;
+}
+.guide .back:last-child {
+  margin-top: 30px;
+}

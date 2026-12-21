@@ -6,20 +6,43 @@
   "sourceRoot": "apps/showcase/src",
   "tags": [],
   "targets": {
+    "catalog": {
+      "command": "node apps/showcase/tools/build-catalog.mjs",
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/tools/**/*",
+        { "externalDependencies": ["@semantic-components/styles"] },
+        "{workspaceRoot}/libs/**/src/icons/*.ts",
+        "{workspaceRoot}/libs/**/src/index.ts",
+        "{workspaceRoot}/libs/*/package.json"
+      ],
+      "outputs": ["{projectRoot}/public/catalog"]
+    },
     "build": {
-      "executor": "@angular-devkit/build-angular:application",
+      "dependsOn": ["catalog"],
+      "inputs": [
+        "production",
+        "^production",
+        { "dependentTasksOutputFiles": "**/*.json" }
+      ],
+      "executor": "@angular/build:application",
       "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/showcase",
         "index": "apps/showcase/src/index.html",
         "browser": "apps/showcase/src/main.ts",
-        "polyfills": ["zone.js"],
         "tsConfig": "apps/showcase/tsconfig.app.json",
         "assets": [
           {
             "glob": "**/*",
-            "input": "apps/showcase/public"
+            "input": "apps/showcase/public",
+            "ignore": [
+              "heroicons.json",
+              "simple-icons-*.json",
+              "favicon.ico",
+              "catalog/semantic.txt"
+            ]
           }
         ],
         "styles": ["apps/showcase/src/styles.css"],
@@ -49,7 +72,8 @@
       }
     },
     "serve": {
-      "executor": "@angular-devkit/build-angular:dev-server",
+      "dependsOn": ["catalog"],
+      "executor": "@angular/build:dev-server",
       "defaultConfiguration": "development",
       "continuous": true,
       "configurations": {
@@ -65,7 +89,7 @@
       }
     },
     "extract-i18n": {
-      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "executor": "@angular/build:extract-i18n",
       "options": {
         "buildTarget": "showcase:build"
       }

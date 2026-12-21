@@ -42,6 +42,7 @@ Thumbs.db
 .nx/workspace-data
 
 .angular
+/apps/showcase/public/catalog
 .cursor/rules/nx-rules.mdc
 .github/instructions/nx.instructions.md
 

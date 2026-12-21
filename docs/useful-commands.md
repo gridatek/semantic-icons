@@ -12,6 +12,24 @@ npx nx serve showcase
 
 Open the URL printed by Nx to inspect the showcase. Stop the development server before running end-to-end tests that start their own server.
 
+## Work on the icon explorer
+
+Both `nx serve showcase` and `nx build showcase` run the catalog task first. It reads the exported Angular components in `libs/` and writes a searchable index and batches of SVG artwork to `apps/showcase/public/catalog/`. Those files are generated locally and ignored by Git.
+
+After regenerating icons while the server is running, rebuild the catalog and refresh the browser. Use the same command after changing the Semantic Components variants listed in `apps/showcase/tools/build-catalog.mjs`.
+
+```sh
+npx nx run showcase:catalog
+```
+
+To check the explorer, run its unit tests and the browser suite. The browser tests cover Chromium, Firefox and WebKit.
+
+```sh
+npx nx run-many -t lint test build -p showcase showcase-e2e --parallel=1
+npx playwright install
+npx nx e2e showcase-e2e
+```
+
 ## Update an icon source
 
 1. Find the upstream npm package in the [library table](../README.md#icon-libraries). For example, `lucide-icons` uses `lucide-static` and `lucide-lab-icons` uses `@lucide/lab`.

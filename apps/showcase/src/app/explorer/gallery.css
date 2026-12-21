@@ -1,0 +1,130 @@
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 12px;
+}
+app-icon-tile {
+  min-width: 0;
+  position: relative;
+  display: block;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 112px;
+  gap: 14px;
+  padding: 22px 9px 15px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  color: var(--sub);
+  background: var(--surface);
+  font-size: 12.5px;
+}
+.tile img,
+.loading-art {
+  flex-shrink: 0;
+}
+.tile img[style*='background-color'],
+.stage img[style*='background-color'] {
+  box-sizing: content-box;
+  padding: 5px;
+  margin: -5px;
+  border-radius: 6px;
+}
+.tile-name,
+.tile-source {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tile-source {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: -11px;
+}
+.tile:hover,
+.tile:focus-visible {
+  border-color: var(--purple);
+  background: var(--hero);
+  color: var(--purple);
+}
+.save {
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  display: grid;
+  place-content: center;
+  color: var(--muted);
+  width: 29px;
+  height: 29px;
+  border-radius: 8px;
+  opacity: 0;
+}
+.save svg {
+  width: 15px;
+  height: 15px;
+}
+.save:hover {
+  background: var(--lavender);
+  color: var(--purple);
+}
+.save.chosen,
+app-icon-tile:hover .save,
+.save:focus-visible,
+.rows .save {
+  opacity: 1;
+}
+.chosen svg,
+.filled svg {
+  color: var(--purple);
+  fill: currentColor;
+}
+.rows {
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+.rows .tile {
+  flex-direction: row;
+  justify-content: start;
+  padding: 12px 52px 12px 20px;
+  min-height: 56px;
+  font-size: 14px;
+}
+.rows .tile-source {
+  margin: 0 0 0 auto;
+  font-size: 12px;
+}
+.rows .save {
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 66px 10px;
+  text-align: center;
+}
+.empty > svg {
+  width: 38px;
+  height: 38px;
+  color: var(--purple);
+}
+.empty p,
+.pagination span {
+  color: var(--muted);
+}
+.pagination {
+  justify-content: center;
+  margin-top: 30px;
+  gap: 5px;
+}
+.pagination span {
+  margin-left: 7px;
+}

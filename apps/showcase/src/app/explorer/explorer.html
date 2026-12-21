@@ -1,0 +1,262 @@
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <h1>{{ favorites() ? 'Favorites' : 'Icon explorer' }}</h1>
+      @if (favorites()) {
+      <p>
+        Your saved icons on this device.
+        <button class="inline-link" (click)="clear()">Browse all icons</button>
+      </p>
+      } @else if (catalog.data(); as data) {
+      <p>
+        Explore
+        <strong>{{ data.icons.length | number }}</strong>
+        icons from
+        <strong>{{ data.collections.length }}</strong>
+        libraries for Angular.
+      </p>
+      } @else {
+      <p>Browse standalone SVG icons for Angular.</p>
+      }
+      <div class="search">
+        <svg siSearchIcon></svg>
+        <input
+          #search
+          [placeholder]="
+            favorites() ? 'Search favorites…' : 'Search icons by name…'
+          "
+          [value]="query()"
+          (input)="change({ q: search.value || null }, true)"
+          scInput
+          aria-label="Search icons"
+          type="search"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        @if (query()) {
+        <button
+          (click)="change({ q: null }, true); search.focus()"
+          scButton
+          variant="ghost"
+          size="icon"
+          aria-label="Clear search"
+        >
+          <svg siXIcon></svg>
+        </button>
+        } @else {
+        <kbd scKbd>/</kbd>
+        }
+      </div>
+    </div>
+    <img class="hero-art" alt="" src="keys.svg" width="510" height="245" />
+  </div>
+</section>
+@if (catalog.index.error()) {
+<div class="empty">
+  <h2>Couldn’t load the icon catalog</h2>
+  <button (click)="catalog.index.reload()" scButton>Try again</button>
+</div>
+} @else if (catalog.data(); as data) {
+<div class="wrap workspace">
+  <aside class="libraries" aria-label="Filter by library">
+    <h2>Libraries</h2>
+    <button
+      class="library"
+      [class.active]="!lib()"
+      [attr.aria-pressed]="!lib()"
+      (click)="choose('')"
+    >
+      <svg siLayersIcon></svg>
+      All libraries
+      <span>{{ data.icons.length | number }}</span>
+    </button>
+    @for (collection of data.collections; track collection.lib) {
+    <button
+      class="library"
+      [class.active]="lib() === collection.lib"
+      [attr.aria-pressed]="lib() === collection.lib"
+      (click)="choose(collection.lib)"
+    >
+      <svg class="library-icon" aria-hidden="true">
+        <use [attr.href]="'libraries.svg#' + collection.lib"></use>
+      </svg>
+      {{ collection.label }}
+      <span>{{ collection.count | number }}</span>
+    </button>
+    }
+  </aside>
+  <section class="results" #results tabindex="-1" aria-label="Icon results">
+    <div class="toolbar">
+      <h2 aria-live="polite">
+        {{ favorites() ? 'Saved icons' : query() ? 'Results' : libraries[lib()]
+        || 'All icons' }}
+        <span class="count">{{ matches().length | number }}</span>
+      </h2>
+      <div class="tools">
+        <label class="sizer">
+          Size
+          <input
+            [(value)]="size"
+            [min]="16"
+            [max]="48"
+            [step]="2"
+            scSlider
+            aria-label="Icon size"
+          />
+          <span>{{ size() }}px</span>
+        </label>
+        <label class="tint" title="Icon color">
+          <input
+            #ink
+            [value]="color() || (prefs.dark() ? '#edeaf6' : '#20202b')"
+            (input)="color.set(ink.value)"
+            type="color"
+            aria-label="Icon color"
+          />
+          <svg siChevronDownIcon></svg>
+        </label>
+        @if (color() || size() !== 24) {
+        <button
+          (click)="size.set(24); color.set('')"
+          scButton
+          size="icon"
+          variant="ghost"
+          aria-label="Reset appearance"
+        >
+          <svg siRotateCcwIcon></svg>
+        </button>
+        }
+        <span class="divider"></span>
+        <div class="view-switch">
+          <button
+            [attr.aria-pressed]="!prefs.list()"
+            (click)="prefs.list.set(false)"
+            scButton
+            variant="ghost"
+            size="icon"
+            aria-label="Grid view"
+          >
+            <svg siLayoutGridIcon></svg>
+          </button>
+          <button
+            [attr.aria-pressed]="prefs.list()"
+            (click)="prefs.list.set(true)"
+            scButton
+            variant="ghost"
+            size="icon"
+            aria-label="List view"
+          >
+            <svg siListIcon></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="mobile-filter">
+      <select
+        #picker
+        (change)="choose(picker.value)"
+        scNativeSelect
+        aria-label="Library"
+      >
+        <option [selected]="!lib()" value="">All libraries</option>
+        @for (collection of data.collections; track collection.lib) {
+        <option [value]="collection.lib" [selected]="collection.lib === lib()">
+          {{ collection.label }} ({{ collection.count | number }})
+        </option>
+        }
+      </select>
+      <svg siChevronDownIcon></svg>
+    </div>
+    @if (variants().length > 1) {
+    <div class="variants" role="group" aria-label="Styles">
+      <button
+        [attr.aria-pressed]="!variant()"
+        (click)="change({ variant: null })"
+      >
+        All styles
+      </button>
+      @for (v of variants(); track v.variant) {
+      <button
+        [attr.aria-pressed]="v === variant()"
+        (click)="change({ variant: v.variant || 'default' })"
+      >
+        {{ v.variant.replace('/', ' · ') || 'Countries' }}
+      </button>
+      }
+    </div>
+    }
+    <div class="gallery" [class.rows]="prefs.list()">
+      @for (icon of visible(); track icon.id) {
+      <app-icon-tile
+        [icon]="icon"
+        [styleOptions]="appearance()"
+        [showSource]="
+              prefs.list() || !!query() || favorites() || variants().length > 1
+            "
+        (open)="details($event)"
+      />
+      }
+    </div>
+    @if (!matches().length) {
+    <div class="empty">
+      @if (favorites() && !prefs.count()) {
+      <svg siHeartIcon></svg>
+      <h2>No favorites yet</h2>
+      <p>Use the heart on any icon to save it here.</p>
+      <button (click)="clear()" scButton>Browse icons</button>
+      } @else {
+      <svg siSearchIcon></svg>
+      <h2>No icons found</h2>
+      <p>Try a shorter name or search all libraries.</p>
+      <button (click)="clear()" scButton variant="outline">
+        Clear filters
+      </button>
+      }
+    </div>
+    } @else if (pages() > 1) {
+    <nav class="pagination" aria-label="Result pages">
+      <button
+        [disabled]="page() === 1"
+        (click)="go(page() - 1)"
+        scButton
+        variant="outline"
+        size="icon"
+        aria-label="Previous page"
+      >
+        <svg siChevronLeftIcon></svg>
+      </button>
+      @for (n of pageNumbers(); track n) {
+      <button
+        [variant]="page() === n ? 'default' : 'ghost'"
+        [attr.aria-current]="page() === n ? 'page' : null"
+        (click)="go(n)"
+        scButton
+        size="icon"
+      >
+        {{ n }}
+      </button>
+      }
+      <button
+        [disabled]="page() === pages()"
+        (click)="go(page() + 1)"
+        scButton
+        variant="outline"
+        size="icon"
+        aria-label="Next page"
+      >
+        <svg siChevronRightIcon></svg>
+      </button>
+      <span>of {{ pages() }}</span>
+    </nav>
+    }
+  </section>
+</div>
+@defer (when selected()) { @if (selected(); as icon) {
+<app-icon-details
+  [icon]="icon"
+  [initial]="previewStyle()"
+  (closed)="details()"
+/>
+} } } @else {
+<p class="empty" role="status">Loading icons…</p>
+}

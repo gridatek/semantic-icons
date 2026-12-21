@@ -1,13 +1,28 @@
-import { provideHttpClient, withXhr } from '@angular/common/http';
-import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
+import {
+  ApplicationConfig,
+  provideBrowserGlobalErrorListeners,
+} from '@angular/core';
 import { provideRouter } from '@angular/router';
 
-import { appRoutes } from './app.routes';
+import { provideSemanticComponents } from '@semantic-components/ui';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideZoneChangeDetection({ eventCoalescing: true }),
-    provideRouter(appRoutes),
-    provideHttpClient(withXhr()),
+    provideBrowserGlobalErrorListeners(),
+    provideSemanticComponents(),
+    provideRouter([
+      {
+        path: '',
+        loadComponent: () =>
+          import('./explorer/explorer').then((m) => m.Explorer),
+        title: 'Icon explorer · Semantic Icons',
+      },
+      {
+        path: 'guide',
+        loadComponent: () => import('./guide/guide').then((m) => m.Guide),
+        title: 'Getting started · Semantic Icons',
+      },
+      { path: '**', redirectTo: '' },
+    ]),
   ],
 };
