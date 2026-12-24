@@ -20,7 +20,8 @@
     "projectsRelationship": "independent",
     "version": {
       "manifestRootsToUpdate": ["{projectRoot}", "dist/{projectRoot}"],
-      "currentVersionResolver": "disk"
+      "currentVersionResolver": "disk",
+      "adjustSemverBumpsForZeroMajorVersion": false
     },
     "changelog": {
       "projectChangelogs": false,
