@@ -68,7 +68,7 @@
     "circle-flags": "2.8.3",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "10.2.0",
-    "eslint-plugin-playwright": "^2.12.2",
+    "eslint-plugin-playwright": "^2.12.3",
     "feather-icons": "4.29.2",
     "flag-icons": "7.9.0",
     "flowbite-icons": "1.5.0",
