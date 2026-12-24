@@ -69,7 +69,7 @@ Check the output in `dist/libs/<library>`. Verify the README, package descriptio
 
 1. Confirm the intended commit is on `main` and the checks cover that commit. Run [CI](https://github.com/gridatek/semantic-icons/actions/workflows/ci.yml) manually if necessary.
 2. Open [Publish](https://github.com/gridatek/semantic-icons/actions/workflows/publish.yml), select **Run workflow** and choose `main`. This publishes all release projects configured in [nx.json](../nx.json), including the generators.
-3. The workflow builds the workspace, increments each package's minor version, publishes to npm and pushes the version changes. Verify the npm versions and the resulting commit before starting another release.
+3. The workflow builds the workspace, increments each package's patch version, publishes to npm and pushes the version changes. Verify the npm versions and the resulting commit before starting another release.
 
 Pushing a tag matching `v*.*.*` also triggers Publish. Use one trigger per release. If a run fails after publishing begins, check which packages reached npm before retrying.
 
