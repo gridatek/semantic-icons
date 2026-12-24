@@ -5,8 +5,17 @@
   "prefix": "si",
   "projectType": "library",
   "tags": [],
+  "implicitDependencies": ["nx-generators"],
   "targets": {
     "build": {
+      "executor": "@semantic-icons/nx-generators:copy-license",
+      "dependsOn": ["split-icons"]
+    },
+    "split-icons": {
+      "executor": "@semantic-icons/nx-generators:split-icons",
+      "dependsOn": ["build-lib"]
+    },
+    "build-lib": {
       "executor": "@nx/angular:package",
       "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
       "defaultConfiguration": "production",

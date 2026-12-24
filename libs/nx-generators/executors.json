@@ -5,6 +5,11 @@
       "implementation": "./src/executors/copy-license/executor",
       "schema": "./src/executors/copy-license/schema.json",
       "description": "copy-license executor"
+    },
+    "split-icons": {
+      "implementation": "./src/executors/split-icons/executor",
+      "schema": "./src/executors/split-icons/schema.json",
+      "description": "split-icons executor"
     }
   }
 }

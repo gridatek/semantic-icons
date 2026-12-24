@@ -31,6 +31,17 @@ export class IconExampleComponent {}
 
 `SiHeartIcon` is the TypeScript class. `siHeartIcon` is the SVG attribute. To use the filled heart instead, change the import path to `@semantic-icons/tabler-icons/filled`. Both designs have the same selector, so choose one per Angular component.
 
+### Import an icon alone
+
+Each icon is in a file of its own, so a build only takes the ones you import. An icon also has an import path, the name of its file after the package's:
+
+```ts
+import { SiGitHubIcon } from '@semantic-icons/simple-icons/git-hub-icon';
+import { SiHeartIcon } from '@semantic-icons/tabler-icons/outline/heart-icon';
+```
+
+Use it for a few icons of a large set. Angular's development server prepares every package an app imports as a whole: with this path, it prepares the icon only.
+
 ## Icon libraries
 
 Follow a package link for installation, import paths and examples. The version column identifies the source used to generate the icons. Export counts include each size and style separately.

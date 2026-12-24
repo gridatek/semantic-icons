@@ -31,6 +31,12 @@ import { SiGitHubIcon } from '@semantic-icons/simple-icons';
 export class IconExampleComponent {}
 ```
 
+To keep the development server light, import the logo alone. The path ends with the name of its file:
+
+```ts
+import { SiGitHubIcon } from '@semantic-icons/simple-icons/git-hub-icon';
+```
+
 The SVG is decorative by default. The adjacent text conveys its meaning.
 
 Browse the [3,478 exported components](https://github.com/gridatek/semantic-icons/blob/main/libs/simple-icons/src/index.ts) to find another icon.
