@@ -9,6 +9,10 @@
   "targets": {
     "build": {
       "executor": "@semantic-icons/nx-generators:copy-license",
+      "dependsOn": ["split-icons"]
+    },
+    "split-icons": {
+      "executor": "@semantic-icons/nx-generators:split-icons",
       "dependsOn": ["build-lib"]
     },
     "build-lib": {
