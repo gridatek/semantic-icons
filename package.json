@@ -73,7 +73,7 @@
     "flag-icons": "7.9.0",
     "flowbite-icons": "1.5.0",
     "heroicons": "2.2.0",
-    "html-entities": "^2.6.0",
+    "html-entities": "^2.6.1",
     "husky": "^9.1.7",
     "ionicons": "8.1.1",
     "jest": "^30.5.2",
