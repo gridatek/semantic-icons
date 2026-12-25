@@ -62,7 +62,7 @@
     "@tabler/icons": "^3.61.0",
     "@trivago/prettier-plugin-sort-imports": "^7.0.0",
     "@types/jest": "^30.0.0",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "angular-eslint": "22.7.0",
     "bootstrap-icons": "1.13.2",
     "circle-flags": "2.8.3",
