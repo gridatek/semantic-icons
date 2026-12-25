@@ -43,8 +43,8 @@ import {
         <svg:stop offset="1" stop-color="#f15770" />
       </svg:linearGradient>
     </svg:defs>
-    <svg:path fill="#ce1126" d="M426.7 0H640v480H426.7z" />
-    <svg:path fill="#fff" d="M213.3 0h213.4v480H213.3z" />
+    <svg:path fill="#ce1126" d="M0 0h640v480H0z" />
+    <svg:path fill="#fff" d="M0 0h426.7v480H0z" />
     <svg:path fill="#006847" d="M0 0h213.3v480H0z" />
     <svg:path
       fill="#fcca3e"

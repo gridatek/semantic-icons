@@ -10,63 +10,12 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:path
-      id="eac-a"
-      fill="#fff"
-      fill-opacity="1"
-      fill-rule="nonzero"
-      stroke="none"
-      stroke-dasharray="none"
-      stroke-miterlimit="4"
-      stroke-opacity="1"
-      stroke-width="2.9"
-      d="M0 348.2h512v23H0z"
-    />
-    <svg:use
-      xlink:href="#eac-a"
-      width="600"
-      height="330"
-      transform="translate(0 -207.4)"
-    />
-    <svg:path
-      id="eac-b"
-      fill="#0087ff"
-      fill-opacity="1"
-      fill-rule="nonzero"
-      stroke="none"
-      stroke-dasharray="none"
-      stroke-miterlimit="4"
-      stroke-opacity="1"
-      stroke-width="2.9"
-      d="M0 371.2h512V512H0z"
-    />
-    <svg:use
-      xlink:href="#eac-b"
-      width="600"
-      height="330"
-      transform="translate(0 -371.2)"
-    />
-    <svg:path fill="red" d="M0 309.8h512v38.4H0z" />
-    <svg:path fill="#000001" d="M0 163.8h512v38.4H0z" />
+    <svg:path fill="#0087ff" d="M0 0h512v512H0z" />
+    <svg:path fill="#fff" d="M0 140.8h512v230.4H0z" />
+    <svg:path fill="#000001" d="M0 163.8h512v102.8H0z" />
+    <svg:path fill="red" d="M0 245.3h512v102.8H0z" />
+    <svg:path fill="#008300" d="M0 202.2h512v107.5H0z" />
     <svg:path fill="#ff0" d="M0 220.2h512v71.7H0z" />
-    <svg:path
-      id="eac-c"
-      fill="#008300"
-      fill-opacity="1"
-      fill-rule="nonzero"
-      stroke="none"
-      stroke-dasharray="none"
-      stroke-miterlimit="4"
-      stroke-opacity="1"
-      stroke-width="2.9"
-      d="M0 291.8h512v17.9H0z"
-    />
-    <svg:use
-      xlink:href="#eac-c"
-      width="600"
-      height="330"
-      transform="translate(0 -89.6)"
-    />
     <svg:g transform="translate(-41.5 719.6)scale(.9309)">
       <svg:path
         fill="#fff"

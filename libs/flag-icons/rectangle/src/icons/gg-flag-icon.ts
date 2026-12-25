@@ -11,30 +11,11 @@ import {
   imports: [],
   template: `
     <svg:path fill="#fff" d="M0 0h640v480H0z" />
-    <svg:path fill="#e8112d" d="M256 0h128v480H256z" />
-    <svg:path fill="#e8112d" d="M0 176h640v128H0z" />
+    <svg:path fill="#e8112d" d="M260 0h120v480H260z" />
+    <svg:path fill="#e8112d" d="M0 180h640v120H0z" />
     <svg:path
-      id="gg-a"
       fill="#f9dd16"
-      d="m110 286.7 23.3-23.4h210v-46.6h-210L110 193.3z"
-    />
-    <svg:use
-      xlink:href="#gg-a"
-      width="36"
-      height="24"
-      transform="rotate(90 320 240)"
-    />
-    <svg:use
-      xlink:href="#gg-a"
-      width="36"
-      height="24"
-      transform="rotate(-90 320 240)"
-    />
-    <svg:use
-      xlink:href="#gg-a"
-      width="36"
-      height="24"
-      transform="rotate(180 320 240)"
+      d="m140 280 20-20h140v140l-20 20h80l-20-20V260h140l20 20v-80l-20 20H340V80l20-20h-80l20 20v140H160l-20-20z"
     />
   `,
   host: {

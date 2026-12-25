@@ -10,10 +10,10 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:path fill="#f93" d="M0 0h640v160H0z" />
-    <svg:path fill="#fff" d="M0 160h640v160H0z" />
+    <svg:path fill="#f93" d="M0 0h640v480H0z" />
+    <svg:path fill="#fff" d="M0 160h640v320H0z" />
     <svg:path fill="#128807" d="M0 320h640v160H0z" />
-    <svg:g transform="matrix(3.2 0 0 3.2 320 240)">
+    <svg:g transform="matrix(3.7 0 0 3.7 320 240)">
       <svg:circle r="20" fill="#008" />
       <svg:circle r="17.5" fill="#fff" />
       <svg:circle r="3.5" fill="#008" />

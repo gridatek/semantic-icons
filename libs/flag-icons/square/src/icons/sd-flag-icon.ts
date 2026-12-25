@@ -19,10 +19,10 @@ import {
       fill-rule="evenodd"
       stroke-width="1pt"
       clip-path="url(#sd-a)"
-      transform="scale(1.0321)"
+      transform="scale(1.0323)"
     >
-      <svg:path fill="#000001" d="M0 330.7h992.1v165.4H0z" />
-      <svg:path fill="#fff" d="M0 165.3h992.1v165.4H0z" />
+      <svg:path fill="#000001" d="M0 0h992.1v496.1H0z" />
+      <svg:path fill="#fff" d="M0 0h992.1v330.7H0z" />
       <svg:path fill="#d21034" d="M0 0h992.9v165.4H0z" />
       <svg:path fill="#007229" d="M0 0v496l330.7-248z" />
     </svg:g>

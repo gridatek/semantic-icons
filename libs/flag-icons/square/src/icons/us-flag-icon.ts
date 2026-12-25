@@ -13,10 +13,10 @@ import {
     <svg:path fill="#bd3d44" d="M0 0h512v512H0" />
     <svg:path
       stroke="#fff"
-      stroke-width="40"
-      d="M0 58h512M0 137h512M0 216h512M0 295h512M0 374h512M0 453h512"
+      stroke-width="39.4"
+      d="M0 59.1h512M0 137.8h512M0 216.6h512M0 295.4h512M0 374.2h512M0 452.9h512"
     />
-    <svg:path fill="#192f5d" d="M0 0h390v275H0z" />
+    <svg:path fill="#192f5d" d="M0 0h389.1v275.7H0z" />
     <svg:marker id="us-a" markerHeight="30" markerWidth="30">
       <svg:path fill="#fff" d="m15 0 9.3 28.6L0 11h30L5.7 28.6" />
     </svg:marker>

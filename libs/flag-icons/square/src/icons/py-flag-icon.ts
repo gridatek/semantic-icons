@@ -10,8 +10,8 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:path fill="#0038a8" d="M0 341h512v171H0z" />
-    <svg:path fill="#fff" d="M0 170.7h512v170.6H0z" />
+    <svg:path fill="#0038a8" d="M0 0h512v512H0z" />
+    <svg:path fill="#fff" d="M0 0h512v341.3H0z" />
     <svg:path fill="#d52b1e" d="M0 0h512v170.7H0z" />
     <svg:g fill="none" stroke="#000" transform="translate(-209)scale(1.55152)">
       <svg:circle cx="300" cy="165" r="42.2" stroke-width="1.1" />

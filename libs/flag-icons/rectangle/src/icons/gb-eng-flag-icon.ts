@@ -11,8 +11,8 @@ import {
   imports: [],
   template: `
     <svg:path fill="#fff" d="M0 0h640v480H0z" />
-    <svg:path fill="#ce1124" d="M281.6 0h76.8v480h-76.8z" />
-    <svg:path fill="#ce1124" d="M0 201.6h640v76.8H0z" />
+    <svg:path fill="#ce1124" d="M272 0h96v480h-96z" />
+    <svg:path fill="#ce1124" d="M0 192h640v96H0z" />
   `,
   host: {
     '[attr.aria-hidden]': 'ariaHidden()',

@@ -21,8 +21,8 @@ import {
       clip-path="url(#sd-a)"
       transform="scale(.9375)"
     >
-      <svg:path fill="#000001" d="M0 341.3h1024V512H0z" />
-      <svg:path fill="#fff" d="M0 170.6h1024v170.7H0z" />
+      <svg:path fill="#000001" d="M0 0h1024v512H0z" />
+      <svg:path fill="#fff" d="M0 0h1024v341.3H0z" />
       <svg:path fill="#d21034" d="M0 0h1024.8v170.7H0z" />
       <svg:path fill="#007229" d="M0 0v512l341.3-256z" />
     </svg:g>

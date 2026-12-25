@@ -10,14 +10,14 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:path fill="#3f9c35" d="M0 0h512v512H0z" />
-    <svg:path fill="#ed2939" d="M0 0h512v341.3H0z" />
-    <svg:path fill="#00b9e4" d="M0 0h512v170.7H0z" />
-    <svg:circle cx="238.8" cy="256" r="76.8" fill="#fff" />
-    <svg:circle cx="255.9" cy="256" r="64" fill="#ed2939" />
+    <svg:path fill="#00b9e4" d="M0 0h512v512H0z" />
+    <svg:path fill="#ed2939" d="M0 170.7h512V512H0z" />
+    <svg:path fill="#3f9c35" d="M0 341.3h512V512H0z" />
+    <svg:circle cx="230.4" cy="256" r="76.8" fill="#fff" />
+    <svg:circle cx="247.5" cy="256" r="64" fill="#ed2939" />
     <svg:path
       fill="#fff"
-      d="m324.2 213.3 8.1 23 22-10.5-10.4 22 23 8.2-23 8.2 10.4 22-22-10.5-8.1 23-8.2-23-22 10.5 10.5-22-23-8.2 23-8.2-10.5-22 22 10.5z"
+      d="m315.7 213.3 9.4 20.2 20.8-7.7-7.6 20.9 20.1 9.3-20.1 9.3 7.6 20.9-20.8-7.7-9.4 20.2-9.3-20.2-20.8 7.7 7.6-20.9-20.1-9.3 20.1-9.3-7.6-20.9 20.8 7.7z"
     />
   `,
   host: {

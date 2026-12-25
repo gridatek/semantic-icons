@@ -10,7 +10,7 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:path fill="#002b7f" d="M0 0h640v240H0z" />
+    <svg:path fill="#002b7f" d="M0 0h640v480H0z" />
     <svg:path fill="#ce1126" d="M0 240h640v240H0z" />
     <svg:g
       fill="#ffd83d"
@@ -18,7 +18,7 @@ import {
       stroke-linecap="round"
       stroke-linejoin="round"
       stroke-width="2"
-      transform="scale(.8)"
+      transform="translate(-17.5)scale(.8)"
     >
       <svg:g id="li-a">
         <svg:path

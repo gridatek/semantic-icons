@@ -10,15 +10,12 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:g fill-rule="evenodd">
-      <svg:path fill="#fcd022" d="M0 0h640v480H0z" />
-      <svg:path fill="#007c2e" d="M490 0h150v480H490z" />
-      <svg:path fill="#002674" d="M0 0h150v480H0z" />
-      <svg:path
-        fill="#007c2e"
-        d="m259.3 130-46.4 71.3 44.7 74.4 43.8-73.7zm121.2 0-46.3 71.3 44.7 74.4 43.8-73.7zm-61.2 97.3-46.4 71.4 44.8 74.4 43.8-73.7-42.2-72z"
-      />
-    </svg:g>
+    <svg:path fill="#fcd022" d="M0 0h640v480H0z" />
+    <svg:path fill="#002674" d="M0 0h160v480H0z" />
+    <svg:path
+      fill="#007c2e"
+      d="M480 0h160v480H480zM266 155.9l45 78-45 77.9-45-78zm108 0 45 78-45 77.9-45-78zm-54 93.5 45 78-45 77.9-45-78z"
+    />
   `,
   host: {
     '[attr.aria-hidden]': 'ariaHidden()',

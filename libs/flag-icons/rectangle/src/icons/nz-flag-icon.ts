@@ -10,83 +10,24 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:defs>
-      <svg:g id="nz-b">
-        <svg:g id="nz-a">
-          <svg:path d="M0-.3v.5l1-.5z" />
-          <svg:path d="M.2.3 0-.1l1-.2z" />
-        </svg:g>
-        <svg:use xlink:href="#nz-a" transform="scale(-1 1)" />
-        <svg:use xlink:href="#nz-a" transform="rotate(72 0 0)" />
-        <svg:use xlink:href="#nz-a" transform="rotate(-72 0 0)" />
-        <svg:use xlink:href="#nz-a" transform="rotate(108)scale(1 -1)" />
-      </svg:g>
-    </svg:defs>
     <svg:path fill="#012169" fill-rule="evenodd" d="M0 0h640v480H0z" />
-    <svg:g transform="translate(-111 36.1)scale(.66825)">
-      <svg:use
-        xlink:href="#nz-b"
-        width="100%"
-        height="100%"
-        fill="#fff"
-        transform="translate(900 120)scale(45.4)"
-      />
-      <svg:use
-        xlink:href="#nz-b"
-        width="100%"
-        height="100%"
-        fill="#cc142b"
-        transform="matrix(30 0 0 30 900 120)"
-      />
-    </svg:g>
-    <svg:g transform="rotate(82 525.2 114.6)scale(.66825)">
-      <svg:use
-        xlink:href="#nz-b"
-        width="100%"
-        height="100%"
-        fill="#fff"
-        transform="rotate(-82 519 -457.7)scale(40.4)"
-      />
-      <svg:use
-        xlink:href="#nz-b"
-        width="100%"
-        height="100%"
-        fill="#cc142b"
-        transform="rotate(-82 519 -457.7)scale(25)"
-      />
-    </svg:g>
-    <svg:g transform="rotate(82 525.2 114.6)scale(.66825)">
-      <svg:use
-        xlink:href="#nz-b"
-        width="100%"
-        height="100%"
-        fill="#fff"
-        transform="rotate(-82 668.6 -327.7)scale(45.4)"
-      />
-      <svg:use
-        xlink:href="#nz-b"
-        width="100%"
-        height="100%"
-        fill="#cc142b"
-        transform="rotate(-82 668.6 -327.7)scale(30)"
-      />
-    </svg:g>
-    <svg:g transform="translate(-111 36.1)scale(.66825)">
-      <svg:use
-        xlink:href="#nz-b"
-        width="100%"
-        height="100%"
-        fill="#fff"
-        transform="translate(900 480)scale(50.4)"
-      />
-      <svg:use
-        xlink:href="#nz-b"
-        width="100%"
-        height="100%"
-        fill="#cc142b"
-        transform="matrix(35 0 0 35 900 480)"
-      />
-    </svg:g>
+    <svg:path fill="#fff" d="m480 64.6 21.6 66.5L445 90h70l-56.6 41z" />
+    <svg:path fill="#cc142b" d="m480 77 14.3 44-37.4-27.2H503L465.7 121z" />
+    <svg:path
+      fill="#fff"
+      d="m571.6 148.2 19.2 59.2-50.4-36.6h62.3l-50.4 36.6z"
+    />
+    <svg:path
+      fill="#cc142b"
+      d="m571.6 160.7 11.9 36.6-31.2-22.7h38.5l-31.2 22.7z"
+    />
+    <svg:path fill="#fff" d="m373.2 172 21.6 66.5-56.6-41h70l-56.6 41z" />
+    <svg:path
+      fill="#cc142b"
+      d="m373.2 184.5 14.3 44-37.4-27.2h46.2L359 228.4z"
+    />
+    <svg:path fill="#fff" d="m480 337.9 24 73.8-62.8-45.6h77.6L456 411.7z" />
+    <svg:path fill="#cc142b" d="m480 350.3 16.7 51.3L453 370h54l-43.7 31.7z" />
     <svg:path fill="#012169" d="M0 0h320v240H0z" />
     <svg:path
       fill="#fff"

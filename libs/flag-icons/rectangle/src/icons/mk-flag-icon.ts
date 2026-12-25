@@ -11,9 +11,13 @@ import {
   imports: [],
   template: `
     <svg:path fill="#d20000" d="M0 0h640v480H0z" />
+    <svg:path fill="#ffe600" d="M0 0h108.8l249.4 274.5z" />
+    <svg:path fill="#ffe600" d="M640 0H531.2L281.8 274.5z" />
+    <svg:path fill="#ffe600" d="M0 480h108.8l249.4-274.5z" />
+    <svg:path fill="#ffe600" d="M640 480H531.2L281.8 205.5z" />
     <svg:path
       fill="#ffe600"
-      d="M0 0h96l224 231.4L544 0h96L0 480h96l224-231.4L544 480h96zm640 192v96L0 192v96zM280 0l40 205.7L360 0zm0 480 40-205.7L360 480z"
+      d="m0 192 640 96v-96L0 288zM272 0h96l-48 188.6zm0 480h96l-48-188.6z"
     />
     <svg:circle
       cx="320"

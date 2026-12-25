@@ -18,7 +18,7 @@ import {
     <svg:g
       fill-rule="evenodd"
       clip-path="url(#sa-a)"
-      transform="translate(-128)scale(1.0321)"
+      transform="translate(-128)scale(1.0323)"
     >
       <svg:path fill="#165d31" d="M0 0h744v496H0z" />
       <svg:path

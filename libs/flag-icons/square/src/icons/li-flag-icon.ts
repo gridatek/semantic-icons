@@ -10,15 +10,15 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:path fill="#002b7f" d="M0 0h512.1v256H0z" />
-    <svg:path fill="#ce1126" d="M0 256h512.1v256H0z" />
+    <svg:path fill="#002b7f" d="M0 0h512v512H0z" />
+    <svg:path fill="#ce1126" d="M0 256h512v256H0z" />
     <svg:g
       fill="#ffd83d"
       stroke="#000"
       stroke-linecap="round"
       stroke-linejoin="round"
       stroke-width="2"
-      transform="translate(-54)scale(.85333)"
+      transform="translate(-18.8)scale(.85333)"
     >
       <svg:g id="li-a">
         <svg:path

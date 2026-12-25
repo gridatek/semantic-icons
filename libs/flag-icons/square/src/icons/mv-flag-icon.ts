@@ -12,8 +12,10 @@ import {
   template: `
     <svg:path fill="#d21034" d="M0 0h512v512H0z" />
     <svg:path fill="#007e3a" d="M128 128h256v256H128z" />
-    <svg:circle cx="288" cy="256" r="85.3" fill="#fff" />
-    <svg:ellipse cx="308.6" cy="256" fill="#007e3a" rx="73.9" ry="85.3" />
+    <svg:path
+      fill="#fff"
+      d="M304 172.2a85.3 85.3 0 1 0 0 167.6 85.3 85.3 0 0 1 0-167.6"
+    />
   `,
   host: {
     '[attr.aria-hidden]': 'ariaHidden()',

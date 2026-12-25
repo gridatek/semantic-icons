@@ -10,26 +10,8 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:defs>
-      <svg:clipPath id="jp-a">
-        <svg:path fill-opacity=".7" d="M177.2 0h708.6v708.7H177.2z" />
-      </svg:clipPath>
-    </svg:defs>
-    <svg:g
-      fill-rule="evenodd"
-      stroke-width="1pt"
-      clip-path="url(#jp-a)"
-      transform="translate(-128)scale(.72249)"
-    >
-      <svg:path fill="#fff" d="M0 0h1063v708.7H0z" />
-      <svg:circle
-        cx="523.1"
-        cy="344.1"
-        r="194.9"
-        fill="#bc002d"
-        transform="translate(-59.7 -34.5)scale(1.1302)"
-      />
-    </svg:g>
+    <svg:path fill="#fff" d="M0 0h512v512H0z" />
+    <svg:circle cx="256" cy="256" r="153.6" fill="#bc002d" />
   `,
   host: {
     '[attr.aria-hidden]': 'ariaHidden()',

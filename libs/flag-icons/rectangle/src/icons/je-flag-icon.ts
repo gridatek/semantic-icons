@@ -10,18 +10,9 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:path fill="#fff" d="M0 0h640v480H0Z" />
-    <svg:path
-      d="m1.3-2.4 637.4 484.8m-637.4 0L638.7-2.4"
-      color="#000"
-      transform="matrix(.99998 0 0 .99028 0 2.3)"
-    />
-    <svg:path
-      fill="#cf142b"
-      d="M0-2.4v29.2L280.5 240 0 453.3v29h44L320 270l275.8 212.4H640V453L359.5 240 640 26.7v-29h-44L320 209.8 44-2.4Z"
-      color="#000"
-      transform="matrix(.99998 0 0 .99028 0 2.3)"
-    />
+    <svg:path fill="#fff" d="M0 0h640v480H0z" />
+    <svg:path fill="#cf142b" d="M0 0h44.4L640 446.7V480h-44.4L0 33.3z" />
+    <svg:path fill="#cf142b" d="M640 0v33.3L44.4 480H0v-33.3L595.6 0z" />
     <svg:path
       fill="#cf142b"
       stroke="maroon"

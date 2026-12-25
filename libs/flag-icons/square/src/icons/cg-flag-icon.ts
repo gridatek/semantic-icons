@@ -10,21 +10,9 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:defs>
-      <svg:clipPath id="cg-a">
-        <svg:path fill-opacity=".7" d="M115.7 0h496.1v496h-496z" />
-      </svg:clipPath>
-    </svg:defs>
-    <svg:g
-      fill-rule="evenodd"
-      stroke-width="1pt"
-      clip-path="url(#cg-a)"
-      transform="translate(-119.5)scale(1.032)"
-    >
-      <svg:path fill="#ffd100" d="M0 0h744v496H0z" />
-      <svg:path fill="#009739" d="M0 0v496L496 0z" />
-      <svg:path fill="#dc241f" d="M248 496h496V0z" />
-    </svg:g>
+    <svg:path fill="#ffd100" d="M0 0h512v512H0z" />
+    <svg:path fill="#009739" d="M0 0h341.3L0 512z" />
+    <svg:path fill="#dc241f" d="M512 512V0L170.7 512z" />
   `,
   host: {
     '[attr.aria-hidden]': 'ariaHidden()',

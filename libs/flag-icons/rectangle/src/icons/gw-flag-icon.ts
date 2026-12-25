@@ -10,46 +10,12 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:path fill="#ce1126" d="M0 0h220v480H0z" />
-    <svg:path fill="#fcd116" d="M220 0h420v240H220z" />
-    <svg:path fill="#009e49" d="M220 240h420v240H220z" />
-    <svg:g id="gw-b" transform="matrix(80 0 0 80 110 240)">
-      <svg:path
-        id="gw-a"
-        fill="#000001"
-        d="M0-1v1h.5"
-        transform="rotate(18 0 -1)"
-      />
-      <svg:use
-        xlink:href="#gw-a"
-        width="100%"
-        height="100%"
-        transform="scale(-1 1)"
-      />
-    </svg:g>
-    <svg:use
-      xlink:href="#gw-b"
-      width="100%"
-      height="100%"
-      transform="rotate(72 110 240)"
-    />
-    <svg:use
-      xlink:href="#gw-b"
-      width="100%"
-      height="100%"
-      transform="rotate(144 110 240)"
-    />
-    <svg:use
-      xlink:href="#gw-b"
-      width="100%"
-      height="100%"
-      transform="rotate(-144 110 240)"
-    />
-    <svg:use
-      xlink:href="#gw-b"
-      width="100%"
-      height="100%"
-      transform="rotate(-72 110 240)"
+    <svg:path fill="#009e49" d="M0 0h640v480H0z" />
+    <svg:path fill="#fcd116" d="M0 0h640v240H0z" />
+    <svg:path fill="#ce1126" d="M0 0h213.3v480H0z" />
+    <svg:path
+      fill="#000001"
+      d="m106.7 160 47 144.7-123.1-89.4h152.2L59.6 304.7z"
     />
   `,
   host: {

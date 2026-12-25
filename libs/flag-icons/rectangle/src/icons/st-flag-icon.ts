@@ -12,53 +12,10 @@ import {
   template: `
     <svg:path fill="#12ad2b" d="M0 0h640v480H0z" />
     <svg:path fill="#ffce00" d="M0 137.1h640V343H0z" />
-    <svg:path fill="#d21034" d="M0 0v480l240-240" />
-    <svg:g id="st-c" transform="translate(351.6 240)scale(.34286)">
-      <svg:g id="st-b">
-        <svg:path
-          id="st-a"
-          fill="#000001"
-          d="M0-200V0h100"
-          transform="rotate(18 0 -200)"
-        />
-        <svg:use
-          xlink:href="#st-a"
-          width="100%"
-          height="100%"
-          transform="scale(-1 1)"
-        />
-      </svg:g>
-      <svg:use
-        xlink:href="#st-b"
-        width="100%"
-        height="100%"
-        transform="rotate(72)"
-      />
-      <svg:use
-        xlink:href="#st-b"
-        width="100%"
-        height="100%"
-        transform="rotate(144)"
-      />
-      <svg:use
-        xlink:href="#st-b"
-        width="100%"
-        height="100%"
-        transform="rotate(-144)"
-      />
-      <svg:use
-        xlink:href="#st-b"
-        width="100%"
-        height="100%"
-        transform="rotate(-72)"
-      />
-    </svg:g>
-    <svg:use
-      xlink:href="#st-c"
-      width="100%"
-      height="100%"
-      x="700"
-      transform="translate(-523.2)"
+    <svg:path fill="#d21034" d="m0 0 240 240L0 480z" />
+    <svg:path
+      fill="#000001"
+      d="m351.6 178 40.3 124-105.5-76.6h130.4L311.3 302zm176.8 0 40.3 124-105.5-76.6h130.4L488.1 302z"
     />
   `,
   host: {

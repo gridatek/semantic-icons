@@ -10,69 +10,12 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:defs>
-      <svg:g id="ve-d" transform="translate(0 -36)">
-        <svg:g id="ve-c">
-          <svg:g id="ve-b">
-            <svg:path id="ve-a" fill="#fff" d="M0-5-1.5-.2l2.8.9z" />
-            <svg:use
-              xlink:href="#ve-a"
-              width="180"
-              height="120"
-              transform="scale(-1 1)"
-            />
-          </svg:g>
-          <svg:use
-            xlink:href="#ve-b"
-            width="180"
-            height="120"
-            transform="rotate(72)"
-          />
-        </svg:g>
-        <svg:use
-          xlink:href="#ve-b"
-          width="180"
-          height="120"
-          transform="rotate(-72)"
-        />
-        <svg:use
-          xlink:href="#ve-c"
-          width="180"
-          height="120"
-          transform="rotate(144)"
-        />
-      </svg:g>
-    </svg:defs>
     <svg:path fill="#cf142b" d="M0 0h640v480H0z" />
     <svg:path fill="#00247d" d="M0 0h640v320H0z" />
     <svg:path fill="#fc0" d="M0 0h640v160H0z" />
-    <svg:g id="ve-f" transform="matrix(4 0 0 4 320 336)">
-      <svg:g id="ve-e">
-        <svg:use
-          xlink:href="#ve-d"
-          width="180"
-          height="120"
-          transform="rotate(10)"
-        />
-        <svg:use
-          xlink:href="#ve-d"
-          width="180"
-          height="120"
-          transform="rotate(30)"
-        />
-      </svg:g>
-      <svg:use
-        xlink:href="#ve-e"
-        width="180"
-        height="120"
-        transform="rotate(40)"
-      />
-    </svg:g>
-    <svg:use
-      xlink:href="#ve-f"
-      width="180"
-      height="120"
-      transform="rotate(-80 320 336)"
+    <svg:path
+      fill="#fff"
+      d="m166.4 276.4 39.3 3.7-34 20.1 15.7-36.2 8.6 38.5zm29.6-45.9 36 16.3-38.6 8 26.5-29.2-4.3 39.2zm43.5-34.2 28.7 27-39.2-5 34.7-19-16.9 35.8zm51.9-18.2 18.5 35-35.5-17.5 39-6.7-27.6 28.3zm57.2 0 5.6 39.1-27.5-28.3 38.9 6.7-35.5 17.5zm51.9 18.2-7.3 38.8-16.9-35.7 34.7 19-39.2 5zm43.5 34.2-19.6 34.3-4.3-39.2 26.5 29.2-38.6-8zm29.6 45.9L444 302.5l8.6-38.5 15.7 36.2-34-20z"
     />
   `,
   host: {

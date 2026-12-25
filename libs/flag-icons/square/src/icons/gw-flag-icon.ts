@@ -10,49 +10,13 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:path fill="#ce1126" d="M0 0h160v512H0z" />
-    <svg:path fill="#fcd116" d="M160 0h352v256H160z" />
-    <svg:path fill="#009e49" d="M160 256h352v256H160z" />
-    <svg:g transform="translate(-46.2 72.8)scale(.7886)">
-      <svg:g id="gw-b" transform="matrix(80 0 0 80 160 240)">
-        <svg:path
-          id="gw-a"
-          fill="#000001"
-          d="M0-1v1h.5"
-          transform="rotate(18 0 -1)"
-        />
-        <svg:use
-          xlink:href="#gw-a"
-          width="100%"
-          height="100%"
-          transform="scale(-1 1)"
-        />
-      </svg:g>
-      <svg:use
-        xlink:href="#gw-b"
-        width="100%"
-        height="100%"
-        transform="rotate(72 160 240)"
-      />
-      <svg:use
-        xlink:href="#gw-b"
-        width="100%"
-        height="100%"
-        transform="rotate(144 160 240)"
-      />
-      <svg:use
-        xlink:href="#gw-b"
-        width="100%"
-        height="100%"
-        transform="rotate(-144 160 240)"
-      />
-      <svg:use
-        xlink:href="#gw-b"
-        width="100%"
-        height="100%"
-        transform="rotate(-72 160 240)"
-      />
-    </svg:g>
+    <svg:path fill="#009e49" d="M0 0h512v512H0z" />
+    <svg:path fill="#fcd116" d="M0 0h512v256H0z" />
+    <svg:path fill="#ce1126" d="M0 0h170.7v512H0z" />
+    <svg:path
+      fill="#000001"
+      d="m85.3 175.3 47.5 146L8.5 231.1h153.6L38 321.3z"
+    />
   `,
   host: {
     '[attr.aria-hidden]': 'ariaHidden()',

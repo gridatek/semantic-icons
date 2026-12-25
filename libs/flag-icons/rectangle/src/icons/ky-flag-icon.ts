@@ -26,7 +26,7 @@ import {
       stroke="#fff"
       stroke-linejoin="round"
       stroke-width="9.6"
-      transform="translate(-306.8 -21.2)scale(.87136)"
+      transform="translate(-239.7 .1)scale(.80015)"
     >
       <svg:use xlink:href="#ky-a" width="100%" height="100%" />
       <svg:use xlink:href="#ky-b" width="100%" height="100%" />
@@ -39,7 +39,7 @@ import {
     <svg:g
       stroke="#000"
       stroke-width="1.4"
-      transform="translate(-306.8 -21.2)scale(.87136)"
+      transform="translate(-239.7 .1)scale(.80015)"
     >
       <svg:g id="ky-b" fill="#fcea83">
         <svg:path
@@ -72,7 +72,7 @@ import {
     <svg:g
       stroke="#000"
       stroke-width="1.4"
-      transform="translate(-306.8 -21.2)scale(.87136)"
+      transform="translate(-239.7 .1)scale(.80015)"
     >
       <svg:g id="ky-d" fill="#073163">
         <svg:path
@@ -176,7 +176,7 @@ import {
         </svg:g>
       </svg:g>
     </svg:g>
-    <svg:g stroke-width="1.4" transform="translate(-306.8 -21.2)scale(.87136)">
+    <svg:g stroke-width="1.4" transform="translate(-239.7 .1)scale(.80015)">
       <svg:path
         id="ky-a"
         fill="#fff"

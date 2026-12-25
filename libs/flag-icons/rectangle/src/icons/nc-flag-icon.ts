@@ -13,7 +13,7 @@ import {
     <svg:path fill="#009639" d="M0 0h640v480H0z" />
     <svg:path fill="#e03c31" d="M0 0h640v320H0z" />
     <svg:path fill="#0072ce" d="M0 0h640v160H0z" />
-    <svg:g transform="translate(-23)scale(.8)">
+    <svg:g transform="translate(-61.1)scale(.8)">
       <svg:circle cx="343.1" cy="300" r="200" fill="#fedb00" />
       <svg:g fill="#000001">
         <svg:path

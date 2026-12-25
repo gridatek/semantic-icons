@@ -13,7 +13,7 @@ import {
     <svg:path fill="#005293" d="M0 0h512v512H0z" />
     <svg:path
       fill="#fecb00"
-      d="M134 0v204.8H0v102.4h134V512h102.4V307.2H512V204.8H236.4V0z"
+      d="M0 204.8h140.8V0h102.4v204.8H512v102.4H243.2V512H140.8V307.2H0z"
     />
   `,
   host: {

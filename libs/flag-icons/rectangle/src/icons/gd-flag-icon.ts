@@ -28,8 +28,11 @@ import {
       </svg:g>
     </svg:defs>
     <svg:path fill="#ce1126" d="M0 0h640v480H0z" />
-    <svg:path fill="#007a5e" d="M67.2 67.2h505.6v345.6H67.2z" />
-    <svg:path fill="#fcd116" d="M67.2 67.3h505.6L67.2 412.9h505.6z" />
+    <svg:path
+      fill="#007a5e"
+      d="m67.2 67.2 252.8 90 252.8-90v345.6l-252.8-90-252.8 90z"
+    />
+    <svg:path fill="#fcd116" d="M67.2 67.2h505.6L67.2 412.8h505.6z" />
     <svg:circle cx="319.9" cy="240.1" r="57.6" fill="#ce1126" />
     <svg:use
       xlink:href="#gd-c"

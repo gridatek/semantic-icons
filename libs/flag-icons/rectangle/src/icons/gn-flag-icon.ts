@@ -11,8 +11,8 @@ import {
   imports: [],
   template: `
     <svg:g fill-rule="evenodd" stroke-width="1pt">
-      <svg:path fill="#ce1126" d="M0 0h213.3v480H0z" />
-      <svg:path fill="#fcd116" d="M213.3 0h213.4v480H213.3z" />
+      <svg:path fill="#ce1126" d="M0 0h640v480H0z" />
+      <svg:path fill="#fcd116" d="M213.3 0H640v480H213.3z" />
       <svg:path fill="#009460" d="M426.7 0H640v480H426.7z" />
     </svg:g>
   `,

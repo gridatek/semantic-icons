@@ -11,12 +11,12 @@ import {
   imports: [],
   template: `
     <svg:path fill="#034da2" d="M0 0h512v512H0z" />
-    <svg:path fill="#fff" d="M0 85.3h512v341.3H0z" />
-    <svg:path fill="#ec1d25" d="M0 99.6h512v312.9H0z" />
-    <svg:circle cx="227.6" cy="256" r="113.8" fill="#fff" />
+    <svg:path fill="#fff" d="M0 85.3h512v341.4H0z" />
+    <svg:path fill="#ec1d25" d="M0 109.5h512v293H0z" />
+    <svg:circle cx="204.8" cy="256" r="113.8" fill="#fff" />
     <svg:path
       fill="#ec1d25"
-      d="m227.6 145.7 24.7 76.2h80.1L267.6 269l24.8 76.2-64.8-47.1-64.9 47.1 24.8-76.2-64.8-47.1h80.1z"
+      d="m204.8 145.8 64.8 199.4L100 221.9h209.6L140 345.2z"
     />
   `,
   host: {

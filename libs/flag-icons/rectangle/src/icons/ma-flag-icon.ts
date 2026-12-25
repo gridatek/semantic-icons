@@ -14,8 +14,8 @@ import {
     <svg:path
       fill="none"
       stroke="#006233"
-      stroke-width="11.7"
-      d="M320 179.4 284.4 289l93.2-67.6H262.4l93.2 67.6z"
+      stroke-width="11.4"
+      d="M320 138.5 379.7 322 223.4 208.6h193.2L260.3 322.1z"
     />
   `,
   host: {

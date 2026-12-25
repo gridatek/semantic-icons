@@ -15,11 +15,11 @@ import {
         <svg:path fill-opacity=".7" d="M124 0h496v496H124z" />
       </svg:clipPath>
     </svg:defs>
-    <svg:g clip-path="url(#ug-a)" transform="translate(-128)scale(1.0321)">
-      <svg:path fill="#ffe700" fill-rule="evenodd" d="M0 330.7h744v82.7H0z" />
-      <svg:path fill="#000001" fill-rule="evenodd" d="M0 248h744v82.7H0z" />
-      <svg:path fill="#de3908" fill-rule="evenodd" d="M0 165.4h744V248H0z" />
-      <svg:path fill="#ffe700" fill-rule="evenodd" d="M0 82.7h744v82.7H0z" />
+    <svg:g clip-path="url(#ug-a)" transform="translate(-128)scale(1.0323)">
+      <svg:path fill="#ffe700" fill-rule="evenodd" d="M0 0h744v496.1H0z" />
+      <svg:path fill="#000001" fill-rule="evenodd" d="M0 0h744v330.7H0z" />
+      <svg:path fill="#de3908" fill-rule="evenodd" d="M0 0h744v248H0z" />
+      <svg:path fill="#ffe700" fill-rule="evenodd" d="M0 0h744v165.4H0z" />
       <svg:path fill="#000001" fill-rule="evenodd" d="M0 0h744v82.7H0z" />
       <svg:path
         fill="#fffdff"

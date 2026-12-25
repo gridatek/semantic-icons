@@ -10,7 +10,7 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:path fill="#fff" d="M0 170.7h512v170.6H0z" />
+    <svg:path fill="#fff" d="M0 0h512v512H0z" />
     <svg:path fill="#c8102e" d="M0 0h512v170.7H0zm0 341.3h512V512H0z" />
   `,
   host: {

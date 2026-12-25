@@ -10,57 +10,11 @@ import {
   standalone: true,
   imports: [],
   template: `
-    <svg:defs>
-      <svg:g id="eu-d">
-        <svg:g id="eu-b">
-          <svg:path id="eu-a" d="m0-1-.3 1 .5.1z" />
-          <svg:use xlink:href="#eu-a" transform="scale(-1 1)" />
-        </svg:g>
-        <svg:g id="eu-c">
-          <svg:use xlink:href="#eu-b" transform="rotate(72)" />
-          <svg:use xlink:href="#eu-b" transform="rotate(144)" />
-        </svg:g>
-        <svg:use xlink:href="#eu-c" transform="scale(-1 1)" />
-      </svg:g>
-    </svg:defs>
     <svg:path fill="#039" d="M0 0h512v512H0z" />
-    <svg:g fill="#fc0" transform="translate(256 258.4)scale(25.28395)">
-      <svg:use xlink:href="#eu-d" width="100%" height="100%" y="-6" />
-      <svg:use xlink:href="#eu-d" width="100%" height="100%" y="6" />
-      <svg:g id="eu-e">
-        <svg:use xlink:href="#eu-d" width="100%" height="100%" x="-6" />
-        <svg:use
-          xlink:href="#eu-d"
-          width="100%"
-          height="100%"
-          transform="rotate(-144 -2.3 -2.1)"
-        />
-        <svg:use
-          xlink:href="#eu-d"
-          width="100%"
-          height="100%"
-          transform="rotate(144 -2.1 -2.3)"
-        />
-        <svg:use
-          xlink:href="#eu-d"
-          width="100%"
-          height="100%"
-          transform="rotate(72 -4.7 -2)"
-        />
-        <svg:use
-          xlink:href="#eu-d"
-          width="100%"
-          height="100%"
-          transform="rotate(72 -5 .5)"
-        />
-      </svg:g>
-      <svg:use
-        xlink:href="#eu-e"
-        width="100%"
-        height="100%"
-        transform="scale(-1 1)"
-      />
-    </svg:g>
+    <svg:path
+      fill="#fc0"
+      d="m256 56.9 6.4 19.6H283l-16.8 12.2 6.4 19.6L256 96.2l-16.7 12.1 6.4-19.6-16.8-12.2h20.7zm85.3 22.9 6.4 19.6h20.7l-16.7 12.2 6.4 19.6-16.8-12.1-16.7 12.1 6.4-19.6-16.7-12.2h20.6zm62.5 62.4 6.4 19.7h20.7L414 174l6.4 19.7-16.7-12.2-16.7 12.2 6.4-19.7-16.8-12.1h20.7zm22.9 85.4 6.4 19.6h20.6L437 259.4l6.4 19.6-16.7-12.1-16.8 12.1 6.4-19.6-16.7-12.2h20.7zm-22.9 85.3 6.4 19.6h20.7L414 344.7l6.4 19.6-16.7-12.1-16.7 12.1 6.4-19.6-16.8-12.2h20.7zm-62.5 62.5 6.4 19.6h20.7l-16.7 12.2 6.4 19.6-16.8-12.1-16.7 12.1 6.4-19.6-16.7-12.2h20.6zM256 398.2l6.4 19.7H283L266.3 430l6.4 19.7-16.7-12.2-16.7 12.2 6.4-19.7-16.8-12.1h20.7zm-85.3-22.8L177 395h20.6L181 407.2l6.4 19.6-16.7-12.1-16.8 12.1 6.4-19.6-16.7-12.2h20.7zm-62.5-62.5 6.4 19.6h20.7l-16.8 12.2 6.4 19.6-16.7-12.1-16.7 12.1 6.4-19.6L81 332.5h20.7zm-22.9-85.3 6.4 19.6h20.7l-16.7 12.2L102 279l-16.7-12-16.7 12 6.4-19.6-16.7-12.2h20.6zm22.9-85.4 6.4 19.7h20.7L118.5 174l6.4 19.7-16.7-12.2-16.7 12.2 6.4-19.7L81 162h20.7zm62.5-62.4 6.4 19.6h20.6L181 111.6l6.4 19.6-16.7-12.1-16.8 12.1 6.4-19.6-16.7-12.2h20.7z"
+    />
   `,
   host: {
     '[attr.aria-hidden]': 'ariaHidden()',
