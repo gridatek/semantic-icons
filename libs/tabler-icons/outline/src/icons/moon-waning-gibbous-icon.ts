@@ -6,17 +6,18 @@ import {
 } from '@angular/core';
 
 @Component({
-  selector: 'svg[siWardrobeIcon]',
+  selector: 'svg[siMoonWaningGibbousIcon]',
   standalone: true,
   imports: [],
   template: `
-    <svg:rect width="18" height="20" x="3" y="2" rx="2" />
-    <svg:path d="M8 10h.01" />
-    <svg:path d="M12 2v15" />
-    <svg:path d="M16 10h.01" />
-    <svg:path d="M3 17h18" />
+    <svg:path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <svg:path d="M12 3a9 9 0 0 0 0 18a3 9 0 0 0 0 -18" />
+    <svg:path d="M17 4.52a9 9 0 0 1 2.48 2.48" />
+    <svg:path d="M20.83 10.24a9 9 0 0 1 0 3.52" />
+    <svg:path d="M19.48 17a9 9 0 0 1 -2.48 2.48" />
   `,
   host: {
+    role: 'img',
     '[attr.aria-hidden]': 'ariaHidden()',
     '[attr.xmlns]': 'xmlns',
     '[attr.width]': 'width()',
@@ -27,13 +28,12 @@ import {
     '[attr.stroke-width]': 'strokeWidth()',
     '[attr.stroke-linecap]': 'strokeLinecap()',
     '[attr.stroke-linejoin]': 'strokeLinejoin()',
-    'data-slot': 'icon',
   },
   styles: ``,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SiWardrobeIcon {
+export class SiMoonWaningGibbousIcon {
   protected readonly xmlns = 'http://www.w3.org/2000/svg';
 
   readonly ariaHidden = input<boolean | 'true' | 'false'>(true);

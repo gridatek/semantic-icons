@@ -11,8 +11,9 @@ import {
   imports: [],
   template: `
     <svg:path stroke="none" d="M0 0h24v24H0z" fill="none" />
-    <svg:path d="M12 8l0 4l2 2" />
-    <svg:path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5" />
+    <svg:path d="M12 7v5l3 3" />
+    <svg:path d="M13 20.94a9 9 0 1 0 -4.087 -.49" />
+    <svg:path d="M4 21h5v-5" />
   `,
   host: {
     role: 'img',
