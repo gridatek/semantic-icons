@@ -21,7 +21,7 @@
     "@angular/forms": "~22.2.0",
     "@angular/platform-browser": "~22.2.0",
     "@angular/router": "~22.2.0",
-    "@fontsource-variable/geist": "5.3.1",
+    "@fontsource-variable/geist": "6.0.0",
     "@semantic-components/styles": "0.82.0",
     "@semantic-components/ui": "0.82.0",
     "@tailwindcss/postcss": "^4.3.5",
