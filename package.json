@@ -23,7 +23,7 @@
     "@angular/router": "~22.2.0",
     "@fontsource-variable/geist": "6.0.1",
     "@semantic-components/styles": "0.82.0",
-    "@semantic-components/ui": "0.82.0",
+    "@semantic-components/ui": "0.85.0",
     "@tailwindcss/postcss": "^4.3.5",
     "class-variance-authority": "^0.7.1",
     "cn": "0.5.2",
